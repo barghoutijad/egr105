@@ -22,8 +22,8 @@ How to run team member's program. How to input data and what kind of output to e
 
 How to run team member's program. How to input data and what kind of output to expect.
 
-### Syndey
-
+### Sydney
+Learning how to use arduino and tinkerCAD
 How to run team member's program. How to input data and what kind of output to expect.
 
 ## Testing
