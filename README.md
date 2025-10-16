@@ -1,4 +1,4 @@
-# Our Super Awesome Project
+# PulseOx 2
 
 ## Description
 
@@ -14,15 +14,15 @@ Let people know what your project can do specifically.
 
 ## Usage
 
-### [Role 1]
+### Bernadette
 
 How to run team member's program. How to input data and what kind of output to expect.
 
-### [Role 2]
+### Jad
 
 How to run team member's program. How to input data and what kind of output to expect.
 
-### [Role 3]
+### Syndey
 
 How to run team member's program. How to input data and what kind of output to expect.
 
