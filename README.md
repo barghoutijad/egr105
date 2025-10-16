@@ -16,7 +16,7 @@ Let people know what your project can do specifically.
 
 ### Bernadette
 
-How to run team member's program. How to input data and what kind of output to expect.
+This is a practice of merging while using the git repository. We are working on this on october 16. 
 
 ### Jad
 
