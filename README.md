@@ -20,7 +20,7 @@ How to run team member's program. How to input data and what kind of output to e
 
 ### Jad
 
-How to run team member's program. How to input data and what kind of output to expect.
+How to run team member's program. How to input data and what kind of output to expect.  Expecting an output of a specific kind
 
 ### Syndey
 
