@@ -20,7 +20,7 @@ This is a practice of merging while using the git repository. We are working on 
 
 ### Jad
 
-How to run team member's program. How to input data and what kind of output to expect.
+How to run team member's program. How to input data and what kind of output to expect.  Expecting an output of a specific kind
 
 ### Sydney
 Learning how to use arduino and tinkerCAD
