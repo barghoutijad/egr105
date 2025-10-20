@@ -1,8 +1,10 @@
-from data_cms import time_1_ms, ir_1, time_2_ms, ir_2
 
-def main():
-    # TODO: your code here
-
-    
-if __name__ == '__main__':
-    main()
+def peak_finder(ir_1):
+    peaks=[]
+    for point in ir_1:
+        if point>[ir_1[point-1]] and point>[ir_1[point+1]]:
+            peaks+=ir_1[point]
+        else: 
+            peaks+=0
+    return(peaks)
+print()
