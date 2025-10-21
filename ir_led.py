@@ -329,20 +329,20 @@ def min_finder(time_1_ms, ir_1):
     min=0
     prev=ir_1[1]
     for i in range (1, len(ir_1)-1):
-        prev=ir_1[i]
         if ir_1[i]<prev:
             min=ir_1[i]
             prev=ir_1[i]
         else: 
             pass
     return(min)
+
 def tolerance(max,min):
-    max=max
-    min=min
-    tolerance1=max*.05
+    max=max_finder(time_1_ms, ir_1)
+    min=min_finder(time_1_ms, ir_1)
+    tolerance1=max*.005
     bound1=max-tolerance1
-    tolerance2=min*.05
-    bound2=min+tolerance
+    tolerance2=min*.005
+    bound2=min+tolerance2
     return(bound1, bound2)
 
 def peak_finder(time_1_ms, ir_1):
@@ -352,8 +352,7 @@ def peak_finder(time_1_ms, ir_1):
     valleys=[]
     peakpoints=[]
     valleypoints=[]
-    bound1=bound1
-    bound2=bound2
+    bound1, bound2=tolerance(max, min)
     for i in range(1, len(ir_1)-1):
         if ir_1[i]>ir_1[i-1] and ir_1[i]>ir_1[i+1] and bound1<=ir_1[i]<=max:
             peaks.append(ir_1[i])
