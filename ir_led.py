@@ -352,6 +352,8 @@ def peak_finder(time_1_ms, ir_1):
     valleys=[]
     peakpoints=[]
     valleypoints=[]
+    max=max_finder(time_1_ms, ir_1)
+    min=min_finder(time_1_ms, ir_1)
     bound1, bound2=tolerance(max, min)
     for i in range(1, len(ir_1)-1):
         if ir_1[i]>ir_1[i-1] and ir_1[i]>ir_1[i+1] and bound1<=ir_1[i]<=max:
