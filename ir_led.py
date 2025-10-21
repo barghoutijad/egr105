@@ -1,3 +1,5 @@
+import matplotlib.pyplot as plt
+
 time_1_ms = [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 
              100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 
              200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 
@@ -304,6 +306,45 @@ red_2 = [22066.1318, 22101.5035, 22043.1473, 22040.9235, 22090.81001, 22113.0756
          22097.3292, 22123.6031, 22114.4786, 22042.7791, 22061.7681, 22059.9562, 22043.3352, 22077.5808, 22023.2978, 22049.2391, 
          22032.7983, 22019.6407, 22069.2536, 22060.9352, 21986.0328, 22039.1793, 22003.5438, 22056.4636, 22025.8698, 22051.2231]
 
+def plot_peaks(time, ir, peaks, time_peaks, valleys, time_valley):
+
+    plt.figure()
+    plt.plot(time, ir)
+    plt.scatter(time_peaks, peaks, c='r')
+    plt.scatter(time_valley, valleys, c='g')
+    plt.legend()
+    plt.show()
+
+def max_finder(time_1_ms, ir_1):
+    max=0
+    prev=0
+    for i in range (1, len(ir_1)-1):
+        if ir_1[i]>prev:
+            max=ir_1[i]
+            prev=ir_1[i]
+        else:
+            pass
+    return(max)
+def min_finder(time_1_ms, ir_1):
+    min=0
+    prev=ir_1[1]
+    for i in range (1, len(ir_1)-1):
+        prev=ir_1[i]
+        if ir_1[i]<prev:
+            min=ir_1[i]
+            prev=ir_1[i]
+        else: 
+            pass
+    return(min)
+def tolerance(max,min):
+    max=max
+    min=min
+    tolerance1=max*.05
+    bound1=max-tolerance1
+    tolerance2=min*.05
+    bound2=min+tolerance
+    return(bound1, bound2)
+
 def peak_finder(time_1_ms, ir_1):
     peaks=[]
     peaktime=[]
@@ -311,24 +352,21 @@ def peak_finder(time_1_ms, ir_1):
     valleys=[]
     peakpoints=[]
     valleypoints=[]
-    for i in range(0,2):
-        if ir_1[0]>ir_1[1]:
-            peaks+=[0]
-        else:
-            valleys+=[0]
-    for i in range(1, len(ir_1)):
-        if ir_1[i]>ir_1[i-1] and ir_1[i]>ir_1[i+1]:
-            peaks+=[ir_1[i]]
-            peaktime+=time_1_ms[i]
-        elif ir_1[i]<ir_1[i-1] and ir_1[i]<ir_1[i+1]:
-            valleys+=[ir_1[i]]
-            time_1_ms[i]=ir_1[i]
-            peaktime+=time_1_ms[i]
+    bound1=bound1
+    bound2=bound2
+    for i in range(1, len(ir_1)-1):
+        if ir_1[i]>ir_1[i-1] and ir_1[i]>ir_1[i+1] and bound1<=ir_1[i]<=max:
+            peaks.append(ir_1[i])
+            peaktime.append(time_1_ms[i])
+        elif ir_1[i]<ir_1[i-1] and ir_1[i]<ir_1[i+1] and min<=ir_1[i]<=bound2:
+            valleys.append(ir_1[i])
+            valleytime.append(time_1_ms[i])
         else: 
-            peaks=peaks
-            peaktime=peaktime
-            valleytime=valleytime
-            valleys=valleys
-    return(peaks)
-print(peak_finder(time_1_ms, ir_1))
+            pass
+    return(peaks, valleys, peaktime, valleytime)
+
+
+peaks, valleys, peaktime, valleytime = peak_finder(time_1_ms, ir_1)
+
+plot_peaks(time_1_ms, ir_1, peaks=peaks, time_peaks=peaktime, valleys=valleys, time_valley=valleytime)
 
