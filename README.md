@@ -39,3 +39,103 @@ What features do you plan to contribute in Phase 2?
 ## Authors and Acknowledgment
 
 Show your appreciation to those who have contributed to the project.
+
+# Pulse Ox Milestone D
+
+## Microcontrollers
+A *microcontroller* is essentially a small computer on a single chip. It is designed to manage specific tasks within an embedded system without requiring a complex operating system. They contain a processor core, random-access memory, and electrically erasable programmable read-only memory. They integrate processing memory and input/output peripherals (ie, timers, analog-to-digital converters, and counters) into an efficient and relatively cheap system. They work well for applications requiring real-time signal processing, like the PulseOx. They are ideal for battery-operated consumer electronics that require low power. Some examples of microcontrollers include:
+
+1. Smartphones
+2. Washing machines 
+3. Implantable medical devices 
+
+Microcontrollers tend to be smaller, are cheaper, and use less power than a computer. Microcontrollers also normally run only a single program, whereas a computer runs a full operating system. Microcontrollers are built for specific tasks, whereas a computer has a more general purpose. Additionally, in computers, the CPU is seperate from the memory, wheras on a microcontroller, the CPU, memory, and any peripherals are on a single chip. 
+
+### Arduino
+The *Arduino programming language* is based on the C/C++ language, but is designed to be easier to use. The Integrated Development Environment is the software used to write code for Arduino. Every line must end with a semicolon, conditionals, loops, and functions are enclosed in {}, and comments start with a //. It takes booleans, integers, double (decimal number), float, char (a single character), and strings (a sequence of characters). Loops in the programming language are the same as loops in Python. Functions, however, are in a different format. When writing the function, you write the return type, then the function name, and then the parameters with no semicolon at the end. 
+
+An *Arduino sketch* is the name that Arduino uses for a program. It is the unit of code that runs on an Arduino board. Sketches have a .ino extension. Each sketch has to be saved in its own folder. All sketches are saved in a sketchbook folder, which is stored in the system’s document directory. The two main functions are setup and loop. The setup function is only called once, and it is often used to set pin modes. The loop function is called repeatedly and contains most sketches. 
+
+*digitalRead()*-reads the value from a specified digital pin, either HIGH or LOW. The pin is the Arduino pin number you want to read. If the pin is not connected to anything, it may return high or low. 
+
+*digitalWrite()*-writes a high or low value to a digital pin. If the pin has been configured as an output with pinMode(), the voltage will be set to 5V for high and 0V for Low. If the pin is not set as an output and connects to an LED, it will likely appear dim. It is written as digitalWrite(pin, value). For example, digitalWrite(13, HIGH). 
+
+*pinMode()*-configures the pin to behave as either an input or an output. It is written as pinMode(pin, mode). The function returns nothing. Input pins make small demands on the circuit that require little current to move the input pin from one state to another. Output pins provide a substantial amount of current to other circuits. 
+
+Digital read reads the current state, and digital write actually sets the state to send output and control components. Digital write actually applies the voltage. These functions are useful as they give the programmer direct control over the hardware pins. With these functions, Arduino can sense, decide, and act, which is incredibly useful in projects involving electronics, like the pulse oximeter project. 
+
+Arduino must be connected to the PC to upload a program, but afterward, it does not need to be connected to a computer in order to run. 
+
+*Serial data communication* is the process of sending or receiving information between data processing equipment, one bit at a time. Serial data communication between a computer and a microchip involves sending data one bit at a time over a single communication line or bus, along with a shared ground (connection point). 
+
+## Breadboarding
+*Breadboards* function by using a grid of holes that are connected by metal strips inside the board. These metal strips are hidden and allow for electrical connections to be made when components are plugged/inserted into the holes. Using these connections, a current is able to flow between components, which then forms a circuit. 
+
+The *Anode* is the positive lead and is the longer leg on an LED. The Anode should be connected to the positive terminal of the power source. On the other hand, the *Cathode* is the negative lead and is the shorter leg. The cathode should be connected to the ground/negative terminal of the power source. 
+
+The Arduino interacts with external outputs by sending electrical signals, either on/off or variable voltage(analog), via its pins to be able to control LEDs, motors, or other devices. Also, Arduino can communicate using UART, SPI, and I2C to send commands or readings to different components. 
+
+The GND pins are used to ground the circuit. The VIN pins and the +5V and +3.3 V pins are needed to apply the voltage. 
+
+## Pulse Oximeter
+
+A *pulse oximeter* gives a fast, non-invasive estimation of how much hemoglobin in the body is saturated with oxygen. It works by measuring the absorption of light and the light emission of two different types of hemoglobin: taut(T) and relaxed (R). *Taut Hemoglobin* or *T Hemoglobin* is the hemoglobin in a deoxygenated state, and *Relaxed Hemoglobin* or *R Hemoglobin* is the hemoglobin in an oxygenated state. 
+
+*Blood Oxygen Saturation (SpO2)* is the percentage of hemoglobin in the body that is carrying oxygen. It is important because it tells medical professionals how well the tissues and organs of the body are being supplied with oxygen. 
+Blood Oxygen Saturation is calculated by the ratio of T hemoglobin to R hemoglobin. The formula follows: Hb[O2]/(Hb[O2]+[Hb]).
+
+*Heart Rate* is the number of times the heart beats in one minute. Heart rate is an indicator of overall health, and an abnormal or unhealthy heart rate can point to larger and more grave health issues. 
+Heart rate is calculated by counting the number of times the heart beats in a given amount of time (ex: 15 seconds) and multiplying that amount of time by a number that yields 60 seconds (ex: 15x4=60). The formula follows: (number of beats in 15 seconds)x4.
+Heart rate can also be calculated by analyzing IR Resistances (in Ohms) and times (in milliseconds). IR stands for *infrared light*, and resistances refer to how the phototransistor's electrical resistance changes in response to variations in the amount of infrared light it detects. As blood volume fluctuates with each heartbeat, the phototransistor's resistance changes over a span of time (in milliseconds), which is then converted into a measurable electrical signal to track pulse rate.
+
+## Glossary
+**Microcontroller**- a small computer on a single chip designed to manage specific tasks within an embedded system without requiring a complex operating system
+
+**Arduino Programming Language**- a programming language based on C and C++
+
+**Arduino Sketch**- name that Arduino uses for a program. It is the unit of code that runs on an Arduino board
+
+**Serial Data Communication**- the process of sending or receiving information between data processing equipment, one bit at a time
+
+**digitalRead()**-reads the value from a specified digital pin, either HIGH or LOW. The pin is the Arduino pin number you want to read. If the pin is not connected to anything, it may return high or low
+
+**digitalWrite()**-writes a high or low value to a digital pin. If the pin has been configured as an output with pinMode(), the voltage will be set to 5V for high and 0V for Low. If the pin is not set as an output and connects to an LED, it will likely appear dim. It is written as digitalWrite(pin, value). For example, digitalWrite(13, HIGH)
+
+**pinMode()**-configures the pin to behave as either an input or an output. It is written as pinMode(pin, mode). The function returns nothing. Input pins make small demands on the circuit that require little current to move the input pin from one state to another. Output pins provide a substantial amount of current to other circuits
+
+**Breadboard**- a board for making an experimental model of an electric circuit
+
+**Anode**-the positive lead, and is the longer leg on an LED
+
+**Cathode**- the negative lead, and is the shorter leg on an LED
+
+**Pulse Oximeter**- painless, non-invasive test that measures the percentage of oxygen in your blood, known as your oxygen saturation level (SpO2)
+
+
+## Resources
+
+<https://www.instructables.com/Photoplethysmography-IR-Heart-Rate-Monitor/>
+
+<https://aklectures.com/lecture/myoglobin-and-hemoglobin/t-state-and-r-state-of-hemoglobin>
+
+<https://www.ibm.com/think/topics/microcontroller>
+
+<https://en.wikipedia.org/wiki/Microcontroller#:~:text=Microcontrollers%20are%20used%20in%20automatically,toys%2C%20and%20other%20embedded%20systems.>
+
+<http://openbooks.library.umass.edu/funee/chapter/9-1/>
+
+<https://manual.eg.poly.edu/index.php/Arduino_Coding_Guide>
+
+<https://support.arduino.cc/hc/en-us/articles/4415103213714-Find-sketches-libraries-board-cores-and-other-files-on-your-computer>
+
+<https://docs.arduino.cc/learn/programming/functions/>
+
+<https://docs.arduino.cc/language-reference/en/functions/digital-io/pinMode/>
+
+<https://diazoniclabs.medium.com/serial-communication-in-arduino-uno-2f6c57a8589f>
+
+<https://roboticsbackend.com/arduino-uno-pins-a-complete-practical-guide/#:~:text=one%20by%20one.-,Ground%20pins,the%20ground%20and%20another%20point>
+
+<https://www.build-electronic-circuits.com/breadboard/>
+
+<https://education.sakshi.com/en/ece/study-material/embedded-systems/interfacing-input-and-output-arduino-uno-board-44646>

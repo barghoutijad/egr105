@@ -339,9 +339,9 @@ def min_finder(time_1_ms, ir_1):
 def tolerance(max,min):
     max=max_finder(time_1_ms, ir_1)
     min=min_finder(time_1_ms, ir_1)
-    tolerance1=max*.005
+    tolerance1=max*.0005
     bound1=max-tolerance1
-    tolerance2=min*.005
+    tolerance2=min*.0005
     bound2=min+tolerance2
     return(bound1, bound2)
 
@@ -369,5 +369,29 @@ def peak_finder(time_1_ms, ir_1):
 
 peaks, valleys, peaktime, valleytime = peak_finder(time_1_ms, ir_1)
 
+print(peak_finder(time_1_ms, ir_1))
+
 plot_peaks(time_1_ms, ir_1, peaks=peaks, time_peaks=peaktime, valleys=valleys, time_valley=valleytime)
 
+def true_peakvalley(peaks, valleys, peaktime, valleytime):
+    lower=0
+    upper=384
+    truepeaks=[]
+    truevalleys=[]
+    truepeaktime=[]
+    truevalleytime=[]
+    true_max=0
+    prev=0
+    for i in range (0, len(peaks)):
+        if peaktime[i]>lower and peaktime<upper:
+            if peaks[i]>prev:
+                true_max=peaks[i]
+                prev=peaks[i]
+            else: 
+                lower+=384
+                upper+=384
+                prev=peaks[i]
+        truepeaks.append(true_max)
+    return(truepeaks)
+
+print(true_peakvalley(peaks, valleys, peaktime, valleytime))
