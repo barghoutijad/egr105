@@ -375,23 +375,90 @@ plot_peaks(time_1_ms, ir_1, peaks=peaks, time_peaks=peaktime, valleys=valleys, t
 
 def true_peakvalley(peaks, valleys, peaktime, valleytime):
     lower=0
-    upper=384
+    upper=500
     truepeaks=[]
     truevalleys=[]
     truepeaktime=[]
     truevalleytime=[]
-    true_max=0
+    timeinterval1=[]
+    timeinterval2=[]
+    timeinterval3=[]
+    timeinterval4=[]
+    timeinterval5=[]
+    timeinterval6=[]
+    timeinterval7=[]
+    timeinterval8=[]
+    timeinterval9=[]
+    timeinterval10=[]
     prev=0
     for i in range (0, len(peaks)):
-        if peaktime[i]>lower and peaktime<upper:
-            if peaks[i]>prev:
-                true_max=peaks[i]
-                prev=peaks[i]
-            else: 
-                lower+=384
-                upper+=384
-                prev=peaks[i]
-        truepeaks.append(true_max)
-    return(truepeaks)
+        if upper>peaktime[i]>lower:
+            timeinterval1.append(peaks[i])
+        if upper+500>peaktime[i]>lower+500:
+            timeinterval2.append(peaks[i])
+        if upper+1000>peaktime[i]>lower+1000:
+            timeinterval3.append(peaks[i])
+        if upper+1500>peaktime[i]>lower+1500:
+            timeinterval4.append(peaks[i])
+        if upper+2000>peaktime[i]>lower+2000:
+             timeinterval5.append(peaks[i])
+        if upper+2500>peaktime[i]>lower+2500:
+             timeinterval6.append(peaks[i])
+        if upper+3000>peaktime[i]>lower+3000:
+             timeinterval7.append(peaks[i])
+        if upper+3500>peaktime[i]>lower+3500:
+             timeinterval8.append(peaks[i])
+        if upper+4000>peaktime[i]>lower+4000:
+             timeinterval9.append(peaks[i])
+        if upper+4500>peaktime[i]>lower+5000:
+            timeinterval10.append(peaks[i])
+        else:
+            pass
+    return(timeinterval1, timeinterval2, timeinterval3, timeinterval4, timeinterval5, timeinterval6, timeinterval7, timeinterval8, timeinterval9, timeinterval10)
+
+print(true_peakvalley(peaks, valleys, peaktime, valleytime))
+
+def true_peakvalley(peaks, valleys, peaktime, valleytime):
+    lower=0
+    upper=500
+    truepeaks=[]
+    truevalleys=[]
+    truepeaktime=[]
+    truevalleytime=[]
+    timeinterval1=[]
+    timeinterval2=[]
+    timeinterval3=[]
+    timeinterval4=[]
+    timeinterval5=[]
+    timeinterval6=[]
+    timeinterval7=[]
+    timeinterval8=[]
+    timeinterval9=[]
+    timeinterval10=[]
+    prev=0
+    for i in range (0, len(peaks)):
+        if upper>peaktime[i]>lower:
+            timeinterval1.append(peaks[i])
+        if upper+500>peaktime[i]>lower+500:
+            timeinterval2.append(peaks[i])
+        if upper+1000>peaktime[i]>lower+1000:
+            timeinterval3.append(peaks[i])
+        if upper+1500>peaktime[i]>lower+1500:
+            timeinterval4.append(peaks[i])
+        if upper+2000>peaktime[i]>lower+2000:
+             timeinterval5.append(peaks[i])
+        if upper+2500>peaktime[i]>lower+2500:
+             timeinterval6.append(peaks[i])
+        if upper+3000>peaktime[i]>lower+3000:
+             timeinterval7.append(peaks[i])
+        if upper+3500>peaktime[i]>lower+3500:
+             timeinterval8.append(peaks[i])
+        if upper+4000>peaktime[i]>lower+4000:
+             timeinterval9.append(peaks[i])
+        if upper+4500>peaktime[i]>lower+5000:
+            timeinterval10.append(peaks[i])
+        else:
+            pass
+    return(timeinterval1, timeinterval2, timeinterval3, timeinterval4, timeinterval5, timeinterval6, timeinterval7, timeinterval8, timeinterval9, timeinterval10)
 
 print(true_peakvalley(peaks, valleys, peaktime, valleytime))
