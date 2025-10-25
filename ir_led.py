@@ -305,122 +305,127 @@ red_2 = [22066.1318, 22101.5035, 22043.1473, 22040.9235, 22090.81001, 22113.0756
          21974.3207, 21947.7486, 22000.0815, 21990.0928, 22070.8741, 22051.2066, 22088.6635, 22058.2197, 22107.6471, 22104.0391, 
          22097.3292, 22123.6031, 22114.4786, 22042.7791, 22061.7681, 22059.9562, 22043.3352, 22077.5808, 22023.2978, 22049.2391, 
          22032.7983, 22019.6407, 22069.2536, 22060.9352, 21986.0328, 22039.1793, 22003.5438, 22056.4636, 22025.8698, 22051.2231]
+def main(time, points):
+    def plot_peaks(time, points, peaks, time_peaks, valleys, time_valley):
 
-def plot_peaks(time, ir, peaks, time_peaks, valleys, time_valley):
+        plt.figure()
+        plt.plot(time, points)
+        plt.scatter(time_peaks, peaks, c='r')
+        plt.scatter(time_valley, valleys, c='g')
+        plt.legend()
+        plt.show()
 
-    plt.figure()
-    plt.plot(time, ir)
-    plt.scatter(time_peaks, peaks, c='r')
-    plt.scatter(time_valley, valleys, c='g')
-    plt.legend()
-    plt.show()
-
-def max_finder(time_1_ms, ir_1):
-    max=0
-    prev=0
-    for i in range (1, len(ir_1)-1):
-        if ir_1[i]>prev:
-            max=ir_1[i]
-            prev=ir_1[i]
-        else:
-            pass
-    return(max)
-def min_finder(time_1_ms, ir_1):
-    min=0
-    prev=ir_1[1]
-    for i in range (1, len(ir_1)-1):
-        if ir_1[i]<prev:
-            min=ir_1[i]
-            prev=ir_1[i]
-        else: 
-            pass
-    return(min)
-
-def tolerance(max,min):
-    max=max_finder(time_1_ms, ir_1)
-    min=min_finder(time_1_ms, ir_1)
-    tolerance1=max*.0005
-    bound1=max-tolerance1
-    tolerance2=min*.0005
-    bound2=min+tolerance2
-    return(bound1, bound2)
-
-def peak_finder(time_1_ms, ir_1):
-    peaks=[]
-    peaktime=[]
-    valleytime=[]
-    valleys=[]
-    peakpoints=[]
-    valleypoints=[]
-    max=max_finder(time_1_ms, ir_1)
-    min=min_finder(time_1_ms, ir_1)
-    bound1, bound2=tolerance(max, min)
-    for i in range(1, len(ir_1)-1):
-        if ir_1[i]>ir_1[i-1] and ir_1[i]>ir_1[i+1] and bound1<=ir_1[i]<=max:
-            peaks.append(ir_1[i])
-            peaktime.append(time_1_ms[i])
-        elif ir_1[i]<ir_1[i-1] and ir_1[i]<ir_1[i+1] and min<=ir_1[i]<=bound2:
-            valleys.append(ir_1[i])
-            valleytime.append(time_1_ms[i])
-        else: 
-            pass
-    return(peaks, valleys, peaktime, valleytime)
-
-
-peaks, valleys, peaktime, valleytime = peak_finder(time_1_ms, ir_1)
-
-print(peak_finder(time_1_ms, ir_1))
-
-plot_peaks(time_1_ms, ir_1, peaks=peaks, time_peaks=peaktime, valleys=valleys, time_valley=valleytime)
-                
-def truepeaks(peaktime, peaks):
-    truepeaks = []
-    for i in range(len(peaktime)):  
-        if i == 0:  
-            if len(peaktime) > 1 and peaktime[i+1] - peaktime[i] < 200:
-                truepeaks.append(max(peaks[i], peaks[i+1]))
+    def max_finder(time, points):
+        max=0
+        prev=0
+        for i in range (1, len(points)-1):
+            if points[i]>prev:
+                max=points[i]
+                prev=points[i]
             else:
-                truepeaks.append(peaks[i])
-        elif i == len(peaktime) - 1:  
-            if peaktime[i] - peaktime[i-1] < 200:
-                truepeaks.append(max(peaks[i], peaks[i-1]))
-            else:
-                truepeaks.append(peaks[i])
-        else:
-            if peaktime[i+1] - peaktime[i] < 200 and peaktime[i] - peaktime[i-1] < 200:
-                truepeaks.append(max(peaks[i-1], peaks[i], peaks[i+1]))
-            elif peaktime[i] - peaktime[i-1] < 200 and peaktime[i-1]-peaktime[i-2]>200:
-                truepeaks.append(max(peaks[i], peaks[i-1]))
-            elif peaktime[i+1]-peaktime[i]>200 and peaktime[i]-peaktime[i-1]>200:
-                truepeaks.append(peaks[i])
+                pass
+        return(max)
+    def min_finder(time, points):
+        min=0
+        prev=points[1]
+        for i in range (1, len(points)-1):
+            if points[i]<prev:
+                min=points[i]
+                prev=points[i]
             else: 
                 pass
-    return truepeaks
+        return(min)
 
-print(truepeaks(peaktime, peaks))
+    def tolerance(max,min):
+        max=max_finder(time, points)
+        min=min_finder(time, points)
+        tolerance1=max*.0005
+        bound1=max-tolerance1
+        tolerance2=min*.0005
+        bound2=min+tolerance2
+        return(bound1, bound2)
 
-def truevalleys(valleytime, valleys):
-    truevalleys = []
-    for i in range(len(valleytime)):  
-        if i == 0:  
-            if len(valleytime) > 1 and valleytime[i+1] - valleytime[i] < 200:
-                truevalleys.append(min(valleys[i], valleys[i+1]))
-            else:
-                truevalleys.append(valleys[i])
-        elif i == len(valleytime) - 1:  
-            if valleytime[i] - valleytime[i-1] < 200:
-                truevalleys.append(min(valleys[i], valleys[i-1]))
-            else:
-                truevalleys.append(valleys[i])
-        else:
-            if valleytime[i+1] - valleytime[i] < 200 and valleytime[i] - valleytime[i-1] < 200:
-                truevalleys.append(min(valleys[i-1], valleys[i], valleys[i+1]))
-            elif valleytime[i] - valleytime[i-1] < 200 and valleytime[i-1]-valleytime[i-2]>200:
-                truevalleys.append(min(valleys[i], valleys[i-1]))
-            elif valleytime[i+1]-valleytime[i]>200 and valleytime[i]-valleytime[i-1]>200:
-                truevalleys.append(valleys[i])
+    def peak_finder(time, points):
+        peaks=[]
+        peaktime=[]
+        valleytime=[]
+        valleys=[]
+        peakpoints=[]
+        valleypoints=[]
+        max=max_finder(time, points)
+        min=min_finder(time, points)
+        bound1, bound2=tolerance(max, min)
+        for i in range(1, len(points)-1):
+            if points[i]>points[i-1] and points[i]>points[i+1] and bound1<=points[i]<=max:
+                peaks.append(points[i])
+                peaktime.append(time[i])
+            elif points[i]<points[i-1] and points[i]<points[i+1] and min<=points[i]<=bound2:
+                valleys.append(points[i])
+                valleytime.append(time[i])
             else: 
                 pass
-    return truevalleys
+        return(peaks, valleys, peaktime, valleytime)
 
-print (truevalleys(valleytime, valleys))
+
+    peaks, valleys, peaktime, valleytime = peak_finder(time, points)
+
+    print(peak_finder(time, points))
+
+    plot_peaks(time, points, peaks=peaks, time_peaks=peaktime, valleys=valleys, time_valley=valleytime)
+                    
+    def truepeaks(peaktime, peaks):
+        truepeaks = []
+        for i in range(len(peaktime)):  
+            if i == 0:  
+                if len(peaktime) > 1 and peaktime[i+1] - peaktime[i] < 200:
+                    truepeaks.append(max(peaks[i], peaks[i+1]))
+                else:
+                    truepeaks.append(peaks[i])
+            elif i == len(peaktime) - 1:  
+                if peaktime[i] - peaktime[i-1] < 200:
+                    truepeaks.append(max(peaks[i], peaks[i-1]))
+                else:
+                    truepeaks.append(peaks[i])
+            else:
+                if peaktime[i+1] - peaktime[i] < 200 and peaktime[i] - peaktime[i-1] < 200:
+                    truepeaks.append(max(peaks[i-1], peaks[i], peaks[i+1]))
+                elif peaktime[i] - peaktime[i-1] < 200 and peaktime[i-1]-peaktime[i-2]>200:
+                    truepeaks.append(max(peaks[i], peaks[i-1]))
+                elif peaktime[i+1]-peaktime[i]>200 and peaktime[i]-peaktime[i-1]>200:
+                    truepeaks.append(peaks[i])
+                else: 
+                    pass
+        return truepeaks
+
+    print(truepeaks(peaktime, peaks))
+
+    def truevalleys(valleytime, valleys):
+        truevalleys = []
+        for i in range(len(valleytime)):  
+            if i == 0:  
+                if len(valleytime) > 1 and valleytime[i+1] - valleytime[i] < 200:
+                    truevalleys.append(min(valleys[i], valleys[i+1]))
+                else:
+                    truevalleys.append(valleys[i])
+            elif i == len(valleytime) - 1:  
+                if valleytime[i] - valleytime[i-1] < 200:
+                    truevalleys.append(min(valleys[i], valleys[i-1]))
+                else:
+                    truevalleys.append(valleys[i])
+            else:
+                if valleytime[i+1] - valleytime[i] < 200 and valleytime[i] - valleytime[i-1] < 200:
+                    truevalleys.append(min(valleys[i-1], valleys[i], valleys[i+1]))
+                elif valleytime[i] - valleytime[i-1] < 200 and valleytime[i-1]-valleytime[i-2]>200:
+                    truevalleys.append(min(valleys[i], valleys[i-1]))
+                elif valleytime[i+1]-valleytime[i]>200 and valleytime[i]-valleytime[i-1]>200:
+                    truevalleys.append(valleys[i])
+                else: 
+                    pass
+        return truevalleys
+
+    print (truevalleys(valleytime, valleys))
+
+
+if __name__ == '__main__':
+    main(time_1_ms, ir_1)
+print(main(time_1_ms, ir_1))
