@@ -374,29 +374,53 @@ print(peak_finder(time_1_ms, ir_1))
 plot_peaks(time_1_ms, ir_1, peaks=peaks, time_peaks=peaktime, valleys=valleys, time_valley=valleytime)
                 
 def truepeaks(peaktime, peaks):
-    truepeaks=[]
-    for i in range (1, len(peaktime)+1):
-        if peaktime[i+1]-peaktime[i]<200 and peaktime[i]-peaktime[i-1]<200:
-            if peaks[i-1]<peaks[i]>peaktime[i+1]:
-                truepeaks.append(peaks[i])
-            elif peaks[i-1]>peaks[i] and peaks[i-1]>peaks[i+1]:
-                truepeaks.append(peaks[i-1])
+    truepeaks = []
+    for i in range(len(peaktime)):  
+        if i == 0:  
+            if len(peaktime) > 1 and peaktime[i+1] - peaktime[i] < 200:
+                truepeaks.append(max(peaks[i], peaks[i+1]))
             else:
-                truepeaks.append(peaks[i+1])
-        if peaktime[i+1]-peaktime[i]<200:
-            if peaks[i+1]<peaks[i]:
                 truepeaks.append(peaks[i])
+        elif i == len(peaktime) - 1:  
+            if peaktime[i] - peaktime[i-1] < 200:
+                truepeaks.append(max(peaks[i], peaks[i-1]))
             else:
-                truepeaks.append(peaks[i+1])
-        if peaktime[i]-peaktime[i-1]<200:
-            if peaks[i-1]<peaks[i]:
                 truepeaks.append(peaks[i])
-            else:
-                truepeaks.append(peaks[i-1])
         else:
-            truepeaks.append((peaks[i-1]))
-    return(truepeaks)
+            if peaktime[i+1] - peaktime[i] < 200 and peaktime[i] - peaktime[i-1] < 200:
+                truepeaks.append(max(peaks[i-1], peaks[i], peaks[i+1]))
+            elif peaktime[i] - peaktime[i-1] < 200 and peaktime[i-1]-peaktime[i-2]>200:
+                truepeaks.append(max(peaks[i], peaks[i-1]))
+            elif peaktime[i+1]-peaktime[i]>200 and peaktime[i]-peaktime[i-1]>200:
+                truepeaks.append(peaks[i])
+            else: 
+                pass
+    return truepeaks
 
 print(truepeaks(peaktime, peaks))
 
+def truevalleys(valleytime, valleys):
+    truevalleys = []
+    for i in range(len(valleytime)):  
+        if i == 0:  
+            if len(valleytime) > 1 and valleytime[i+1] - valleytime[i] < 200:
+                truevalleys.append(min(valleys[i], valleys[i+1]))
+            else:
+                truevalleys.append(valleys[i])
+        elif i == len(valleytime) - 1:  
+            if valleytime[i] - valleytime[i-1] < 200:
+                truevalleys.append(min(valleys[i], valleys[i-1]))
+            else:
+                truevalleys.append(valleys[i])
+        else:
+            if valleytime[i+1] - valleytime[i] < 200 and valleytime[i] - valleytime[i-1] < 200:
+                truevalleys.append(min(valleys[i-1], valleys[i], valleys[i+1]))
+            elif valleytime[i] - valleytime[i-1] < 200 and valleytime[i-1]-valleytime[i-2]>200:
+                truevalleys.append(min(valleys[i], valleys[i-1]))
+            elif valleytime[i+1]-valleytime[i]>200 and valleytime[i]-valleytime[i-1]>200:
+                truevalleys.append(valleys[i])
+            else: 
+                pass
+    return truevalleys
 
+print (truevalleys(valleytime, valleys))
