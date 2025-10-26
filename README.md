@@ -36,6 +36,9 @@ Describe why the output is correct or how you know there are errors and what you
 
 What features do you plan to contribute in Phase 2?
 
+## Important Information for C Milestone
+Link to tinkercad simulation:<https://www.tinkercad.com/things/1po8mhyGH8K-pulse-ox/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard&sharecode=wAJScYtuFuK0lP9Q5I1MCP-f-150HWqR80kMAPzmX44>
+
 ## Authors and Acknowledgment
 
 Show your appreciation to those who have contributed to the project.

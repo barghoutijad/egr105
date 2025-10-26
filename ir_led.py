@@ -1,7 +1,7 @@
 from data_cms import *
 def peakfinder(time, points, interval):
-    truepeaks=[]
-    truevalleys=[]
+    truepeaksir=[]
+    truevalleysir=[]
     i=0
     overallmax=max(points)
     overallmin=min(points)
@@ -14,10 +14,10 @@ def peakfinder(time, points, interval):
             intervaltimevalues.append(time[g])
             g+=1
         i=g
-        truepeaks.append(max(intervalvalues))
+        truepeaksir.append(max(intervalvalues))
         if g==len(time):
             break
-        truevalleys.append(min(intervalvalues))
-    return(truepeaks, truevalleys)
+        truevalleysir.append(min(intervalvalues))
+    return(truepeaksir, truevalleysir)
 
 print(peakfinder(time_1_ms, ir_1, 730))
