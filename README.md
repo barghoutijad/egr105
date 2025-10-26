@@ -16,7 +16,7 @@ Let people know what your project can do specifically.
 
 ### Bernadette
 
-This is a practice of merging while using the git repository. We are working on this on october 16. 
+I mainly worked on the code to find the peaks and valleys of the red points and ir points. The code is the same for both functions, but it should be able to work properly even though the red and ir data is slightly different. To run these functions, you need the time, the ir points, the red points, and an interval. The interval is the time it for the data to go from its ground value (the average between the max and min) to its ground value again twice. I originally wrote a function, where the interval did not need to be known, however, it did not properly work for data sets with more noise. The output for these functions should be two lists, one containing all the peaks for the data and one with all the valleys. 
 
 ### Jad
 
