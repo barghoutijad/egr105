@@ -19,5 +19,4 @@ def peakfinder(time, points, interval):
             break
         truevalleysir.append(min(intervalvalues))
     return(truepeaksir, truevalleysir)
-
 print(peakfinder(time_1_ms, ir_1, 730))

@@ -42,7 +42,7 @@ def spcalc(redmin, redmax, irmin, irmax):
     return(S)
 
 def heartrate(redmin, redmax, irmin, irmax, time):
-    totaltime=time[-1]
+    totaltime=time[-1]/1000
     Rate=len(redmax)/(totaltime)*60
     return Rate
 
