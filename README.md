@@ -20,7 +20,7 @@ I mainly worked on the code to find the peaks and valleys of the red points and 
 
 ### Jad
 
-I mainly worked on the code that would calculate SpO2 and heart rate from sensor data. Writing a python function that processed the infrared and red LED signal peaks and valleys to compute their AC and DC components. Then I determined the ration (R) between them and used that to estimate the SpO2 data. Additonaly, I included a validity and check to ensure that the data given contatined enough peaks and valleys for the measuresments to be accurate. Lastly, I tested the function after my team determined the IR and Red data and updated my code with those peaks and valleys.
+I mainly worked on the code that would calculate SpO2 and heart rate from sensor data. Writing a python function that processed the infrared and red LED signal peaks and valleys to compute R. Then I determined the ration (R) between them and used that to estimate the SpO2 data. Additonaly, I included a validity and check to ensure that the data given contatined enough peaks and valleys for the measuresments to be accurate. Lastly, I tested the function after my team determined the IR and Red data and updated my code with those peaks and valleys.
 
 ### Sydney
 Learning how to use arduino and tinkerCAD

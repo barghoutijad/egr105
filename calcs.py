@@ -1,46 +1,57 @@
-#Calculates Sp02 and heart rate, and checks if data set is valid
-def analyze_data(ir_min, ir_max, red_min, red_max):
+from data_cms import *
+irmax=[20277.86, 20271.74, 20279.66, 20274.79, 20273.04, 20280.58, 20272.83]
+irmin=[19964.89, 19961.41, 19964.28, 19964.07, 19964.7, 19957.69]
+redmax=[22173.75, 22178.13, 22187.8, 22175.76, 22182.96, 22185.88, 22186.36]
+redmin=[22009.57, 21999.15, 22001.61, 22008.21, 22008.88, 22003.03]
 
-    #  Step 1: Check dataset validity 
-    valid_dataset = (
-        len(ir_min) >= 5 and len(ir_max) >= 5 and
-        len(red_min) >= 5 and len(red_max) >= 5
-    )
+def validset(redmin, redmax, irmin, irmax):
+    valid=None
+    if len(redmin)>=5:
+        valid=True
+    else:
+        valid=False
+        return valid
+    if len(redmax)>=5:
+        valid=True
+    else:
+        valid=False
+        return valid
+    if len(irmin)>=5:
+        valid=True
+    else:
+        valid=False
+        return valid
+    if len(irmax)>=5:
+        valid=True
+    else:
+        valid=False
+        return valid
+    return valid
+def spcalc(redmin, redmax, irmin, irmax):
+    num=0
+    den=0
+    S=0
+    overallredmax=max(redmax)
+    overallredmin=min(redmax)
+    overallirmax=max(irmax)
+    overallirmin=min(irmin)
+    num=(overallredmax-overallredmin)/(overallredmin)
+    den=(overallirmax-overallirmin)/overallirmin
+    R=num/den
+    S=110-25*R
+    return(S)
 
-    if not valid_dataset:
-        return (None, None, False)
+def heartrate(redmin, redmax, irmin, irmax, time):
+    totaltime=time[-1]/1000
+    Rate=len(redmax)/(totaltime)*60
+    return Rate
 
-    #  Step 2: Calculate average AC (peak-to-valley) and DC (mean) components 
-    # AC = max - min 
-    # DC = average of signal 
-    ir_ac = sum([(ir_max[i] - ir_min[i]) for i in range(min(len(ir_max), ir_min))]) / len(ir_max)
-    red_ac = sum([(red_max[i] - red_min[i]) for i in range(min(len(red_max), red_min))]) / len(red_max)
-   
-    ir_dc = sum((ir_min + ir_max))/ len(ir_max + ir_min)
-    red_dc = sum((red_max + red_min))/ len(red_max + red_min)
-    # Step 3: Calculate R value
-    # R = (AC_red / DC_red) / (AC_ir / DC_ir)
-    R = (red_ac/ red_dc ) / (ir_ac/ ir_dc)
+def main(redmin, redmax, irmin, irmax, time):
+    if validset(redmin, redmax, irmin, irmax)==True:
+        S=spcalc(redmin, redmax, irmin, irmax)
+        Rate=heartrate(redmin,redmax,irmin, irmax, time)
+        return S, Rate
+    else:
+        pass
+print (main(redmin, redmax, irmin, irmax, time_1_ms))
 
-    #  Step 4: Calculate SpO2 using the standard empirical formula 
-     # SpO2 = 110 - 25 * R
-    spo2 = 110 - 25 * R
-
-    # Step 5: Estimate heart rate (bpm) 
-    heart_rate = len(ir_max) * 12
-    
-    return(round(spo2, 2), round(heart_rate, 1), True)
-
-
-# --- Example test run ---
-if __name__ == "__main__":
-    ir_max = [20229.261, 20239.3684, 20264.5608, 20246.0329, 20232.7577, 20223.5485, 20241.2171, 20214.2377, 20174.9115, 20180.2148, 20179.1558, 20194.2047]
-    ir_min = [19990.4222, 20009.9763, 20003.0825, 20019.2281, 19985.6693, 19989.7667, 19981.9806, 19961.1351, 19955.9076, 19964.6239, 19966.5135]
-    red_max = [22163.1084, 22142.4931, 22180.4186, 22167.7092, 22180.8843, 22145.9382, 22157.1435, 22159.0938, 22105.5245, 22105.7938, 22100.9574, 22123.6031]
-    red_min = [21980.2604, 21999.001, 22005.0771, 21975.0919, 21982.4018, 21987.15001, 21964.4666, 21932.3981, 21921.1815, 21926.8996, 21927.5147]
-
-    spo2, bpm, valid = analyze_data(ir_min, ir_max, red_min, red_max)
-
-    print(f"Valid Data: {valid}")
-    print(f"SpO2: {spo2}%")
-    print(f"Heart Rate: {bpm} bpm")
