@@ -69,7 +69,7 @@ def spcalc(redmin, redmax, irmin, irmax):
     den=0
     S=0
     overallredmax=max(redmax)
-    overallredmin=min(redmax)
+    overallredmin=min(redmin)
     overallirmax=max(irmax)
     overallirmin=min(irmin)
     num=(overallredmax-overallredmin)/(overallredmin)

@@ -1,33 +1,37 @@
 # PulseOx 2
 
 ## Description
-
-What problem are you solving? 
+Sicknesses are rampant worldwide. People often get the Flu, COVID-19, and other diseases that cause difficulty breathing. A pulse oximeter measures the oxygen in the blood, which can then be used to determine if a patient is having extensive breathing issues. Our project is to create a pulse oximeter using an Arduino board. Knowing blood oxygen levels is crucial to seeing if a person is getting enough oxygen. Our body needs oxygen to function, and if a person is not getting enough oxygen, their body shuts down. SPO2 levels less than 88% are considered critical. 
 
 ### Background
 
-What is the context for your project? What are the scientific principles behind your project?
+A *pulse oximeter* gives a fast, non-invasive estimation of how much hemoglobin in the body is saturated with oxygen. It works by measuring the absorption of light and the light emission of two different types of hemoglobin: taut(T) and relaxed (R). *Taut Hemoglobin* or *T Hemoglobin* is the hemoglobin in a deoxygenated state, and *Relaxed Hemoglobin* or *R Hemoglobin* is the hemoglobin in an oxygenated state. 
 
-### Features
+*Blood Oxygen Saturation (SpO2)* is the percentage of hemoglobin in the body that is carrying oxygen. It is important because it tells medical professionals how well the tissues and organs of the body are being supplied with oxygen. 
+Blood Oxygen Saturation is calculated by the ratio of T hemoglobin to R hemoglobin. The formula follows: Hb[O2]/(Hb[O2]+[Hb]).
 
-Let people know what your project can do specifically.
+*Heart Rate* is the number of times the heart beats in one minute. Heart rate is an indicator of overall health, and an abnormal or unhealthy heart rate can point to larger and more grave health issues. 
+Heart rate is calculated by counting the number of times the heart beats in a given amount of time (ex: 15 seconds) and multiplying that amount of time by a number that yields 60 seconds (ex: 15x4=60). The formula follows: (number of beats in 15 seconds)x4.
+Heart rate can also be calculated by analyzing IR Resistances (in Ohms) and times (in milliseconds). IR stands for *infrared light*, and resistances refer to how the phototransistor's electrical resistance changes in response to variations in the amount of infrared light it detects. As blood volume fluctuates with each heartbeat, the phototransistor's resistance changes over a span of time (in milliseconds), which is then converted into a measurable electrical signal to track pulse rate.
 
 ## Usage
 
 ### Bernadette
 
-I mainly worked on the code to find the peaks and valleys of the red points and IR points. The code is the same for both functions, but it should be able to work properly even though the red and ir data is slightly different. To run these functions, you need the time, the IR points, the red points, and an interval. The interval is the time it takes for the data to go from its ground value (the average between the max and min) to its ground value again twice. For the time_1_ms data sets, the interval is 730ms, and for the time_2_ms data sets, the interval is 430. I originally wrote a function where the interval did not need to be known; however, it did not properly work for data sets with more noise. The output for these functions should be two lists, one containing all the peaks for the data and one containing all the valleys. 
+I mainly worked on the code to find the peaks and valleys of the red points and IR points. The code is the same for both functions, but it should be able to work properly even though the red and IR data are slightly different. To run these functions, you need the time, the IR points, the red points, and an interval. The interval is the time it takes for the data to go from its ground value (the average between the max and min) to its ground value again twice. For the time_1_ms data sets, the interval is 730ms, and for the time_2_ms data sets, the interval is 430. I originally wrote a function where the interval did not need to be known; however, it did not properly work for data sets with more noise. The output for these functions should be two lists, one containing all the peaks for the data and one containing all the valleys. 
 
 ### Jad
 
-I mainly worked on the code that would calculate SpO2 and heart rate from sensor data. Writing a python function that processed the infrared and red LED signal peaks and valleys to compute R. Then I determined the ration (R) between them and used that to estimate the SpO2 data. Additonaly, I included a validity and check to ensure that the data given contatined enough peaks and valleys for the measuresments to be accurate. Lastly, I tested the function after my team determined the IR and Red data and updated my code with those peaks and valleys.
+I mainly worked on the code that would calculate SpO2 and heart rate from sensor data. Writing a python function that processed the infrared and red LED signal peaks and valleys to compute R. Then I determined the ration (R) between them and used that to estimate the SpO2 data. Additonaly, I included a validity check to ensure that the data given contained enough peaks and valleys for the measuresments to be accurate. Lastly, I tested the function after my team determined the IR and Red data and updated my code with those peaks and valleys.
 
 ### Sydney
 Learning how to use arduino and tinkerCAD
 How to run team member's program. How to input data and what kind of output to expect.
 
 ## Testing
-We tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points, and they did for both the first and second data sets for both red and ir. I also calculated the heart rate and SPO2 value by hand for the ir_1 and red_1, and it matches up with the calculated value. We are not 100% certain that this is the correct heart rate and SPO2 value, but it should line up relatively closely. In Phase 2, we hope to find a better way to verify that our function is returning the proper heart rate and SPO2 value. 
+We tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points, and they did for both the first and second data sets for both red and ir. I also calculated the heart rate and SPO2 value by hand for the ir_1 and red_1, and they matched the calculated value. We are not 100% certain that this is the correct heart rate and SPO2 value, but it should line up relatively closely. In Phase 2, we hope to find a better way to verify that our function is returning the proper heart rate and SPO2 value. 
+
+One thing we noticed while testing was that our SPO2 calculation was originally incorrect. It was displaying a value >100% which is not possible. After looking at the calculation code more in depth we determined that there was a small error that we easily fixed. 
 
 To run the test cases, you need the data from data.cms.py and an interval. For the data with time_1_ms, the interval is 730, and for the data with time_2_ms, the interval is 430. 
 
@@ -40,9 +44,11 @@ Link to tinkercad simulation:<https://www.tinkercad.com/things/1po8mhyGH8K-pulse
 
 ## Authors and Acknowledgment
 
-We would like to thank Professor Lipp for her guidance and expertise. She gave us the tools neccesary to write the code and helped us along the way. 
+We would like to thank Professor Lipp for her guidance and expertise. She gave us the tools necessary to write the code and helped us along the way. 
 
-Additioanlly, we would like to thank Annika for helping debug the code. Annika helped us figure out why our code was not working properly and helped guide us to produce a better code that works for all the data sets. 
+Additionally, we would like to thank Annika for helping debug the code. Annika helped us figure out why our code was not working properly and helped guide us to produce better code that works for all the data sets.
+
+Lastly, we would like thank our team Bernadette, Jad, and Sydney for their hard work and dedication. We all worked together to debug code. 
 
 
 # Pulse Ox Milestone D
