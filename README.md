@@ -27,10 +27,9 @@ Learning how to use arduino and tinkerCAD
 How to run team member's program. How to input data and what kind of output to expect.
 
 ## Testing
-We tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points and they did for both the first and second data sets for both red and ir. 
-Describe what test cases you are providing with your project and how to run them.
+We tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points, and they did for both the first and second data sets for both red and ir. I also calculated the heart rate and SPO2 value by hand for the ir_1 and red_1, and it matches up with the calculated value. We are not 100% certain that this is the correct heart rate and SPO2 value, but it should line up relatively closely. In Phase 2, we hope to find a better way to verify that our function is returning the proper heart rate and SPO2 value. 
 
-Describe why the output is correct or how you know there are errors and what you plan to do in Phase 2 to address them.
+To run the test cases, you need the data from data.cms.py and an interval. For the data with time_1_ms, the interval is 730, and for the data with time_2_ms, the interval is 430. 
 
 ## Roadmap
 
@@ -41,7 +40,10 @@ Link to tinkercad simulation:<https://www.tinkercad.com/things/1po8mhyGH8K-pulse
 
 ## Authors and Acknowledgment
 
-Show your appreciation to those who have contributed to the project.
+We would like to thank Professor Lipp for her guidance and expertise. She gave us the tools neccesary to write the code and helped us along the way. 
+
+Additioanlly, we would like to thank Annika for helping debug the code. Annika helped us figure out why our code was not working properly and helped guide us to produce a better code that works for all the data sets. 
+
 
 # Pulse Ox Milestone D
 
