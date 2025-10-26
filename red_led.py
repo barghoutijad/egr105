@@ -20,4 +20,4 @@ def peakfinder(time, points, interval):
         truevalleysred.append(min(intervalvalues))
     return(truepeaksred, truevalleysred)
 
-print(peakfinder(time_1_ms, red_1, 730))
+print(peakfinder(time_2_ms, red_2, 430))

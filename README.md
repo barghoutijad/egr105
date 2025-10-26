@@ -16,7 +16,7 @@ Let people know what your project can do specifically.
 
 ### Bernadette
 
-I mainly worked on the code to find the peaks and valleys of the red points and ir points. The code is the same for both functions, but it should be able to work properly even though the red and ir data is slightly different. To run these functions, you need the time, the ir points, the red points, and an interval. The interval is the time it for the data to go from its ground value (the average between the max and min) to its ground value again twice. I originally wrote a function, where the interval did not need to be known, however, it did not properly work for data sets with more noise. The output for these functions should be two lists, one containing all the peaks for the data and one with all the valleys. 
+I mainly worked on the code to find the peaks and valleys of the red points and IR points. The code is the same for both functions, but it should be able to work properly even though the red and ir data is slightly different. To run these functions, you need the time, the IR points, the red points, and an interval. The interval is the time it takes for the data to go from its ground value (the average between the max and min) to its ground value again twice. For the time_1_ms data sets, the interval is 730ms, and for the time_2_ms data sets, the interval is 430. I originally wrote a function where the interval did not need to be known; however, it did not properly work for data sets with more noise. The output for these functions should be two lists, one containing all the peaks for the data and one containing all the valleys. 
 
 ### Jad
 
@@ -27,7 +27,7 @@ Learning how to use arduino and tinkerCAD
 How to run team member's program. How to input data and what kind of output to expect.
 
 ## Testing
-
+We tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points and they did for both the first and second data sets for both red and ir. 
 Describe what test cases you are providing with your project and how to run them.
 
 Describe why the output is correct or how you know there are errors and what you plan to do in Phase 2 to address them.

@@ -95,7 +95,7 @@ def main(time, redpoints, irpoints, interval):
     return redmax, redmin, irmax, irmin, S, Rate
 
 if __name__ == '__main__':
-    main(time_1_ms, ir_1, red_1, 730)
-    print(main(time_1_ms, ir_1, red_1, 730))
+    main(time_2_ms, red_2, ir_2, 430)
+    print(main(time_2_ms, red_2, ir_2, 430))
 
 
