@@ -97,5 +97,7 @@ def main(time, redpoints, irpoints, interval):
 if __name__ == '__main__':
     main(time_2_ms, red_2, ir_2, 430)
     print(main(time_2_ms, red_2, ir_2, 430))
+    main(time_1_ms, red_1, ir_1, 730)
+    print(main(time_1_ms, red_1, ir_1, 730))
 
 
