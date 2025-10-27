@@ -5,28 +5,13 @@ redmax=[22173.75, 22178.13, 22187.8, 22175.76, 22182.96, 22185.88, 22186.36]
 redmin=[22009.57, 21999.15, 22001.61, 22008.21, 22008.88, 22003.03]
 
 def validset(redmin, redmax, irmin, irmax):
-    valid=None
-    if len(redmin)>=5:
-        valid=True
-    else:
-        valid=False
-        return valid
-    if len(redmax)>=5:
-        valid=True
-    else:
-        valid=False
-        return valid
-    if len(irmin)>=5:
-        valid=True
-    else:
-        valid=False
-        return valid
-    if len(irmax)>=5:
-        valid=True
-    else:
-        valid=False
-        return valid
-    return valid
+  valid_dataset = (
+        len(irmin) >= 5 and len(irmax) >= 5 and
+        len(redmin) >= 5 and len(redmax) >= 5
+  )
+  if not valid_dataset:
+        return False
+
 def spcalc(redmin, redmax, irmin, irmax):
     num=0
     den=0
@@ -42,12 +27,11 @@ def spcalc(redmin, redmax, irmin, irmax):
     return(S)
 
 def heartrate(redmin, redmax, irmin, irmax, time):
-    totaltime=time[-1]/1000
-    Rate=len(redmax)/(totaltime)*60
-    return Rate
+    heart_rate = len(irmax) * 12
+    return heart_rate
 
 def main(redmin, redmax, irmin, irmax, time):
-    if validset(redmin, redmax, irmin, irmax)==True:
+    if validset(redmin, redmax, irmin, irmax)!=False:
         S=spcalc(redmin, redmax, irmin, irmax)
         Rate=heartrate(redmin,redmax,irmin, irmax, time)
         return S, Rate
