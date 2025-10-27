@@ -25,8 +25,9 @@ I mainly worked on the code to find the peaks and valleys of the red points and 
 I mainly worked on the code that would calculate SpO2 and heart rate from sensor data. Writing a python function that processed the infrared and red LED signal peaks and valleys to compute R. Then I determined the ration (R) between them and used that to estimate the SpO2 data. Additonaly, I included a validity check to ensure that the data given contained enough peaks and valleys for the measuresments to be accurate. Lastly, I tested the function after my team determined the IR and Red data and updated my code with those peaks and valleys.
 
 ### Sydney
-Learning how to use arduino and tinkerCAD
-How to run team member's program. How to input data and what kind of output to expect.
+For this milestone, I learned how to use Arduino and TinkerCAD to build and simulate the pulse oximeter circuit. I set up the LEDs, sensor, and Arduino, and got the code working so it switches between the red and IR LEDs while reading data from the light sensor.
+
+I also learned how to run my teammates’ Python programs, connect everyone’s code together, and debug parts of the code. We tested how to input the sample data files and saw the outputs for SpO₂ and heart rate. The program prints the calculated values if the data is good, or says it’s invalid if not.
 
 ## Testing
 We tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points, and they did for both the first and second data sets for both red and ir. I also calculated the heart rate and SPO2 value by hand for the ir_1 and red_1, and they matched the calculated value. We are not 100% certain that this is the correct heart rate and SPO2 value, but it should line up relatively closely. In Phase 2, we hope to find a better way to verify that our function is returning the proper heart rate and SPO2 value. 
