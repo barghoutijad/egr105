@@ -1,7 +1,7 @@
 # PulseOx 2
 
 ## Description
-Sicknesses are rampant worldwide. People often get the Flu, COVID-19, and other diseases that cause difficulty breathing. A pulse oximeter measures the oxygen in the blood, which can then be used to determine if a patient is having extensive breathing issues. Our project is to create a pulse oximeter using an Arduino board. Knowing blood oxygen levels is crucial to seeing if a person is getting enough oxygen. Our body needs oxygen to function, and if a person is not getting enough oxygen, their body shuts down. SPO2 levels less than 88% are considered critical. 
+Widespread illnesses such as the flu, COVID-19, and other respiratory infections have made breathing-related health issues increasingly common. A pulse oximeter measures the oxygen in the blood, which can then be used to determine if a patient is having extensive breathing issues. Our project is to create a pulse oximeter using an Arduino board. Knowing blood oxygen levels is crucial to seeing if a person is getting enough oxygen. Our body needs oxygen to function, and if a person is not getting enough oxygen, their body shuts down. SPO2 levels less than 88% are considered critical. Our device hopes to alert patients when they need additional oxygen. 
 
 ### Background
 
@@ -18,11 +18,11 @@ Heart rate can also be calculated by analyzing IR Resistances (in Ohms) and time
 
 ### Bernadette
 
-I mainly worked on the code to find the peaks and valleys of the red points and IR points. The code is the same for both functions, but it should be able to work properly even though the red and IR data are slightly different. To run these functions, you need the time, the IR points, the red points, and an interval. The interval is the time it takes for the data to go from its ground value (the average between the max and min) to its ground value again twice. For the time_1_ms data sets, the interval is 730ms, and for the time_2_ms data sets, the interval is 430. I originally wrote a function where the interval did not need to be known; however, it did not properly work for data sets with more noise. The output for these functions should be two lists, one containing all the peaks for the data and one containing all the valleys. 
+I mainly worked on the code to find the peaks and valleys of the red points and IR points. The code is the same for both functions, but it should be able to work properly even though the red and IR data are slightly different. To run these functions, you need the time, the IR points, the red points, and an interval. The interval is the time it takes for the data to go from its ground value (the average between the max and min) to its ground value again twice. For the time_1_ms data sets, the interval is 730ms, and for the time_2_ms data sets, the interval is 430ms. I originally wrote a function where the interval did not need to be known; however, it did not properly work for data sets with more noise. The output for these functions should be two lists, one containing all the peaks for the data and one containing all the valleys. 
 
 ### Jad
 
-I mainly worked on the code that would calculate SpO2 and heart rate from sensor data. Writing a python function that processed the infrared and red LED signal peaks and valleys to compute R. Then I determined the ration (R) between them and used that to estimate the SpO2 data. Additonaly, I included a validity check to ensure that the data given contained enough peaks and valleys for the measuresments to be accurate. Lastly, I tested the function after my team determined the IR and Red data and updated my code with those peaks and valleys.
+I mainly worked on the code that would calculate SpO2 and heart rate from sensor data. First, I wrote a python function that processed the infrared and red LED signal peaks and valleys to compute R. Then I determined the ration (R) between them and used that to estimate the SpO2 data. Additonaly, I included a validity check to ensure that the data given contained enough peaks and valleys for the measuresments to be accurate. Lastly, I tested the function after my team determined the IR and Red data and updated my code with those peaks and valleys.
 
 ### Sydney
 For this milestone, I learned how to use Arduino and TinkerCAD to build and simulate the pulse oximeter circuit. I set up the LEDs, sensor, and Arduino, and got the code working so it switches between the red and IR LEDs while reading data from the light sensor.
