@@ -42,28 +42,13 @@ def peakfinderred(time, points, interval):
     return truepeaksred, truevalleysred
 
 def validset(redmin, redmax, irmin, irmax):
-    valid=None
-    if len(redmin)>=5:
-        valid=True
-    else:
-        valid=False
-        return valid
-    if len(redmax)>=5:
-        valid=True
-    else:
-        valid=False
-        return valid
-    if len(irmin)>=5:
-        valid=True
-    else:
-        valid=False
-        return valid
-    if len(irmax)>=5:
-        valid=True
-    else:
-        valid=False
-        return valid
-    return valid
+  valid_dataset = (
+        len(irmin) >= 5 and len(irmax) >= 5 and
+        len(redmin) >= 5 and len(redmax) >= 5
+  )
+  if not valid_dataset:
+        return False
+
 def spcalc(redmin, redmax, irmin, irmax):
     num=0
     den=0
@@ -79,15 +64,13 @@ def spcalc(redmin, redmax, irmin, irmax):
     return(S)
 
 def heartrate(redmin, redmax, irmin, irmax, time):
-    totaltime=time[-1]/1000
-    Rate=len(redmax)/(totaltime)*60
-    return Rate
-
+    heart_rate = len(irmax) * 12
+    return heart_rate
 
 def main(time, redpoints, irpoints, interval):
     redmax, redmin=peakfinderred(time, redpoints, interval)
     irmax, irmin=peakfinderir(time, irpoints, interval)
-    if validset(redmin, redmax, irmin, irmax)==True:
+    if validset(redmin, redmax, irmin, irmax)!=False:
         S=spcalc(redmin, redmax, irmin, irmax)
         Rate=heartrate(redmin,redmax,irmin, irmax, time)
     else:
