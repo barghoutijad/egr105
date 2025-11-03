@@ -1,5 +1,5 @@
 from data_cms import *
-def peakfinder(time, points, interval):
+def peakfinderred(time, points, interval):
     truepeaksred=[]
     truevalleysred=[]
     i=0
@@ -20,4 +20,4 @@ def peakfinder(time, points, interval):
         truevalleysred.append(min(intervalvalues))
     return(truepeaksred, truevalleysred)
 
-print(peakfinder(time_2_ms, red_2, 430))
+print(peakfinderred(time_2_ms, red_2, 430))
