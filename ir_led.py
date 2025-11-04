@@ -3,8 +3,6 @@ def peakfinderir(time, points, interval):
     truepeaksir=[]
     truevalleysir=[]
     i=0
-    overallmax=max(points)
-    overallmin=min(points)
     while i<(len(time)-1):
         intervalvalues=[]
         intervaltimevalues=[]
