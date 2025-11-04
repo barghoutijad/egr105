@@ -1,15 +1,15 @@
 from data_cms import *
-from calcs import main, sp
+import calcs
 import ir_led
 import red_led
 
 
 def main(time, redpoints, irpoints, interval):
-    redmax, redmin=red_led(time, redpoints, interval)
-    irmax, irmin=ir_led(time, irpoints, interval)
-    if validset(redmin, redmax, irmin, irmax)!=False:
-        S=spcalc(redmin, redmax, irmin, irmax)
-        Rate=heartrate(redmin,redmax,irmin, irmax, time)
+    redmax, redmin=red_led.peakfinderred(time, redpoints, interval)
+    irmax, irmin=ir_led.peakfinderir(time, irpoints, interval)
+    if calcs.validset(redmin, redmax, irmin, irmax)!=False:
+        S=calcs.spcalc(redmin, redmax, irmin, irmax)
+        Rate=calcs.heartrate(redmin,redmax,irmin, irmax, time)
     else:
         pass
     return redmax, redmin, irmax, irmin, S, Rate
