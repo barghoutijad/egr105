@@ -1,4 +1,5 @@
 from data_cms import *
+import statistics
 irmax=[20277.86, 20271.74, 20279.66, 20274.79, 20273.04, 20280.58, 20272.83]
 irmin=[19964.89, 19961.41, 19964.28, 19964.07, 19964.7, 19957.69]
 redmax=[22173.75, 22178.13, 22187.8, 22175.76, 22182.96, 22185.88, 22186.36]
@@ -16,12 +17,12 @@ def spcalc(redmin, redmax, irmin, irmax):
     num=0
     den=0
     S=0
-    overallredmax=max(redmax)
-    overallredmin=min(redmin)
-    overallirmax=max(irmax)
-    overallirmin=min(irmin)
-    num=(overallredmax-overallredmin)/(overallredmin)
-    den=(overallirmax-overallirmin)/overallirmin
+    avgredmax=statistics.mean(redmax)
+    avgredmin=statistics.mean(redmin)
+    avgirmax=statistics.mean(irmax)
+    avgirmin=statistics.mean(irmin)
+    num=(avgredmax-avgredmin)/(avgredmin)
+    den=(avgirmax-avgirmin)/avgirmin
     R=num/den
     S=110-25*R
     return(S)
