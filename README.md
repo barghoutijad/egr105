@@ -50,6 +50,8 @@ We would like to thank Professor Lipp for her guidance and expertise. She gave u
 Additionally, we would like to thank Annika for helping debug the code. Annika helped us figure out why our code was not working properly and helped guide us to produce better code that works for all the data sets.
 
 Lastly, we would like thank our team Bernadette, Jad, and Sydney for their hard work and dedication. We all worked together to debug code. 
+A
+ADD TA'S
 
 
 # Pulse Ox Milestone D
