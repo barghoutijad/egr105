@@ -1,13 +1,39 @@
 void setup() {
-  // put your setup code here, to run once:
-  float max_periodsize[100];  //The maximum period size is 100
-  float periodstored[12];     //The maximum periods that can be stored is 12
-  float test_array[12] = {0, 1, 2, 3, 4, 3, 4, 5, 6, 5, 4, 3};
-  float found_max = find_max_interval(test_array, 5, 8);
-  Serial.println(found_max);
+  Serial.begin(9600);
+  randomSeed(analogRead(0)); // seed random values
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-  int currentindex = 0;  //Intialize the current index as 0
+  for (int i = 0; i < sample_size; i++) {
+    unsigned long start_time = millis();
+    long ir_sum = 0;
+    long red_sum = 0;
+    int count = 0;
+
+    // take multiple readings within 20ms and average them
+    while (millis() - start_time < sample_period) {
+      int ir = random(50000, 60000);  // simulate IR sensor reading
+      int red = random(48000, 58000); // simulate RED sensor reading
+      ir_sum += ir;
+      red_sum += red;
+      count++;
+      delay(1); // short pause between readings
+    }
+
+    ir_values[i] = ir_sum / count;
+    red_values[i] = red_sum / count;
+  }
+
+  // --- Perform simple mock calculations ---
+  // (In reality you’d use a formula, but this simulates change)
+  float spo2 = 95 + random(-2, 3);  // random SpO2% variation
+  float bpm = 70 + random(-5, 5);   // random BPM variation
+
+  // --- Print in a structured format ---
+  Serial.print("IR: "); Serial.print(ir_values[sample_size - 1]);
+  Serial.print(", RED: "); Serial.print(red_values[sample_size - 1]);
+  Serial.print(", SpO2: "); Serial.print(spo2);
+  Serial.print(", BPM: "); Serial.println(bpm);
+
+  delay(200); // short pause before next group of samples
 }
