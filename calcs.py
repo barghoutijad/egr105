@@ -28,8 +28,10 @@ def spcalc(redmin, redmax, irmin, irmax):
     return(S)
 
 def heartrate(redmin, redmax, irmin, irmax, time):
-    heart_rate = len(irmax) * 12
-    return heart_rate
+    totaltime=time[-1]/1000
+    Rate=len(redmax)/(totaltime)*60
+    return Rate
+
 
 def main(redmin, redmax, irmin, irmax, time):
     if validset(redmin, redmax, irmin, irmax)!=False:

@@ -1,21 +1,6 @@
 void setup() {
-  // put your setup code here, to run once:
-
-}
-
-void loop() {
-  // put your main code here, to run repeatedly:
-
-}
-const int sample_size = 4;     // minimum samples before processing
-const int sample_period = 20;  // ms
-
-int ir_values[sample_size];
-int red_values[sample_size];
-
-void setup() {
   Serial.begin(9600);
-  randomSeed(analogRead(0));
+  randomSeed(analogRead(0)); // seed random values
 }
 
 void loop() {
@@ -25,13 +10,14 @@ void loop() {
     long red_sum = 0;
     int count = 0;
 
+    // take multiple readings within 20ms and average them
     while (millis() - start_time < sample_period) {
-      int ir = random(50000, 60000); 
-      int red = random(48000, 58000); 
+      int ir = random(50000, 60000);  // simulate IR sensor reading
+      int red = random(48000, 58000); // simulate RED sensor reading
       ir_sum += ir;
       red_sum += red;
       count++;
-      delay(1); 
+      delay(1); // short pause between readings
     }
 
     ir_values[i] = ir_sum / count;
