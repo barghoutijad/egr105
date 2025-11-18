@@ -1,7 +1,7 @@
-from sp02_and_bpm_plots.c_ms.data_cms import *
-import sp02_and_bpm_plots.c_ms.calcs as calcs
-import sp02_and_bpm_plots.c_ms.ir_led2 as ir_led2
-import red_led2
+from data_cms import *
+import calcs as calcs
+import ir_led2 as ir_led2
+import red_led2 as red_led2
 
 
 def main(time, redpoints, irpoints):

@@ -1,9 +1,5 @@
-from sp02_and_bpm_plots.c_ms.data_cms import *
+from data_cms import *
 import statistics
-irmax=[20277.86, 20271.74, 20279.66, 20274.79, 20273.04, 20280.58, 20272.83]
-irmin=[19964.89, 19961.41, 19964.28, 19964.07, 19964.7, 19957.69]
-redmax=[22173.75, 22178.13, 22187.8, 22175.76, 22182.96, 22185.88, 22186.36]
-redmin=[22009.57, 21999.15, 22001.61, 22008.21, 22008.88, 22003.03]
 
 def validset(redmin, redmax, irmin, irmax):
   valid_dataset = (
@@ -32,7 +28,6 @@ def heartrate(redmin, redmax, irmin, irmax, time):
     Rate=len(redmax)/(totaltime)*60
     return Rate
 
-
 def main(redmin, redmax, irmin, irmax, time):
     if validset(redmin, redmax, irmin, irmax)!=False:
         S=spcalc(redmin, redmax, irmin, irmax)
@@ -40,5 +35,11 @@ def main(redmin, redmax, irmin, irmax, time):
         return S, Rate
     else:
         pass
-print (main(redmin, redmax, irmin, irmax, time_1_ms))
+
+if __name__=='__main__':
+    irmax=[20277.86, 20271.74, 20279.66, 20274.79, 20273.04, 20280.58, 20272.83]
+    irmin=[19964.89, 19961.41, 19964.28, 19964.07, 19964.7, 19957.69]
+    redmax=[22173.75, 22178.13, 22187.8, 22175.76, 22182.96, 22185.88, 22186.36]
+    redmin=[22009.57, 21999.15, 22001.61, 22008.21, 22008.88, 22003.03]
+    print(main(redmin, redmax, irmin, irmax, time_1_ms))
 
