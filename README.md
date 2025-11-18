@@ -1,6 +1,6 @@
 # PulseOx 2
 
-## #Pulse Ox Milestone B
+## Pulse Ox Milestone B
 
 ## Description
 Widespread illnesses such as the flu, COVID-19, and other respiratory infections have made breathing-related health issues increasingly common. A pulse oximeter measures the oxygen in the blood, which can then be used to determine if a patient is having extensive breathing issues. Our project is to create a pulse oximeter using an Arduino board. Knowing blood oxygen levels is crucial to seeing if a person is getting enough oxygen. Our body needs oxygen to function, and if a person is not getting enough oxygen, their body shuts down. SPO2 levels less than 88% are considered critical. Our device hopes to alert patients when they need additional oxygen. 
@@ -20,7 +20,8 @@ Heart rate can also be calculated by analyzing IR Resistances (in Ohms) and time
 Our project makes a low fidelity pulse oximeter. Our pulse oximeter stores the IR and Red data values and then finds their peaks and valleys. With this infromation, it then finds blood oxygen saturation and heart rate. Our solution also rewrites old pulse oximeter because a microcontroller can only hold a certian amount fo data. 
 
 ## Usage
-![Schematic View of Arduino Baord](Schematicview.png "Schematic View of Arduino Board")
+![Schematic View of Arduino Baord](SchematicView.png "Schematic View of Arduino Board")
+![Assembly of Arduino Board](ArduinoBoard.png "Arduino Board")
 
 ## Roles
 
@@ -47,7 +48,7 @@ I also learned how to run my teammates’ Python programs, connect everyone’s 
 My role in this milestone was to collect the IR and RED sensor data and make sure the readings were good enough before doing any SpO₂ or BPM calculations. I had to make sure we got at least four valid samples and average each reading over about 20 ms to reduce noise. After collecting the data from the Arduino Serial Monitor, I copied it into a text file and wrote a Python script that could read the file, pull out the IR, RED, SpO₂, and BPM values, and plot the SpO₂ and BPM over time. Overall, my part was basically gathering the data, cleaning it up, and getting it to display in a way that made it easier to understand.
 
 ## Testing
-For the B Milestone, we had trouble testing our code. Our Arduino board was only blinking red. Additionally, we ran into a lot of syntax issues, so our code wasn't running properly. We hope to get our code fully running and then test it. Sydney did develop some test data, in pulseox_data.txt. Our code in theory should work, but we are habing trouble integrating all the parts for the pulse oximeter to work fully. 
+For the B Milestone, we had trouble testing our code. Our serial monitor was outputting peaks and valleys, however it was hard to tell if these were accurate. A way to test the accuracy of the peaks and valleys was to see if the SPO2 and heartrate were reasonable, however, we did not have this code done in time to test it. In the future, we hope to test our Arduino using the SPO2 and heartrate code. Sydney did develop some test data, in pulseox_data.txt. 
 
 For the C Milestone, we tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points, and they did for both the first and second data sets for both red and ir. I also calculated the heart rate and SPO2 value by hand for the ir_1 and red_1, and they matched the calculated value. We are not 100% certain that this is the correct heart rate and SPO2 value, but it should line up relatively closely. In Phase 2, we hope to find a better way to verify that our function is returning the proper heart rate and SPO2 value. 
 
@@ -57,8 +58,10 @@ To run the test cases, you need the data from data.cms.py and an interval. For t
 
 ## Roadmap
 
-What features do you plan to contribute in Phase 2?
+### C Milestone Revisions
+Our functions form the C Milestone initially were returning an SPO2 value that was too low for the second data set. I realized that this was likely because to calculate SPO2 I used the absolute max. I switched to the average of the peaks and the average of the valleys. This increased the SPO2 to be within experimental error. 
 
+Additionally, initially the ir and red peak and valley finding functions required an interval (the time it takes to get to the average value twice). I visually estimated this interval. After translating some of the original code to Arduino, I realized that finding this interval was not feasible with realworld data, therefore I altered the code to say that a peak is point that is greater than 10 points before and after, and a valley is less than 10 points before and after. This outputed very similar results to the prior functions, but it was much easier to translate into Arduino.
 ## Important Information for C Milestone
 Link to tinkercad simulation:<https://www.tinkercad.com/things/1po8mhyGH8K-pulse-ox/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard&sharecode=wAJScYtuFuK0lP9Q5I1MCP-f-150HWqR80kMAPzmX44>
 
