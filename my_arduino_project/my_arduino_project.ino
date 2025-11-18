@@ -12,6 +12,13 @@ float irPeriods[12][100];
 int sampleIndex = 0;   // The index of the sample data
 int periodIndex = 0;   // The index of the period
 
+/*
+ * This function controls how many red samples are stored
+ * If there are more than 100 samples, it moves onto the next period 
+ * If it is at 12 periods, it then will start rewriting data
+ * It finds the peaks and valleys
+ */
+
 void storeRedSample(float value) { //stores the red data
   redPeriods[periodIndex][sampleIndex] = value;
   sampleIndex++; //Once a value is stored update the index
@@ -25,6 +32,12 @@ void storeRedSample(float value) { //stores the red data
     peakfinderred(redPeriods[periodIndex], 100); //Find Red min and max
   }
 }
+/*
+ * This function controls how many red samples are stored
+ * If there are more than 100 samples, it moves onto the next period 
+ * If it is at 12 periods, it then will start rewriting data
+ * It finds peaks and valleys of IR data
+ */
 
 void storeIrSample(float value) { //stores the ir data
   irPeriods[periodIndex][sampleIndex] = value;
@@ -75,6 +88,9 @@ void loop() {
   storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 }
+/*
+ * This function finds the peaks and valleys of the IR data
+ */
 void peakfinderir(float irpoints[], int length) {
   int g = 10;
   int peakcount = 0;
@@ -139,6 +155,9 @@ void peakfinderir(float irpoints[], int length) {
     }
   }
 }
+/*
+ * This function finds the peaks and valleys of the Red data
+ */
 
 void peakfinderred(float redpoints[], int length) {
   int g = 10; // 10 is the number of points a max or min needs to be compared to 
