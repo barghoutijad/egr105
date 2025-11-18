@@ -57,7 +57,6 @@ def peakfinderir2(time, points):
     return peaks, valleys
 
 
-import matplotlib.pyplot as plt
 
 def main():
     peaks = peakfinderir2(time_1_ms, ir_1)
