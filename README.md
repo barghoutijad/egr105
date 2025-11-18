@@ -36,6 +36,7 @@ For the B milestone, I worked on translating my ir and red peak and valley finde
 I mainly worked on the code that would calculate SpO2 and heart rate from sensor data. First, I wrote a python function that processed the infrared and red LED signal peaks and valleys to compute R. Then I determined the ration (R) between them and used that to estimate the SpO2 data. Additonaly, I included a validity check to ensure that the data given contained enough peaks and valleys for the measuresments to be accurate. Lastly, I tested the function after my team determined the IR and Red data and updated my code with those peaks and valleys.
 
 ### Jad B Milestone
+The R, SpO2 and heart rate are calculated and printed with clear labels as it is mentioned in the role description. I used a validity test that will only show these values when there are at least five good peaks being gathered to avoid erroneous premature results such as SpO2 = 0%. The calculation of R and BPM is done based on the average of five or more peaks to meet the specification. Each time a new period of data is given, the main() function is to execute, therefore, the calculations made are updated with each new cycle.
 
 ### Sydney C Milestone
 For this milestone, I learned how to use Arduino and TinkerCAD to build and simulate the pulse oximeter circuit. I set up the LEDs, sensor, and Arduino, and got the code working so it switches between the red and IR LEDs while reading data from the light sensor.

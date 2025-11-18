@@ -6,8 +6,7 @@ def validset(redmin, redmax, irmin, irmax):
         len(irmin) >= 5 and len(irmax) >= 5 and
         len(redmin) >= 5 and len(redmax) >= 5
   )
-  if not valid_dataset:
-        return False
+  return valid_dataset
 ##This function determines the spO2
 def spcalc(redmin, redmax, irmin, irmax):
     num=0
@@ -24,17 +23,35 @@ def spcalc(redmin, redmax, irmin, irmax):
     return(S)
 ##This function determiens the heart rate, 
 def heartrate(redmin, redmax, irmin, irmax, time):
-    totaltime=time[-1]/1000
-    Rate=len(redmax)/(totaltime)*60
+    if len(time) < 5:
+        return None
+    
+    intervals = []
+    for i in range (1, len(time)):
+        intervals.append(time[i]-time[i-1])
+    
+    avg_interval = statistics.mean(intervals)
+    Rate = 60000/ avg_interval
     return Rate
 
 def main(redmin, redmax, irmin, irmax, time):
-    if validset(redmin, redmax, irmin, irmax)!=False:
-        S=spcalc(redmin, redmax, irmin, irmax)
-        Rate=heartrate(redmin,redmax,irmin, irmax, time)
-        return S, Rate
+    if not validset(redmin, redmax, irmin, irmax):
+        print("Collecting data... waiting for at least 5 peaks")
+        return None
+    
+    S = spcalc(redmin, redmax, irmin, irmax)
+    Rate = heartrate(redmin,redmax,irmin, irmax, time)
+
+    print("-- New Period --") 
+    print("SpO2:", round(S, 2), "%")
+
+    if Rate is not None:
+        print("Heart Rate (BPM):", round(Rate, 1))
     else:
-        pass
+        print("Heart Rate: collecting...")
+
+    print("-----------")
+    return S, Rate
 
 if __name__=='__main__':
     irmax=[20277.86, 20271.74, 20279.66, 20274.79, 20273.04, 20280.58, 20272.83]
