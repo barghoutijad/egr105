@@ -12,7 +12,7 @@ def main(time, redpoints, irpoints):
         Rate=calcs.heartrate(redmin,redmax,irmin, irmax, time)
     else:
         pass
-    return redmax, redmin, irmax, irmin, S, Rate
+    return S, Rate
 
 if __name__ == '__main__':
     main(time_2_ms, red_2, ir_2)
