@@ -20,7 +20,8 @@ Heart rate can also be calculated by analyzing IR Resistances (in Ohms) and time
 Our project makes a low fidelity pulse oximeter. Our pulse oximeter stores the IR and Red data values and then finds their peaks and valleys. With this infromation, it then finds blood oxygen saturation and heart rate. Our solution also rewrites old pulse oximeter because a microcontroller can only hold a certian amount fo data. 
 
 ## Usage
-![Schematic View of Arduino Baord](Schematicview.png "Schematic View of Arduino Board")
+![Schematic View of Arduino Baord](SchematicView.png "Schematic View of Arduino Board")
+![Assembly of Arduino Board](ArduinoBoard.png "Arduino Board")
 
 ## Roles
 
