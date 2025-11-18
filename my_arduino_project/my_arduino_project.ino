@@ -4,7 +4,7 @@ int sensorPin = A0;
 float max_periodsize[100]; //The maximum amount of smaples in a period is 100
 float periodsstored[12]; //There can only be at max 12 periods stored 
 
-// Separate circular buffers for red and IR readings
+// Create multidimensional arrays to store red and IR data
 float redPeriods[12][100];
 float irPeriods[12][100];
 
@@ -90,7 +90,8 @@ void loop() {
   delay(animationSpeed);
 }
 /*
- * This function finds the peaks and valleys of the IR data
+ * This function finds the peaks and valleys of the IR data, it takes in the irpoints as floats and the length of the array as an integer
+ *It returns two float arrays, one with peaks and one with valleys
  */
 void peakfinderir(float irpoints[], int length) {
   int g = 10;
@@ -157,8 +158,10 @@ void peakfinderir(float irpoints[], int length) {
   }
 }
 /*
- * This function finds the peaks and valleys of the Red data
+ * This function finds the peaks and valleys of the Red data, it takes in the redpoints as floats and the length of the array as an integer
+ *It returns two float arrays, one with peaks and one with valleys
  */
+
 
 void peakfinderred(float redpoints[], int length) {
   int g = 10; // 10 is the number of points a max or min needs to be compared to 
@@ -168,7 +171,7 @@ void peakfinderred(float redpoints[], int length) {
   float valleysred[100]; //Create an array for valleys with 100 values 
 
   for (int i = g; i < length - g; i++) { // Start at index 10 and end 10 points before the end increasing i by 1 each time
-    if ( //If the point at i is greater than 10 of the points before and after store it as a peak
+    if ( //If the point at i is greater than 10 of the points before and after store it as a peak, add booleans to check if true or false
       redpoints[i] > redpoints[i-1] &&
       redpoints[i] > redpoints[i-2] &&
       redpoints[i] > redpoints[i-3] &&
