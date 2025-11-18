@@ -4,7 +4,7 @@ int sensorPin = A0;
 float max_periodsize[100]; //The maximum amount of smaples in a period is 100
 float periodsstored[12]; //There can only be at max 12 periods stored 
 
-// Separate circular buffers for red and IR readings
+// Create multidimensional arrays to store red and IR data
 float redPeriods[12][100];
 float irPeriods[12][100];
 
