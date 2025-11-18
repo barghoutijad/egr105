@@ -8,9 +8,10 @@ def peakfinderir2(time, points):
     g = 10
     ## Iterate from 10, to the length-10
     for i in range(g, len(points) - g): 
+        ##ispeaks is True and is Valleys is true initially
         isvalleys=True
         ispeaks=True
-        ## If i is greater than 10 points after and before its a peak
+        ## If i is greater than 10 points after and before its a peak, if not is peak is false
         for j in range(1,11):
             ispeaks=True
             if points[i]<points[i-j]:
@@ -21,7 +22,7 @@ def peakfinderir2(time, points):
                 break
         if ispeaks==True:
             peaks.append(points[i])
-        ## If i is less than 10 points after and before its a valley
+        ## If i is less than 10 points after and before its a valley, if not is valley is false
         for h in range(1,11):
             if points[i]>points[i-h]:
                 isvalleys=False
