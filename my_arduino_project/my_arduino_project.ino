@@ -90,7 +90,8 @@ void loop() {
   delay(animationSpeed);
 }
 /*
- * This function finds the peaks and valleys of the IR data
+ * This function finds the peaks and valleys of the IR data, it takes in the irpoints as floats and the length of the array as an integer
+ *It returns two float arrays, one with peaks and one with valleys
  */
 void peakfinderir(float irpoints[], int length) {
   int g = 10;
@@ -157,8 +158,10 @@ void peakfinderir(float irpoints[], int length) {
   }
 }
 /*
- * This function finds the peaks and valleys of the Red data
+ * This function finds the peaks and valleys of the Red data, it takes in the redpoints as floats and the length of the array as an integer
+ *It returns two float arrays, one with peaks and one with valleys
  */
+
 
 void peakfinderred(float redpoints[], int length) {
   int g = 10; // 10 is the number of points a max or min needs to be compared to 
