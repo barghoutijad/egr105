@@ -23,15 +23,18 @@ def spcalc(redmin, redmax, irmin, irmax):
     return(S)
 ##This function determiens the heart rate, 
 def heartrate(redmin, redmax, irmin, irmax, time):
-    if len(time) < 5:
+    num_peaks = len(redmax)
+
+    if num_peaks < 5:
         return None
-    
+
+    peak_times = time[:num_peaks]
     intervals = []
-    for i in range (1, len(time)):
-        intervals.append(time[i]-time[i-1])
+    for i in range (1, len(peak_times)):
+        intervals.append(peak_times [i]- peak_times[i-1])
     
     avg_interval = statistics.mean(intervals)
-    Rate = 60000/ avg_interval
+    Rate = 1440 / avg_interval
     return Rate
 
 def main(redmin, redmax, irmin, irmax, time):
