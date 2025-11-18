@@ -62,7 +62,51 @@ def peakfinderir2(time, points):
 
 
 def main():
-    peaks = peakfinderir2(time_1_ms, ir_1)
+    peaks = peakfinderir2(time_2_ms, ir_2)
     return peaks
 
 print(main())
+
+from data_cms import *
+
+def peakfinderir2(time, points):
+    ## Create en empty list for peaks and valleys
+    peaks = []
+    valleys = []
+    ## G is the number of points that a peak or valley is compared to
+    g = 10
+    ## Iterate from 10, to the length-10
+    for i in range(g, len(points) - g): 
+        isvalleys=True
+        ispeaks=True
+        ## If i is greater than 10 points after and before its a peak
+        for j in range(1,11):
+            ispeaks=True
+            if points[i]<points[i-j]:
+                ispeaks=False
+                break
+            if points[i]<points[i+j]:
+                ispeaks=False
+                break
+        if ispeaks==True:
+            peaks.append(points[i])
+        for h in range(1,11):
+            if points[i]>points[i-h]:
+                isvalleys=False
+                break
+            if points[i]>points[i+h]:
+                isvalleys=False
+                break
+        if isvalleys==True:
+            valleys.append(points[i])
+
+    return peaks, valleys
+
+
+
+def main():
+    peaks = peakfinderir2(time_2_ms, ir_2)
+    return peaks
+
+print(main())
+
