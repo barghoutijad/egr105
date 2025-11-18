@@ -9,8 +9,10 @@ float redPeriods[12][100];
 float irPeriods[12][100];
 
 // Index counters 
-int sampleIndex = 0;   // The index of the sample data
-int periodIndex = 0;   // The index of the period
+int redSampleIndex = 0;   // The index of the red sample data
+int redPeriodIndex = 0;   // The index of the red period
+int irSampleIndex = 0;    // The index of the IR sample data
+int irPeriodIndex = 0;    // The index of the IR period
 
 /*
  * This function controls how many red samples are stored
@@ -20,16 +22,16 @@ int periodIndex = 0;   // The index of the period
  */
 
 void storeRedSample(float value) { //stores the red data
-  redPeriods[periodIndex][sampleIndex] = value;
-  sampleIndex++; //Once a value is stored update the index
+  redPeriods[redPeriodIndex][redSampleIndex] = value;
+  redSampleIndex++; //Once a value is stored update the index
 
-  if (sampleIndex >= 100) { // If the period reaches 100 samples, wrap to next period
-    sampleIndex = 0; //Set the sample index to 0
-    periodIndex++; //Move on to the next period
-    if (periodIndex >= 12) { //If the period index is greater than 12, reset the period index
-      periodIndex = 0;  // wrap around
+  if (redSampleIndex >= 100) { // If the period reaches 100 samples, wrap to next period
+    peakfinderred(redPeriods[redPeriodIndex], 100); //Find Red min and max
+    redSampleIndex = 0; //Set the sample index to 0
+    redPeriodIndex++; //Move on to the next period
+    if (redPeriodIndex >= 12) { //If the period index is greater than 12, reset the period index
+      redPeriodIndex = 0;  // wrap around
     }
-    peakfinderred(redPeriods[periodIndex], 100); //Find Red min and max
   }
 }
 /*
@@ -40,19 +42,18 @@ void storeRedSample(float value) { //stores the red data
  */
 
 void storeIrSample(float value) { //stores the ir data
-  irPeriods[periodIndex][sampleIndex] = value;
-  sampleIndex++; //Once a value is stored update the index
+  irPeriods[irPeriodIndex][irSampleIndex] = value;
+  irSampleIndex++; //Once a value is stored update the index
 
-  if (sampleIndex >= 100) { // If the period reaches 100 samples, wrap to next period
-    sampleIndex = 0; //Set the sample index to 0
-    periodIndex++; //Move on to the next period
-    if (periodIndex >= 12) { //If the period index is greater than 12, reset the period index
-      periodIndex = 0;  // wrap around
+  if (irSampleIndex >= 100) { // If the period reaches 100 samples, wrap to next period
+    peakfinderir(irPeriods[irPeriodIndex], 100); //Find IR min and max
+    irSampleIndex = 0; //Set the sample index to 0
+    irPeriodIndex++; //Move on to the next period
+    if (irPeriodIndex >= 12) { //If the period index is greater than 12, reset the period index
+      irPeriodIndex = 0;  // wrap around
     }
-    peakfinderir(irPeriods[periodIndex], 100); //Find IR min and max
   }
 }
-
 
 void setup() {
   pinMode(13, OUTPUT); //Set red light as output
@@ -123,8 +124,8 @@ void peakfinderir(float irpoints[], int length) {
       irpoints[i] > irpoints[i+10]
     ) {
       peaksir[peakcount] = irpoints[i];
-      peakcount++;
       Serial.println(peaksir[peakcount]);
+      peakcount++;
     }
 
     else if (
@@ -150,8 +151,8 @@ void peakfinderir(float irpoints[], int length) {
       irpoints[i] < irpoints[i+10]
     ) {
       valleysir[valleycount] = irpoints[i];
-      valleycount++;
       Serial.println(valleysir[peakcount]);
+      valleycount++;
     }
   }
 }
@@ -190,8 +191,8 @@ void peakfinderred(float redpoints[], int length) {
       redpoints[i] > redpoints[i+10]
     ) {
       peaksred[peakcount] = redpoints[i]; //update the array at index peak count to include the peak
+      Serial.println(peaksred[peakcount]);
       peakcount++; //Add one to the peak count 
-      Serial.println(peaksred[valleycount]);
     }
 
     else if ( //If i is less than 10 of the points before and after store it as a valley
@@ -217,8 +218,8 @@ void peakfinderred(float redpoints[], int length) {
       redpoints[i] < redpoints[i+10]
     ) {
       valleysred[valleycount] = redpoints[i]; //update the array at index valley count to include the valley
-      valleycount++; //Add one to the valley count
       Serial.println(valleysred[valleycount]);
+      valleycount++; //Add one to the valley count
     }
   }
 }
