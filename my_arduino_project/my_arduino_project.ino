@@ -226,3 +226,42 @@ void peakfinderred(float redpoints[], int length) {
     }
   }
 }
+
+bool validset(int count){
+  return count >= 5;
+}
+
+float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n) {
+
+  float avgRedMax = 0, avgRedMin = 0, avgIrMax = 0, avgIrMin = 0;
+
+  for (int i = 0; i < n; i++ ) {
+    avgRedMax += redmax[i];
+    avgRedMin += redmin[i];
+    avgIrMax  += irmax[i];
+    avgIrMin  += irmin[i];
+  }
+  avgRedMax /= n;
+  avgRedMin /= n;
+  avgIrMax /= n;
+  avgIrMin /= n;
+
+  float num = (avgRedMax - avgRedMin) / avgRedMin;
+  float den = (avgIrMax - avgIrMin) / avgIrMin;
+
+  float R = num / den;
+  float S = 110 - 25 * R
+
+  return S;
+
+}
+
+float heartrate(unsigned long timeArray [], int n) {
+  if (n>2) return -1;
+
+  float totalTimeSeconds = (timeArray[n - 1] / 1000.0):
+  float bpm = (n / totalTimeSeconds) * 60.0;
+
+  return bpm:
+}
+
