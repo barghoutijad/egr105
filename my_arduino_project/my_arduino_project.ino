@@ -4,48 +4,87 @@ int sensorPin = A0;
 float max_periodsize[100]; //The maximum amount of smaples in a period is 100
 float periodsstored[12]; //There can only be at max 12 periods stored 
 
+// Separate circular buffers for red and IR readings
+float redPeriods[12][100];
+float irPeriods[12][100];
+
+// Index counters 
+int sampleIndex = 0;   // The index of the sample data
+int periodIndex = 0;   // The index of the period
+
+void storeRedSample(float value) { //stores the red data
+  redPeriods[periodIndex][sampleIndex] = value;
+  sampleIndex++; //Once a value is stored update the index
+
+  if (sampleIndex >= 100) { // If the period reaches 100 samples, wrap to next period
+    sampleIndex = 0; //Set the sample index to 0
+    periodIndex++; //Move on to the next period
+    if (periodIndex >= 12) { //If the period index is greater than 12, reset the period index
+      periodIndex = 0;  // wrap around
+    }
+    peakfinderred(redPeriods[periodIndex], 100); //Find Red min and max
+  }
+}
+
+void storeIrSample(float value) { //stores the ir data
+  irPeriods[periodIndex][sampleIndex] = value;
+  sampleIndex++; //Once a value is stored update the index
+
+  if (sampleIndex >= 100) { // If the period reaches 100 samples, wrap to next period
+    sampleIndex = 0; //Set the sample index to 0
+    periodIndex++; //Move on to the next period
+    if (periodIndex >= 12) { //If the period index is greater than 12, reset the period index
+      periodIndex = 0;  // wrap around
+    }
+    peakfinderir(irPeriods[periodIndex], 100); //Find IR min and max
+  }
+}
+
+
 void setup() {
-  pinMode(13, OUTPUT); //Set pin13 as output
-  pinMode(8, OUTPUT); 
+  pinMode(13, OUTPUT); //Set red light as output
+  pinMode(8, OUTPUT); //Set ir light as output
   Serial.begin(9600);
   randomSeed(analogRead(0));
-
- 
-
 }
 
 void loop() {
-  digitalWrite(13, HIGH);
-  lightsensorValue = analogRead(sensorPin);
-  Serial.println(lightsensorValue);
+  // 
+  digitalWrite(13, HIGH); //Turn on red light
+  lightsensorValue = analogRead(sensorPin); //read sensor value
+  Serial.println(lightsensorValue); //print sensor value
+  storeRedSample(lightsensorValue); // store red reading
   delay(animationSpeed);
 
-  digitalWrite(13, LOW);
-  lightsensorValue = analogRead(sensorPin);
-  Serial.println(lightsensorValue);
+  digitalWrite(13, LOW); //Turn off red light
+  lightsensorValue = analogRead(sensorPin); //read sensor value
+  Serial.println(lightsensorValue); //print sensor value
+  storeRedSample(lightsensorValue); // store red reading
   delay(animationSpeed);
 
-  digitalWrite(8, HIGH);
-  lightsensorValue = analogRead(sensorPin);
-  Serial.println(lightsensorValue);
+  // 
+  digitalWrite(8, HIGH); //Turn on IR light
+  lightsensorValue = analogRead(sensorPin); //read sensor value
+  Serial.println(lightsensorValue); //print sensor value
+  storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 
-  digitalWrite(8, LOW);
-  lightsensorValue = analogRead(sensorPin);
-  Serial.println(lightsensorValue);
+  digitalWrite(8, LOW); //Turn off IR light
+  lightsensorValue = analogRead(sensorPin); //read sensor value
+  Serial.println(lightsensorValue); //print sensor value
+  storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 }
-
 void peakfinderir(float irpoints[], int length) {
-  int g = 10; // 10 is the number of points a max or min needs to be compared to 
-  int peakcount = 0; //There are 0 peaks initially
-  int valleycount = 0; //0 valleys initial
-  float peaksir[100]; //Create an array for peaks with 100 values
-  float valleysir[100]; //Create an array for valleys with 100 values
+  int g = 10;
+  int peakcount = 0;
+  int valleycount = 0;
+  float peaksir[100];
+  float valleysir[100];
   int currentindex=0;
 
-  for (int i = g; i < length - g; i++) {// Start at index 10 and end 10 points before the end increasing i by 1 each time
-    if ( //If the point at i is greater than 10 of the points before and after store it as a peak
+  for (int i = g; i < length - g; i++) {
+    if (
       irpoints[i] > irpoints[i-1] &&
       irpoints[i] > irpoints[i-2] &&
       irpoints[i] > irpoints[i-3] &&
@@ -67,12 +106,12 @@ void peakfinderir(float irpoints[], int length) {
       irpoints[i] > irpoints[i+9] &&
       irpoints[i] > irpoints[i+10]
     ) {
-      peaksir[peakcount] = irpoints[i]; //update the array at index peak count to include the peak
+      peaksir[peakcount] = irpoints[i];
+      peakcount++;
       Serial.println(peaksir[peakcount]);
-      peakcount++; //Add one to the peak count 
     }
 
-    else if ( //If i is less than 10 of the points before and after store it as a valley
+    else if (
       irpoints[i] < irpoints[i-1] &&
       irpoints[i] < irpoints[i-2] &&
       irpoints[i] < irpoints[i-3] &&
@@ -94,9 +133,9 @@ void peakfinderir(float irpoints[], int length) {
       irpoints[i] < irpoints[i+9] &&
       irpoints[i] < irpoints[i+10]
     ) {
-      valleysir[valleycount] = irpoints[i]; //update the array at index valley count to include the valley
-      Serial.println(valleysir[valleycount]);
-      valleycount++; //Add one to the valley count
+      valleysir[valleycount] = irpoints[i];
+      valleycount++;
+      Serial.println(valleysir[peakcount]);
     }
   }
 }
@@ -132,8 +171,8 @@ void peakfinderred(float redpoints[], int length) {
       redpoints[i] > redpoints[i+10]
     ) {
       peaksred[peakcount] = redpoints[i]; //update the array at index peak count to include the peak
-      Serial.println(peaksred[peakcount]);
       peakcount++; //Add one to the peak count 
+      Serial.println(peaksred[valleycount]);
     }
 
     else if ( //If i is less than 10 of the points before and after store it as a valley
@@ -159,8 +198,8 @@ void peakfinderred(float redpoints[], int length) {
       redpoints[i] < redpoints[i+10]
     ) {
       valleysred[valleycount] = redpoints[i]; //update the array at index valley count to include the valley
-      Serial.println(valleysred[valleycount]);
       valleycount++; //Add one to the valley count
+      Serial.println(valleysred[valleycount]);
     }
   }
 }
