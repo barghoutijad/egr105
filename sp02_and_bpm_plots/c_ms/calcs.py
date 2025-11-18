@@ -1,4 +1,4 @@
-from data_cms import *
+from sp02_and_bpm_plots.c_ms.data_cms import *
 import statistics
 irmax=[20277.86, 20271.74, 20279.66, 20274.79, 20273.04, 20280.58, 20272.83]
 irmin=[19964.89, 19961.41, 19964.28, 19964.07, 19964.7, 19957.69]

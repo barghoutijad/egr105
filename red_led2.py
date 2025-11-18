@@ -1,4 +1,4 @@
-from data_cms import *
+from sp02_and_bpm_plots.c_ms.data_cms import *
 
 def peakfinderred2(time, points):
     peaks = []
