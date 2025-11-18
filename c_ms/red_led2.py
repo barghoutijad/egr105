@@ -4,8 +4,9 @@ def peakfinderred2(time, points):
     peaks = []
     valleys = []
     g = 10
-
+     ## Iterate from 10, to the length-10
     for i in range(g, len(points) - g):
+        ## If i is greater than 10 points after and before its a peak
         if (
             points[i] > points[i-1] and
             points[i] > points[i-2] and
@@ -30,7 +31,7 @@ def peakfinderred2(time, points):
         ):
             peaks.append(points[i])
 
-        elif (
+        elif (  ## If i is less than 10 points after and before its a valley
             points[i] < points[i-1] and
             points[i] < points[i-2] and
             points[i] < points[i-3] and

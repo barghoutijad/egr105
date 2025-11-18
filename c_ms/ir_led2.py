@@ -1,11 +1,14 @@
 from data_cms import *
 
 def peakfinderir2(time, points):
+    ## Create en empty list for peaks and valleys
     peaks = []
     valleys = []
+    ## G is the number of points that a peak or valley is compared to
     g = 10
-
-    for i in range(g, len(points) - g):
+    ## Iterate from 10, to the length-10
+    for i in range(g, len(points) - g): 
+        ## If i is greater than 10 points after and before its a peak
         if (
             points[i] > points[i-1] and
             points[i] > points[i-2] and
@@ -29,7 +32,7 @@ def peakfinderir2(time, points):
             points[i] > points[i+10]
         ):
             peaks.append(points[i])
-
+         ## If i is less than 10 points after and before its a valley
         elif (
             points[i] < points[i-1] and
             points[i] < points[i-2] and

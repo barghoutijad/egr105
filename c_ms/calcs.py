@@ -1,14 +1,14 @@
 from data_cms import *
 import statistics
-
+##This function determines if there are enough peaks and valleys to calculate the data
 def validset(redmin, redmax, irmin, irmax):
-  valid_dataset = (
+  valid_dataset = ( 
         len(irmin) >= 5 and len(irmax) >= 5 and
         len(redmin) >= 5 and len(redmax) >= 5
   )
   if not valid_dataset:
         return False
-
+##This function determines the spO2
 def spcalc(redmin, redmax, irmin, irmax):
     num=0
     den=0
@@ -22,7 +22,7 @@ def spcalc(redmin, redmax, irmin, irmax):
     R=num/den
     S=110-25*R
     return(S)
-
+##This function determiens the heart rate, 
 def heartrate(redmin, redmax, irmin, irmax, time):
     totaltime=time[-1]/1000
     Rate=len(redmax)/(totaltime)*60
