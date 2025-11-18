@@ -1,12 +1,12 @@
-int animationSpeed = 20;
+int animationSpeed = 20; //The animation speed is 20
 int lightsensorValue = 0;
 int sensorPin = A0;
 float max_periodsize[100]; //The maximum amount of smaples in a period is 100
 float periodsstored[12]; //There can only be at max 12 periods stored 
 
 void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(8, OUTPUT);
+  pinMode(13, OUTPUT); //Set pin13 as output
+  pinMode(8, OUTPUT); 
   Serial.begin(9600);
   randomSeed(analogRead(0));
 
