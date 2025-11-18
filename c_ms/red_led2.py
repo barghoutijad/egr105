@@ -21,6 +21,7 @@ def peakfinderred2(time, points):
                 break
         if ispeaks==True:
             peaks.append(points[i])
+         ## If i is less than 10 points after and before its a valley
         for h in range(1,11):
             if points[i]>points[i-h]:
                 isvalleys=False
@@ -39,4 +40,3 @@ def main():
     peaks = peakfinderred2(time_2_ms, ir_2)
     return peaks
 
-print(main())

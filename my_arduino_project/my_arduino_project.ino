@@ -66,26 +66,22 @@ void loop() {
   // 
   digitalWrite(13, HIGH); //Turn on red light
   lightsensorValue = analogRead(sensorPin); //read sensor value
-  Serial.println(lightsensorValue); //print sensor value
   storeRedSample(lightsensorValue); // store red reading
   delay(animationSpeed);
 
   digitalWrite(13, LOW); //Turn off red light
   lightsensorValue = analogRead(sensorPin); //read sensor value
-  Serial.println(lightsensorValue); //print sensor value
   storeRedSample(lightsensorValue); // store red reading
   delay(animationSpeed);
 
   // 
   digitalWrite(8, HIGH); //Turn on IR light
   lightsensorValue = analogRead(sensorPin); //read sensor value
-  Serial.println(lightsensorValue); //print sensor value
   storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 
   digitalWrite(8, LOW); //Turn off IR light
   lightsensorValue = analogRead(sensorPin); //read sensor value
-  Serial.println(lightsensorValue); //print sensor value
   storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 }
