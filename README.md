@@ -1,6 +1,6 @@
 # PulseOx 2
 
-## #Pulse Ox Milestone B
+## Pulse Ox Milestone B
 
 ## Description
 Widespread illnesses such as the flu, COVID-19, and other respiratory infections have made breathing-related health issues increasingly common. A pulse oximeter measures the oxygen in the blood, which can then be used to determine if a patient is having extensive breathing issues. Our project is to create a pulse oximeter using an Arduino board. Knowing blood oxygen levels is crucial to seeing if a person is getting enough oxygen. Our body needs oxygen to function, and if a person is not getting enough oxygen, their body shuts down. SPO2 levels less than 88% are considered critical. Our device hopes to alert patients when they need additional oxygen. 
@@ -58,8 +58,10 @@ To run the test cases, you need the data from data.cms.py and an interval. For t
 
 ## Roadmap
 
-What features do you plan to contribute in Phase 2?
+### C Milestone Revisions
+Our functions form the C Milestone initially were returning an SPO2 value that was too low for the second data set. I realized that this was likely because to calculate SPO2 I used the absolute max. I switched to the average of the peaks and the average of the valleys. This increased the SPO2 to be within experimental error. 
 
+Additionally, initially the ir and red peak and valley finding functions required an interval (the time it takes to get to the average value twice). I visually estimated this interval. After translating some of the original code to Arduino, I realized that finding this interval was not feasible with realworld data, therefore I altered the code to say that a peak is point that is greater than 10 points before and after, and a valley is less than 10 points before and after. This outputed very similar results to the prior functions, but it was much easier to translate into Arduino.  
 ## Important Information for C Milestone
 Link to tinkercad simulation:<https://www.tinkercad.com/things/1po8mhyGH8K-pulse-ox/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard&sharecode=wAJScYtuFuK0lP9Q5I1MCP-f-150HWqR80kMAPzmX44>
 
