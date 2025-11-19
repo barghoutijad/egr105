@@ -23,6 +23,8 @@ Our project makes a low fidelity pulse oximeter. Our pulse oximeter stores the I
 ![Schematic View of Arduino Baord](SchematicView.png "Schematic View of Arduino Board")
 ![Assembly of Arduino Board](ArduinoBoard.png "Arduino Board")
 
+To run our program, on python main.py takes in time data in a list and ir and red sensor data also in a list. It then returns, the SPO2 and the heartrate as a tuple. Main takes in 
+
 ## Roles
 
 ### Bernadette C Milestone
@@ -49,6 +51,8 @@ My role in this milestone was to collect the IR and RED sensor data and make sur
 
 ## Testing
 For the B Milestone, we had trouble testing our code. Our serial monitor was outputting peaks and valleys, however it was hard to tell if these were accurate. A way to test the accuracy of the peaks and valleys was to see if the SPO2 and heartrate were reasonable, however, we did not have this code done in time to test it. In the future, we hope to test our Arduino using the SPO2 and heartrate code. Sydney did develop some test data, in pulseox_data.txt. 
+
+Link to Arduino Board Demonstration: <https://warpwire.duke.edu/w/0xsJAA/>
 
 For the C Milestone, we tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points, and they did for both the first and second data sets for both red and ir. I also calculated the heart rate and SPO2 value by hand for the ir_1 and red_1, and they matched the calculated value. We are not 100% certain that this is the correct heart rate and SPO2 value, but it should line up relatively closely. In Phase 2, we hope to find a better way to verify that our function is returning the proper heart rate and SPO2 value. 
 
