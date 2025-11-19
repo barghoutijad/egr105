@@ -38,7 +38,7 @@ def peakfinderir2(points):
 
 def main():
     peaks, valleys= peakfinderir2(ir_2)
-    return peaks, valleys
+    return len(peaks), len(valleys)
 if __name__=='__main__':
     print(main())
 
