@@ -292,7 +292,7 @@ void loop() {
   float spo2 = 95 + random(-2, 3);  // random SpO2% variation
   float bpm = 70 + random(-5, 5);   // random BPM variation
 
-  // --- Print in a structured format ---
+  //  Print in a structured format 
   Serial.print("IR: "); Serial.print(ir_values[sample_size - 1]);
   Serial.print(", RED: "); Serial.print(red_values[sample_size - 1]);
   Serial.print(", SpO2: "); Serial.print(spo2);
