@@ -17,13 +17,15 @@ Heart rate is calculated by counting the number of times the heart beats in a gi
 Heart rate can also be calculated by analyzing IR Resistances (in Ohms) and times (in milliseconds). IR stands for *infrared light*, and resistances refer to how the phototransistor's electrical resistance changes in response to variations in the amount of infrared light it detects. As blood volume fluctuates with each heartbeat, the phototransistor's resistance changes over a span of time (in milliseconds), which is then converted into a measurable electrical signal to track pulse rate.
 
 ## Features
-Our project makes a low fidelity pulse oximeter. Our pulse oximeter stores the IR and Red data values and then finds their peaks and valleys. With this infromation, it then finds blood oxygen saturation and heart rate. Our solution also rewrites old pulse oximeter because a microcontroller can only hold a certian amount fo data. 
+Our project makes a low fidelity pulse oximeter. Our pulse oximeter stores the IR and Red data values and then finds their the IR and Red peaks and valleys. With this infromation, it then finds blood oxygen saturation and heart rate. Our solution also rewrites old pulse oximeter data because a microcontroller can only hold a certian amount fo data. 
 
 ## Usage
 ![Schematic View of Arduino Baord](SchematicView.png "Schematic View of Arduino Board")
 ![Assembly of Arduino Board](ArduinoBoard.png "Arduino Board")
 
-To run our program, on python main.py takes in time data in a list and ir and red sensor data also in a list. It then returns, the SPO2 and the heartrate as a tuple. Main takes in 
+To run our program, on python main.py takes in time data in a list and ir and red sensor data also in a list. It then returns, the SPO2 and the heartrate as a tuple. 
+
+To run our program on an Arduino, all you have to do is download our code and plug in our arduino board into your computer. Once plugged in, place your finger in between the serial monitor and red and ir lights, and wait for the serial monitor to output the SPO2 and heartrate. 
 
 ## Roles
 
@@ -32,7 +34,7 @@ To run our program, on python main.py takes in time data in a list and ir and re
 I mainly worked on the code to find the peaks and valleys of the red points and IR points. The code is the same for both functions, but it should be able to work properly even though the red and IR data are slightly different. To run these functions, you need the time, the IR points, the red points, and an interval. The interval is the time it takes for the data to go from its ground value (the average between the max and min) to its ground value again twice. For the time_1_ms data sets, the interval is 730ms, and for the time_2_ms data sets, the interval is 430ms. I originally wrote a function where the interval did not need to be known; however, it did not properly work for data sets with more noise. The output for these functions should be two lists, one containing all the peaks for the data and one containing all the valleys. 
 
 ### Bernadette B Milestone
-For the B milestone, I worked on translating my ir and red peak and valley finder functions to Arduino code. This involved figuring out arduino syntax and slightly altering my code to work with arduino. For example, len is not a function on Arduino, so I had to alter my code. Additionally, I altered my code. Originally, it took in the interval, but after further evaluation I realized that finding the interval wasn't feasible on arduino. I changed my code, so that a peak means that the point is greater than 10 points and before and after and a valley is less than 10 points before and after. Additionally, I worked on setting up the Arduino breadboard. 
+For the B milestone, I worked on translating my ir and red peak and valley finder functions to Arduino code. This involved figuring out arduino syntax and slightly altering my code to work with arduino. For example, len is not a function on Arduino, so I had to alter my code. Originally my code took in the interval, but after further evaluation I realized that finding the interval wasn't feasible on arduino. I changed my code, so that a peak means that the point is greater than 10 points and before and after and a valley is less than 10 points before and after. Additionally, I worked on setting up the Arduino breadboard. 
 
 ### Jad C Milestone
 
@@ -50,7 +52,7 @@ I also learned how to run my teammates’ Python programs, connect everyone’s 
 My role in this milestone was to collect the IR and RED sensor data and make sure the readings were good enough before doing any SpO₂ or BPM calculations. I had to make sure we got at least four valid samples and average each reading over about 20 ms to reduce noise. After collecting the data from the Arduino Serial Monitor, I copied it into a text file and wrote a Python script that could read the file, pull out the IR, RED, SpO₂, and BPM values, and plot the SpO₂ and BPM over time. Overall, my part was basically gathering the data, cleaning it up, and getting it to display in a way that made it easier to understand.
 
 ## Testing
-For the B Milestone, we had trouble testing our code. Our serial monitor was outputting peaks and valleys, however it was hard to tell if these were accurate. A way to test the accuracy of the peaks and valleys was to see if the SPO2 and heartrate were reasonable, however, we did not have this code done in time to test it. In the future, we hope to test our Arduino using the SPO2 and heartrate code. Sydney did develop some test data, in pulseox_data.txt. 
+For the B Milestone, we had trouble testing our code. Our serial monitor was outputting peaks and valleys, however it was hard to tell if these were accurate. A way to test the accuracy of the peaks and valleys is to see if the SPO2 and heartrate are reasonable, however, we did not have this part of the code done in time to test it. In the future, we hope to test our Arduino using the SPO2 and heartrate code. Sydney did develop some test data, in pulseox_data.txt. There is no command to run our code, you just plug in the arduino board into a computer. 
 
 Link to Arduino Board Demonstration: <https://warpwire.duke.edu/w/0xsJAA/>
 
@@ -63,9 +65,9 @@ To run the test cases, you need the data from data.cms.py and an interval. For t
 ## Roadmap
 
 ### C Milestone Revisions
-Our functions form the C Milestone initially were returning an SPO2 value that was too low for the second data set. I realized that this was likely because to calculate SPO2 I used the absolute max. I switched to the average of the peaks and the average of the valleys. This increased the SPO2 to be within experimental error. 
+Our functions from the C Milestone initially were returning an SPO2 value that was too low for the second data set. I realized that this was likely because to calculate SPO2 I used the absolute max. I switched to the average of the peaks and the average of the valleys. This increased the SPO2 to be within experimental error. 
 
-Additionally, initially the ir and red peak and valley finding functions required an interval (the time it takes to get to the average value twice). I visually estimated this interval. After translating some of the original code to Arduino, I realized that finding this interval was not feasible with realworld data, therefore I altered the code to say that a peak is point that is greater than 10 points before and after, and a valley is less than 10 points before and after. This outputed very similar results to the prior functions, but it was much easier to translate into Arduino.
+Additionally, initially the ir and red peak and valley finding functions required an interval (the time it takes to get to the average value twice). I visually estimated this interval. After translating some of the original code to Arduino, I realized that finding this interval was not feasible with realworld data, therefore I altered the code to say that a peak is a point that is greater than 10 points before and after, and a valley is less than 10 points before and after. This outputed very similar results to the prior functions, but it was much easier to translate into Arduino.
 ## Important Information for C Milestone
 Link to tinkercad simulation:<https://www.tinkercad.com/things/1po8mhyGH8K-pulse-ox/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard&sharecode=wAJScYtuFuK0lP9Q5I1MCP-f-150HWqR80kMAPzmX44>
 
@@ -80,8 +82,7 @@ We would like to thank our TA's for helping answer our conceptual questions and 
 
 Lastly, we would like thank our team Bernadette, Jad, and Sydney for their hard work and dedication. We all worked together to debug code. 
 
-AI was used to answer conceptual questions and for help in identifying Arduino syntax and Arduino syntax errors. 
-
+AI was used to answer conceptual questions on Arduino syntax and wiring a breadboard.
 
 
 
