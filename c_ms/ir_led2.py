@@ -40,25 +40,16 @@ def peakfinderir2(time, points):
             valleys.append(points[i])
             valleytime.append(time[i])
     ##Checks if there is a peak within first 10 data points
-    initialpeak=points[0]
-    index=0
-    upperbound=.005*statistics.mean(peaks)+statistics.mean(peaks)
-    lowerbound=-.005*statistics.mean(peaks)+statistics.mean(peaks)
-    for k in range(1,g+1):
-        if points[k]>points[k-1]:
-            index=k
-    if upperbound>=points[k]>=lowerbound:
-        peaks.append(points[index])
-        peaktime.append(time[index])
-    fig, axs=plt.subplots(1,1)
-    axs.plot(time, points)
-    axs.plot(peaktime, peaks)
-    plt.show()
     return peaks, valleys
 
 def main():
-    peaks, valleys= peakfinderir2(time_1_ms, ir_1)
+    peaks, valleys= peakfinderir2(time_2_ms, ir_2)
     return len(peaks), len(valleys)
+    #Plotting function commented Out
+    #fig, axs=plt.subplots(1,1)
+    #axs.plot(time, points)
+    #axs.plot(peaktime, peaks, )
+    #plt.show()
 if __name__=='__main__':
     print(main())
 
