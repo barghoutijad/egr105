@@ -13,7 +13,6 @@ def peakfinderir2(points):
         ispeaks=True
         ## If i is greater than 10 points after and before its a peak, if not is peak is false
         for j in range(1,11):
-            ispeaks=True
             if points[i]<points[i-j]:
                 ispeaks=False
                 break

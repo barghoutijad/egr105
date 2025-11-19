@@ -16,7 +16,7 @@ def main(time, redpoints, irpoints):
 if __name__ == '__main__':
     main(time_2_ms, red_2, ir_2)
     print(main(time_2_ms, red_2, ir_2))
-    main(time_1_ms, red_1, ir_1)
+    print(main(time_1_ms, red_1, ir_1))
 
 
 
