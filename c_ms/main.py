@@ -2,8 +2,7 @@ from data_cms import *
 import calcs as calcs
 import ir_led2 as ir_led2
 import red_led2 as red_led2
-
-
+"""This function takes in a list of time, a list of red points, and a list of ir points, it retuns the SPO2 and heart rate as a tuple"""
 def main(time, redpoints, irpoints):
     redmax, redmin=red_led2.peakfinderred2(time, redpoints)
     irmax, irmin=ir_led2.peakfinderir2(time, irpoints)
