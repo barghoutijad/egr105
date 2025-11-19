@@ -1,6 +1,6 @@
 from data_cms import *
-
-def peakfinderred2(time, points):
+"""This function takes in a set of red points and compares the points to each to determine the peaks and valleys, it intakes a list of floats and returns a tuple of peaks and valley floats"""
+def peakfinderred2(points):
     ## Create en empty list for peaks and valleys
     peaks = []
     valleys = []
@@ -37,6 +37,9 @@ def peakfinderred2(time, points):
 
 
 def main():
-    peaks = peakfinderred2(time_2_ms, ir_2)
+    peaks = peakfinderred2(red_2)
     return peaks
+
+if __name__=='__main__':
+    print(main())
 

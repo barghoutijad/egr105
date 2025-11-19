@@ -1,6 +1,6 @@
 from data_cms import *
 """This function takes in a set of ir points and compares the points to each to determine the peaks and valleys, it intakes a list of floats and returns a tuple of peaks and valley floats"""
-def peakfinderir2(time, points):
+def peakfinderir2(points):
     ## Create en empty list for peaks and valleys
     peaks = []
     valleys = []
@@ -36,9 +36,10 @@ def peakfinderir2(time, points):
     return peaks, valleys
 
 
-
 def main():
-    peaks = peakfinderir2(time_2_ms, ir_2)
-    return peaks
+    peaks, valleys= peakfinderir2(ir_2)
+    return peaks, valleys
+if __name__=='__main__':
+    print(main())
 
 
