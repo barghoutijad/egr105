@@ -19,6 +19,8 @@ Heart rate can also be calculated by analyzing IR Resistances (in Ohms) and time
 ## Features
 Our project makes a low fidelity pulse oximeter. Our pulse oximeter stores the IR and Red data values and then finds their the IR and Red peaks and valleys. With this infromation, it then finds blood oxygen saturation and heart rate. Our solution also rewrites old pulse oximeter data because a microcontroller can only hold a certian amount fo data. 
 
+One aspect of the code is to find peaks and valleys. This involves several functions. Void peakfinderir takes in ir points that are stored and the length of the data array (100). It compares one point in the array to ten points before and after. If the point is greater than 10 points before and after it is a peak and if it is less than 10 points before and after it is a valley. This function then returns an array of ir peaks and an array of ir valleys. Void peakfinderred works exactly the same. The only difference is that it uses the red data from the serial monitor. These two functions also rely on voidredsamples and voidirsamples. These two functions take in a float value of the red and ir points from the serial monitor. It stores each point in an array. Once there are 100 points in the array it activates the peakfinder functions and moves on to the next period. It returns the peaks and valleys of a sample. 
+
 ## Usage
 ![Schematic View of Arduino Baord](SchematicView.png "Schematic View of Arduino Board")
 ![Assembly of Arduino Board](ArduinoBoard.png "Arduino Board")
@@ -82,7 +84,8 @@ We would like to thank our TA's for helping answer our conceptual questions and 
 
 Lastly, we would like thank our team Bernadette, Jad, and Sydney for their hard work and dedication. We all worked together to debug code. 
 
-AI was used to answer conceptual questions on Arduino syntax and wiring a breadboard.
+## AI Use Statement 
+AI was used to answer conceptual questions on Arduino syntax and wiring a breadboard. For example, I asked chatGPT how to format loops in Arduino. 
 
 
 
