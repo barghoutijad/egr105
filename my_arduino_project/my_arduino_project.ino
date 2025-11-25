@@ -18,7 +18,7 @@ int irPeriodIndex = 0;    // The index of the IR period
  * This function controls how many red samples are stored
  * If there are more than 100 samples, it moves onto the next period 
  * If it is at 12 periods, it then will start rewriting data
- * It finds the peaks and valleys
+ * It finds the peaks and valleys, it takes in float value from the serial monitor and outputs an array of red data
  */
 
 void storeRedSample(float value) { //stores the red data
@@ -39,6 +39,7 @@ void storeRedSample(float value) { //stores the red data
  * If there are more than 100 samples, it moves onto the next period 
  * If it is at 12 periods, it then will start rewriting data
  * It finds peaks and valleys of IR data
+ * It takes in a float value from serial monitor, and outputs an array of stored ir points
  */
 
 void storeIrSample(float value) { //stores the ir data
