@@ -262,6 +262,19 @@ float heartrate(unsigned long timeArray [], int n) {
   return bpm:
 }
 
+const int sample_size = 5;
+const int sample_period = 20;
+
+float ir_values[sample_size];
+float red_values[sample_size];
+
+float irmin_vals[sample_size];
+float irmax_vals[sample_size];
+float redmin_vals[sample_size];
+float redmax_vals[sample_size];
+
+unsigned long time_vals[sample_size];
+
 void setup() {
   Serial.begin(9600);
   randomSeed(analogRead(0)); // seed random values
@@ -286,18 +299,30 @@ void loop() {
 
     ir_values[i] = ir_sum / count;
     red_values[i] = red_sum / count;
-  }
 
+    irmin_vals[i] = ir_values[i] - 50;
+    irmax_vals[i] = ir_values[i] + 50;
+
+    redmin_vals[i] = red_values[i] - 50;
+    redmax_vals[i] = red_values[i] + 50;
+  
+    time_vals[i] = millis();
+  }
+if(!validset(sample_size)) {
+  Serial.println("Collecting data...");
+  delay(200);
+  return;
+
+}
   //nPerform simple mock calculations 
   // (In reality you’d use a formula, but this simulates change)
-  float spo2 = 95 + random(-2, 3);  // random SpO2% variation
-  float bpm = 70 + random(-5, 5);   // random BPM variation
+  float spo2 = spcalc(redmin_vals, redmax_vals, irmin_vals, irmax_vals, sample_size);
+  float bpm = heartrate(time_vals, sample_size);
 
-  //  Print in a structured format 
-  Serial.print("IR: "); Serial.print(ir_values[sample_size - 1]);
-  Serial.print(", RED: "); Serial.print(red_values[sample_size - 1]);
-  Serial.print(", SpO2: "); Serial.print(spo2);
-  Serial.print(", BPM: "); Serial.println(bpm);
+  Serial.print("Sp02: ");
+  Serial.print(spo2, 1);
+  Serial.print("%   |    BPM: ");
+  Serial.println(bpm, 1);
 
   delay(200); // short pause before next group of samples
 }
