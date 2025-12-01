@@ -26,7 +26,7 @@ void storeRedSample(float value) { //stores the red data
   redSampleIndex++; //Once a value is stored update the index
 
   if (redSampleIndex >= 100) { // If the period reaches 100 samples, wrap to next period
-    peakfinderred(redPeriods[redPeriodIndex], 100); //Find Red min and max
+    spcalc(peakfinderred(redPeriods[redPeriodIndex], 100)); //Find Red min and max
     redSampleIndex = 0; //Set the sample index to 0
     redPeriodIndex++; //Move on to the next period
     if (redPeriodIndex >= 12) { //If the period index is greater than 12, reset the period index
@@ -224,7 +224,7 @@ bool validset(int count){
   return count >= 5;
 }
 
-float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n) {
+float spcalc(float valleysred[], float peaksred[], float valleysir[], float peaksir[], int n) {
 
   float avgRedMax = 0, avgRedMin = 0, avgIrMax = 0, avgIrMin = 0;
 
