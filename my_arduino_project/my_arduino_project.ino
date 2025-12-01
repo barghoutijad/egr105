@@ -121,20 +121,20 @@ void loop() {
  */
 void peakfinderir(float arr[], int len) {
   int g = 10;
-  int localIndex = peakCount;   // continue from current peakCount
+  int localIndex = peakCount;   //Helps keep track of where the peaks and valleys are stored
 
   for (int i = g; i < len - g && localIndex < 100; i++) {
 
-    bool ispeak = true;
-    bool isvalley = true;
-
+    bool ispeak = true;  //initially set the point as a peak
+    bool isvalley = true; //initially set the point as a valley
+       // Compare against 10 neighbors before and after
     for (int j = 1; j <= g; j++) {
 
-      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) {
+      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { //If the point is less than the one before or after it is no longer a peak
         ispeak = false;
       }
 
-      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) {
+      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) { /If the point is greater than the point before or after it is no longer a valley, the double bars mean or 
         isvalley = false;
       }
 
@@ -164,14 +164,14 @@ void peakfinderir(float arr[], int len) {
 void peakfinderred(float arr[], int len) {
   int g = 10;   
 
-  int localIndex = 0; // red index independent of peakCount
+  int localIndex = 0; //Helps keep track of where the peaks and valleys are stored
 
-  for (int i = g; i < len - g && localIndex < peakCount; i++) {
+  for (int i = g; i < len - g && localIndex < peakCount; i++) { 
 
     bool ispeak = true; //initially set the point as a peak
     bool isvalley = true; //initially set the point as a valley
 
-    // Compare against ±g neighbors
+    // Compare against 10 neighbors before and after
     for (int j = 1; j <= g; j++) {
 
       if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { //If the point is less than the one before or after it is no longer a peak
@@ -231,6 +231,7 @@ float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n
 
 /*
  * This function takes a time array and an integer 
+ *It returns the heartrate
 
  */
 float heartrate(unsigned long timeArray[], int n) {
