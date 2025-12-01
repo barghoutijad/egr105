@@ -1,6 +1,10 @@
-int animationSpeed = 20; //The animation speed is 20
+const int animationSpeed = 20;//The animation speed is 20
+const int sampleLimit = 100; 
+const int peakNeeded = 5;
+
 int lightsensorValue = 0;
 int sensorPin = A0;
+
 float max_periodsize[100]; //The maximum amount of smaples in a period is 100
 float periodsstored[12]; //There can only be at max 12 periods stored 
 
@@ -14,6 +18,16 @@ int redPeriodIndex = 0;   // The index of the red period
 int irSampleIndex = 0;    // The index of the IR sample data
 int irPeriodIndex = 0;    // The index of the IR period
 
+int peakCount = 0; 
+float irmax_vals[100];
+float irmin_vals[100];
+float redmax_vals[100];
+float redmin_vals[100];
+unsigned long time_vals[100];
+
+bool validset(int count) {
+  return count >= peakNeeded;
+}
 /*
  * This function controls how many red samples are stored
  * If there are more than 100 samples, it moves onto the next period 
@@ -25,13 +39,10 @@ void storeRedSample(float value) { //stores the red data
   redPeriods[redPeriodIndex][redSampleIndex] = value;
   redSampleIndex++; //Once a value is stored update the index
 
-  if (redSampleIndex >= 100) { // If the period reaches 100 samples, wrap to next period
-    spcalc(peakfinderred(redPeriods[redPeriodIndex], 100)); //Find Red min and max
+  if (redSampleIndex >= sampleLimit) { // If the period reaches 100 samples, wrap to next period
+    peakfinderred(redPeriods[redPeriodIndex], sampleLimit); //Find Red min and max
     redSampleIndex = 0; //Set the sample index to 0
-    redPeriodIndex++; //Move on to the next period
-    if (redPeriodIndex >= 12) { //If the period index is greater than 12, reset the period index
-      redPeriodIndex = 0;  // wrap around
-    }
+    redPeriodIndex = (redPeriodIndex + 1) % 12; //Move on to the next period
   }
 }
 /*
@@ -46,13 +57,10 @@ void storeIrSample(float value) { //stores the ir data
   irPeriods[irPeriodIndex][irSampleIndex] = value;
   irSampleIndex++; //Once a value is stored update the index
 
-  if (irSampleIndex >= 100) { // If the period reaches 100 samples, wrap to next period
-    peakfinderir(irPeriods[irPeriodIndex], 100); //Find IR min and max
+  if (irSampleIndex >= sampleLimit) { // If the period reaches 100 samples, wrap to next period
+    peakfinderir(irPeriods[irPeriodIndex], sampleLimit); //Find IR min and max
     irSampleIndex = 0; //Set the sample index to 0
-    irPeriodIndex++; //Move on to the next period
-    if (irPeriodIndex >= 12) { //If the period index is greater than 12, reset the period index
-      irPeriodIndex = 0;  // wrap around
-    }
+    irPeriodIndex = (irPeriodIndex + 1) % 12; //Move on to the next period
   }
 }
 
@@ -66,167 +74,84 @@ void setup() {
 void loop() {
   // 
   digitalWrite(13, HIGH); //Turn on red light
-  lightsensorValue = analogRead(sensorPin); //read sensor value
+  lightsensorValue= analogRead(sensorPin);
   storeRedSample(lightsensorValue); // store red reading
   delay(animationSpeed);
 
   digitalWrite(13, LOW); //Turn off red light
-  lightsensorValue = analogRead(sensorPin); //read sensor value
+  lightsensorValue= analogRead(sensorPin);
   storeRedSample(lightsensorValue); // store red reading
   delay(animationSpeed);
 
   // 
   digitalWrite(8, HIGH); //Turn on IR light
-  lightsensorValue = analogRead(sensorPin); //read sensor value
+  lightsensorValue= analogRead(sensorPin);
   storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 
   digitalWrite(8, LOW); //Turn off IR light
-  lightsensorValue = analogRead(sensorPin); //read sensor value
+  lightsensorValue= analogRead(sensorPin);
   storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
+
+  
+  if (!validset(peakCount)) {
+    Serial.print("Peaks: ");
+    Serial.print(peakCount);
+    Serial.println(" (Need 5+)"); 
+    return;
+  }
+  
+  float spo2 = spcalc(redmin_vals, redmax_vals, irmin_vals, irmax_vals, peakCount);
+  float bpm  = heartrate(time_vals, peakCount);
+
+  Serial.print("SpO2: ");
+  Serial.print(spo2, 1);
+  Serial.print("%   |   BPM: ");
+  Serial.println(bpm, 1);
+  peakCount = 0;
+
 }
+
 /*
  * This function finds the peaks and valleys of the IR data, it takes in the irpoints as floats and the length of the array as an integer
  *It returns two float arrays, one with peaks and one with valleys
  */
-void peakfinderir(float irpoints[], int length) {
-  int g = 10;
-  int peakcount = 0;
-  int valleycount = 0;
-  float peaksir[100];
-  float valleysir[100];
-  int currentindex=0;
-
-  for (int i = g; i < length - g; i++) {
-    if (
-      irpoints[i] > irpoints[i-1] &&
-      irpoints[i] > irpoints[i-2] &&
-      irpoints[i] > irpoints[i-3] &&
-      irpoints[i] > irpoints[i-4] &&
-      irpoints[i] > irpoints[i-5] &&
-      irpoints[i] > irpoints[i-6] &&
-      irpoints[i] > irpoints[i-7] &&
-      irpoints[i] > irpoints[i-8] &&
-      irpoints[i] > irpoints[i-9] &&
-      irpoints[i] > irpoints[i-10] &&
-      irpoints[i] > irpoints[i+1] &&
-      irpoints[i] > irpoints[i+2] &&
-      irpoints[i] > irpoints[i+3] &&
-      irpoints[i] > irpoints[i+4] &&
-      irpoints[i] > irpoints[i+5] &&
-      irpoints[i] > irpoints[i+6] &&
-      irpoints[i] > irpoints[i+7] &&
-      irpoints[i] > irpoints[i+8] &&
-      irpoints[i] > irpoints[i+9] &&
-      irpoints[i] > irpoints[i+10]
-    ) {
-      peaksir[peakcount] = irpoints[i];
-      peakcount++;
+void peakfinderir(float arr[], int len) {
+  for (int i = 1; i < len - 1; i++) {
+    if (arr[i] > arr[i-1] && arr[i] > arr[i+1]) {
+      irmax_vals[peakCount] = arr[i];
+      time_vals[peakCount] = millis();
     }
-
-    else if (
-      irpoints[i] < irpoints[i-1] &&
-      irpoints[i] < irpoints[i-2] &&
-      irpoints[i] < irpoints[i-3] &&
-      irpoints[i] < irpoints[i-4] &&
-      irpoints[i] < irpoints[i-5] &&
-      irpoints[i] < irpoints[i-6] &&
-      irpoints[i] < irpoints[i-7] &&
-      irpoints[i] < irpoints[i-8] &&
-      irpoints[i] < irpoints[i-9] &&
-      irpoints[i] < irpoints[i-10] &&
-      irpoints[i] < irpoints[i+1] &&
-      irpoints[i] < irpoints[i+2] &&
-      irpoints[i] < irpoints[i+3] &&
-      irpoints[i] < irpoints[i+4] &&
-      irpoints[i] < irpoints[i+5] &&
-      irpoints[i] < irpoints[i+6] &&
-      irpoints[i] < irpoints[i+7] &&
-      irpoints[i] < irpoints[i+8] &&
-      irpoints[i] < irpoints[i+9] &&
-      irpoints[i] < irpoints[i+10]
-    ) {
-      valleysir[valleycount] = irpoints[i];
-      valleycount++;
+    if (arr[i] < arr[i-1] && arr[i] < arr[i+1]) {
+      irmin_vals[peakCount] = arr[i];
+      peakCount++;
     }
   }
-  return valleysir, peaksir
-}
+} 
 /*
  * This function finds the peaks and valleys of the Red data, it takes in the redpoints as floats and the length of the array as an integer
  *It returns two float arrays, one with peaks and one with valleys
  */
 
 
-void peakfinderred(float redpoints[], int length) {
-  int g = 10; // 10 is the number of points a max or min needs to be compared to 
-  int peakcount = 0; //There are 0 peaks initially
-  int valleycount = 0; //0 valleys initial
-  float peaksred[100]; //Create an array for peaks with 100 values
-  float valleysred[100]; //Create an array for valleys with 100 values 
-
-  for (int i = g; i < length - g; i++) { // Start at index 10 and end 10 points before the end increasing i by 1 each time
-    if ( //If the point at i is greater than 10 of the points before and after store it as a peak, add booleans to check if true or false
-      redpoints[i] > redpoints[i-1] &&
-      redpoints[i] > redpoints[i-2] &&
-      redpoints[i] > redpoints[i-3] &&
-      redpoints[i] > redpoints[i-4] &&
-      redpoints[i] > redpoints[i-5] &&
-      redpoints[i] > redpoints[i-6] &&
-      redpoints[i] > redpoints[i-7] &&
-      redpoints[i] > redpoints[i-8] &&
-      redpoints[i] > redpoints[i-9] &&
-      redpoints[i] > redpoints[i-10] &&
-      redpoints[i] > redpoints[i+1] &&
-      redpoints[i] > redpoints[i+2] &&
-      redpoints[i] > redpoints[i+3] &&
-      redpoints[i] > redpoints[i+4] &&
-      redpoints[i] > redpoints[i+5] &&
-      redpoints[i] > redpoints[i+6] &&
-      redpoints[i] > redpoints[i+7] &&
-      redpoints[i] > redpoints[i+8] &&
-      redpoints[i] > redpoints[i+9] &&
-      redpoints[i] > redpoints[i+10]
-    ) {
-      peaksred[peakcount] = redpoints[i]; //update the array at index peak count to include the peak
-      peakcount++; //Add one to the peak count 
-    }
-
-    else if ( //If i is less than 10 of the points before and after store it as a valley
-      redpoints[i] < redpoints[i-1] &&
-      redpoints[i] < redpoints[i-2] &&
-      redpoints[i] < redpoints[i-3] &&
-      redpoints[i] < redpoints[i-4] &&
-      redpoints[i] < redpoints[i-5] &&
-      redpoints[i] < redpoints[i-6] &&
-      redpoints[i] < redpoints[i-7] &&
-      redpoints[i] < redpoints[i-8] &&
-      redpoints[i] < redpoints[i-9] &&
-      redpoints[i] < redpoints[i-10] &&
-      redpoints[i] < redpoints[i+1] &&
-      redpoints[i] < redpoints[i+2] &&
-      redpoints[i] < redpoints[i+3] &&
-      redpoints[i] < redpoints[i+4] &&
-      redpoints[i] < redpoints[i+5] &&
-      redpoints[i] < redpoints[i+6] &&
-      redpoints[i] < redpoints[i+7] &&
-      redpoints[i] < redpoints[i+8] &&
-      redpoints[i] < redpoints[i+9] &&
-      redpoints[i] < redpoints[i+10]
-    ) {
-      valleysred[valleycount] = redpoints[i]; //update the array at index valley count to include the valley
-      valleycount++; //Add one to the valley count
+void peakfinderred(float arr[], int len) {
+  for (int i = 1; i < len - 1; i++) { // Start at index 10 and end 10 points before the end increasing i by 1 each time
+    if (arr[i] > arr[i-1] && arr[i] > arr[i+1]) {
+      redmax_vals[peakCount] = arr[i];
+      peakCount++;
+    } 
+    if (arr[i] < arr[i-1] && arr[i] < arr[i+1]) {
+      redmin_vals[peakCount] = arr[i];
     }
   }
-  return valleysred, peaksred
-}
+}           
 
-bool validset(int count){
-  return count >= 5;
-}
 
-float spcalc(float valleysred[], float peaksred[], float valleysir[], float peaksir[], int n) {
+// ---- FUNCTIONS ----
+
+
+float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n) {
 
   float avgRedMax = 0, avgRedMin = 0, avgIrMax = 0, avgIrMin = 0;
 
@@ -236,67 +161,29 @@ float spcalc(float valleysred[], float peaksred[], float valleysir[], float peak
     avgIrMax  += irmax[i];
     avgIrMin  += irmin[i];
   }
+
   avgRedMax /= n;
   avgRedMin /= n;
-  avgIrMax /= n;
-  avgIrMin /= n;
+  avgIrMax  /= n;
+  avgIrMin  /= n;
 
   float num = (avgRedMax - avgRedMin) / avgRedMin;
   float den = (avgIrMax - avgIrMin) / avgIrMin;
 
   float R = num / den;
-  float S = 110 - 25 * R
+  float S = 110 - 25 * R;
 
   return S;
-
 }
 
-float heartrate(unsigned long timeArray [], int n) {
-  if (n>2) return -1;
+float heartrate(unsigned long timeArray[], int n) {
 
-  float totalTimeSeconds = (timeArray[n - 1] / 1000.0):
+  if (n < 2) return -1; 
+
+  float totalTimeSeconds = timeArray[n - 1] / 1000.0;
   float bpm = (n / totalTimeSeconds) * 60.0;
 
-  return bpm:
+  return bpm;
 }
 
-void setup() {
-  Serial.begin(9600);
-  randomSeed(analogRead(0)); // seed random values
-}
-
-void loop() {
-  for (int i = 0; i < sample_size; i++) {
-    unsigned long start_time = millis();
-    long ir_sum = 0;
-    long red_sum = 0;
-    int count = 0;
-
-    // take multiple readings within 20ms and average them
-    while (millis() - start_time < sample_period) {
-      int ir = random(50000, 60000);  // simulate IR sensor reading
-      int red = random(48000, 58000); // simulate RED sensor reading
-      ir_sum += ir;
-      red_sum += red;
-      count++;
-      delay(1); // short pause between readings
-    }
-
-    ir_values[i] = ir_sum / count;
-    red_values[i] = red_sum / count;
-  }
-
-  //nPerform simple mock calculations 
-  // (In reality you’d use a formula, but this simulates change)
-  float spo2 = 95 + random(-2, 3);  // random SpO2% variation
-  float bpm = 70 + random(-5, 5);   // random BPM variation
-
-  //  Print in a structured format 
-  Serial.print("IR: "); Serial.print(ir_values[sample_size - 1]);
-  Serial.print(", RED: "); Serial.print(red_values[sample_size - 1]);
-  Serial.print(", SpO2: "); Serial.print(spo2);
-  Serial.print(", BPM: "); Serial.println(bpm);
-
-  delay(200); // short pause before next group of samples
-}
-
+ 
