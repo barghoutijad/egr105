@@ -22,13 +22,33 @@ Our project makes a low fidelity pulse oximeter. Our pulse oximeter stores the I
 One aspect of the code is to find peaks and valleys. This involves several functions. Void peakfinderir takes in ir points that are stored and the length of the data array (100). It compares one point in the array to ten points before and after. If the point is greater than 10 points before and after it is a peak and if it is less than 10 points before and after it is a valley. This function then returns an array of ir peaks and an array of ir valleys. Void peakfinderred works exactly the same. The only difference is that it uses the red data from the serial monitor. These two functions also rely on voidredsamples and voidirsamples. These two functions take in a float value of the red and ir points from the serial monitor. It stores each point in an array. Once there are 100 points in the array it activates the peakfinder functions and moves on to the next period. It returns the peaks and valleys of a sample. 
 
 ## Usage
-![Schematic View of Arduino Baord](SchematicView.png "Schematic View of Arduino Board")
-![Assembly of Arduino Board](ArduinoBoard.png "Arduino Board")
+The plotting component of our project is handled in plot_data.py, which reads the saved Arduino Serial Monitor output and visualizes SpO₂ (%) and heart rate (bpm) over time.
 
-To run our program, on python main.py takes in time data in a list and ir and red sensor data also in a list. It then returns, the SPO2 and the heartrate as a tuple. 
+**Preparing the Data File**
 
-To run our program on an Arduino, all you have to do is download our code and plug in our arduino board into your computer. Once plugged in, place your finger in between the serial monitor and red and ir lights, and wait for the serial monitor to output the SPO2 and heartrate. 
+Open the Arduino Serial Monitor while the device is running.
+Allow the PulseOx system to collect readings for a period of time.
+Copy all text from the Serial Monitor and paste it into a file named:
+pulseox_data.txt
+Place this file in the same directory as plot_data.py.
 
+**Running the Visualization Script**
+
+To generate the plots, run the Python script from the command line:
+python3 plot_data.py
+
+The script will read and parse the exported Serial Monitor data,
+extract the SpO₂ and bpm values,
+create two subplots showing SpO₂ (%) and heart rate (bpm) over time,
+display the plots in a pop-up window, and
+(optional) save the generated figure if that feature is enabled
+
+**User Interaction**
+
+The plotting script does not require additional user input once it starts running. The user only needs to
+provide a correctly formatted pulseox_data.txt file,
+run the script using the command above,
+and view the generated plots.
 ## Roles
 
 ### Bernadette C Milestone
