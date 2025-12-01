@@ -151,6 +151,7 @@ void peakfinderir(float irpoints[], int length) {
       valleycount++;
     }
   }
+  return valleysir, peaksir
 }
 /*
  * This function finds the peaks and valleys of the Red data, it takes in the redpoints as floats and the length of the array as an integer
@@ -218,6 +219,7 @@ void peakfinderred(float redpoints[], int length) {
       valleycount++; //Add one to the valley count
     }
   }
+  return valleysred, peaksred
 }
 
 bool validset(int count){
