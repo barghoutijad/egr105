@@ -226,7 +226,7 @@ float heartrate(unsigned long timeArray[], int n) {
   for (int i = 1; i < n; i++) {
     long Interval = (long)timeArray[i] - (long)timeArray[i - 1]; // this finds the length of a heartbeat and adds them
     if (Interval > MIN_HEART_INTERVAL) {
-      totalInterval += interval;
+      totalInterval += Interval;
       validIntervals++;
     }
   }
