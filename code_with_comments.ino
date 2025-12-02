@@ -20,11 +20,11 @@ ____ redSampleIndex = 0;
 ____ redPeriodIndex = 0;
 ____ irSampleIndex = 0;
 ____ irPeriodIndex = 0;
-// 5. What symbol needs to be input here?
+// 3. What symbol needs to be input here?
 int peakCount = 0____     // This counts how many bumps we found
 
 // Arrays to hold the biggest and smallest bumps
-// 3. What do I write in this blank if I want this array to contain 100 values 
+// 4. What do I write in this blank if I want this array to contain 100 values 
 float irmax_vals[_____];
 float irmin_vals[100];
 float redmax_vals[100];
@@ -39,9 +39,9 @@ bool validset(int count) {
 
 // This saves RED data into the right place
 void storeRedSample(float value) {
-  //2. What index would my data be stored at in the redPeriods array if I am on period 3 and sample number 97
+  //5. What index would my data be stored at in the redPeriods array if I am on period 3 and sample number 97
   redPeriods[redPeriodIndex][redSampleIndex] = value;  // Put the number in the box
-  //3. What do I write here if I want to update the SampleIndex by 1
+  //6. What do I write here if I want to update the SampleIndex by 1
   redSampleIndex____;                                    // Move to the next box
 
   // If this box is full…
@@ -80,7 +80,7 @@ void loop() {
 
   
   // Turn RED light on, read sensor
-  // 5. What two things do I write here to turn the LED on, hint what function and what value?
+  // 7. What two things do I write here to turn the LED on, hint what function and what value?
   _________(13, ____);
   lightsensorValue = analogRead(sensorPin);
   storeRedSample(lightsensorValue); // Save the number
@@ -102,7 +102,7 @@ void loop() {
 
   
   // IR light off reading
-  //6. What do I write here to turn the LED off 
+  //8. What do I write here to turn the LED off 
   digitalWrite(8, ____);
   lightsensorValue = analogRead(sensorPin);
   storeIrSample(lightsensorValue);
@@ -134,14 +134,14 @@ void loop() {
 
 // This finds bumps (high points) in IR data
 void peakfinderir(float arr[], int len) {
-  // 8. What data type is g?
+  // 9. What data type is g?
   _____ g = 10;                     // How many neighbors to check
   int localIndex = peakCount;     // Where to save bumps
 
   // Look through the signal but don't go out of bounds
-  //9. What is the range of this for loop? Hing what is the value of g, remember Arduino for loops are written as (start index, end index, step size)
+  //10. What is the range of this for loop? Hing what is the value of g, remember Arduino for loops are written as (start index, end index, step size)
   for (int i = g; i < 100 - g; i++) {
-    //10. Fill in the blanks with the data type of ispeak and isvalley
+    //11. Fill in the blanks with the data type of ispeak and isvalley
     ____ ispeak = true;           // Assume it is a peak
     ____ isvalley = true;         // Assume it is a valley
 
@@ -173,7 +173,7 @@ void peakfinderir(float arr[], int len) {
 void peakfinderred(float arr[], int len) {
 
   int g = 10;
-  // 11. What is the data type of the localIndex
+  // 12. What is the data type of the localIndex
   ____ localIndex = 0;
 
   // Look at each point and its neighbors
@@ -183,7 +183,7 @@ void peakfinderred(float arr[], int len) {
     bool isvalley = true;
 
     for (int j = 1; j <= g; j++) {
-      //12. What do I write in these blanks if I want to check if the point is less than the point before and after
+      //13. What do I write in these blanks if I want to check if the point is less than the point before and after
       if (arr[i] < arr[___] || arr[i] < arr[___]) ispeak = false;
       if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) isvalley = false;
       if (!ispeak && !isvalley) break;
@@ -199,7 +199,7 @@ void peakfinderred(float arr[], int len) {
 
 // 
 // This calculates SpO2 using simple math steps
-//12. What data type is spcalc? Hint it has decimals 
+//14. What data type is spcalc? Hint it has decimals 
 _____ spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n) {
 
   float avgRedMax = 0, avgRedMin = 0;
@@ -224,7 +224,7 @@ _____ spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n
   float den = (avgIrMax - avgIrMin) / avgIrMin;
 
   float R = num / den;
-  // 13. What value should this be? Hint remember the SPO2 formula? 
+  // 15. What value should this be? Hint remember the SPO2 formula? 
   return ____ - 25 * R;   // Final SpO2 math
 }
 
