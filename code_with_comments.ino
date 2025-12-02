@@ -1,25 +1,27 @@
-const int animationSpeed = 20;     // How fast we wait between readings
-const int sampleLimit = 100;       // We can only save 100 samples in one batch
-const int peakNeeded = 5;          // We need 5 bumps (peaks) before calculating
+const int animationSpeed = 20;   // How fast we wait between readings
+const int sampleLimit = 100;    // We can only save 100 samples in one batch
+const int peakNeeded = 5;      // We need 5 bumps (peaks) before calculating
 
-int lightsensorValue = 0;          // This holds the newest sensor reading
-int sensorPin = A0;                // The sensor is plugged into A0
+int lightsensorValue = 0;    // This holds the newest sensor reading
+int sensorPin = A0;         // The sensor is plugged into A0
 
 // These arrays hold groups of sensor readings
-float max_periodsize[100];
-float periodsstored[12];
+//1. Write what data type these two arrays are? Hint they include decimal points 
+___ max_periodsize[100];
+___ periodsstored[12];
 
 // Storage for RED light data and IR light data
 float redPeriods[12][100];
 float irPeriods[12][100];
 
 // These keep track of where we are in the arrays
-int redSampleIndex = 0;
-int redPeriodIndex = 0;
-int irSampleIndex = 0;
-int irPeriodIndex = 0;
+// 2. Fill in the data types for each of the variables
+____ redSampleIndex = 0;
+____ redPeriodIndex = 0;
+____ irSampleIndex = 0;
+____ irPeriodIndex = 0;
 
-int peakCount = 0;                 // This counts how many bumps we found
+int peakCount = 0;     // This counts how many bumps we found
 
 // Arrays to hold the biggest and smallest bumps
 float irmax_vals[100];
@@ -33,13 +35,13 @@ bool validset(int count) {
   return count >= peakNeeded;
 }
 
-// -----------------------------------------------------
+
 // This saves RED data into the right place
-// -----------------------------------------------------
 void storeRedSample(float value) {
 
   redPeriods[redPeriodIndex][redSampleIndex] = value;  // Put the number in the box
-  redSampleIndex++;                                    // Move to the next box
+  //3. What do I write here if I want to update the SampleIndex by 1
+  redSampleIndex____;                                    // Move to the next box
 
   // If this box is full…
   if (redSampleIndex >= sampleLimit) {
@@ -50,9 +52,8 @@ void storeRedSample(float value) {
   }
 }
 
-// -----------------------------------------------------
+
 // This saves IR data into the right place
-// -----------------------------------------------------
 void storeIrSample(float value) {
 
   irPeriods[irPeriodIndex][irSampleIndex] = value;  // Put number in the IR box
@@ -76,41 +77,36 @@ void setup() {
 
 void loop() {
 
-  // -----------------------------------------------------
+  
   // Turn RED light on, read sensor
-  // -----------------------------------------------------
   digitalWrite(13, HIGH);
   lightsensorValue = analogRead(sensorPin);
   storeRedSample(lightsensorValue); // Save the number
   delay(animationSpeed);            // Wait
 
-  // -----------------------------------------------------
+  
   // Turn RED light off, read again
-  // -----------------------------------------------------
   digitalWrite(13, LOW);
   lightsensorValue = analogRead(sensorPin);
   storeRedSample(lightsensorValue);
   delay(animationSpeed);
 
-  // -----------------------------------------------------
+
   // Same idea but now with IR light on
-  // -----------------------------------------------------
   digitalWrite(8, HIGH);
   lightsensorValue = analogRead(sensorPin);
   storeIrSample(lightsensorValue);
   delay(animationSpeed);
 
-  // -----------------------------------------------------
+  
   // IR light off reading
-  // -----------------------------------------------------
   digitalWrite(8, LOW);
   lightsensorValue = analogRead(sensorPin);
   storeIrSample(lightsensorValue);
   delay(animationSpeed);
 
-  // -----------------------------------------------------
+  
   // If we don't have enough bumps yet, stop and tell us
-  // -----------------------------------------------------
   if (!validset(peakCount)) {
     Serial.print("Peaks: ");
     Serial.print(peakCount);
@@ -118,9 +114,8 @@ void loop() {
     return;
   }
 
-  // -----------------------------------------------------
+
   // If we have enough peaks, do the fancy math
-  // -----------------------------------------------------
   float spo2 = spcalc(redmin_vals, redmax_vals, irmin_vals, irmax_vals, peakCount);
   float bpm  = heartrate(time_vals, peakCount);
 
@@ -133,9 +128,8 @@ void loop() {
   peakCount = 0;   // Reset so we can count again
 }
 
-// -----------------------------------------------------
+
 // This finds bumps (high points) in IR data
-// -----------------------------------------------------
 void peakfinderir(float arr[], int len) {
 
   int g = 10;                     // How many neighbors to check
@@ -170,9 +164,8 @@ void peakfinderir(float arr[], int len) {
   peakCount = localIndex;   // Update global peak counter
 }
 
-// 
+
 // This finds bumps in RED data
-// 
 void peakfinderred(float arr[], int len) {
 
   int g = 10;
@@ -227,9 +220,8 @@ float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n
   return 110 - 25 * R;   // Final SpO2 math
 }
 
-//
+
 // This figures out BPM by looking at time between bumps
-// 
 float heartrate(unsigned long timeArray[], int n) {
 
   if (n < 2) return -1;       // Can't measure with fewer than 2 bumps
