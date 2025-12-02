@@ -120,28 +120,28 @@ void loop() {
  */
 void peakfinderir(float arr[], int len) {
   int g = 10;
-  int localIndex = 0;
-
   for (int i = g; i < len - g; i++) {
     bool ispeak = true;
+    bool isvalley = true;
 
     for (int j = 1; j <= g; j++) {
       if (arr[i] <= arr[i - j] || arr[i] <= arr[i + j]) {
         ispeak = false;
-        break;
       }
+      if (arr[i] >= arr[i - j] || arr[i] >= arr[i + j]) {
+        isvalley = false;
+      }
+      if (!ispeak && !isvalley) break;
     }
 
     if (ispeak) {
-      irmax_vals[localIndex] = arr[i];
-      time_vals[localIndex] = millis(); // only record timing for peaks
-      localIndex++;
+      irmax_vals[i] = arr[i];
+    }
+    if (isvalley) {
+      irmin_vals[i] = arr[i];
     }
   }
-
-  peakCount = localIndex; // update global peak count correctly
 }
-
 
  /*
  * This function finds the peaks and valleys of the Red data, it takes in the irpoints as floats and the length of the array as an integer
@@ -150,7 +150,7 @@ void peakfinderir(float arr[], int len) {
  */     
 void peakfinderred(float arr[], int len) {
   int g = 10;
-
+  int peakcount=0;
   for (int i = g; i < len - g; i++) {
     bool ispeak = true;
     bool isvalley = true;
@@ -167,6 +167,7 @@ void peakfinderred(float arr[], int len) {
 
     if (ispeak) {
       redmax_vals[i] = arr[i];
+      peakcount++;
     }
     if (isvalley) {
       redmin_vals[i] = arr[i];
