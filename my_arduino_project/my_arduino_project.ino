@@ -123,7 +123,7 @@ void peakfinderir(float arr[], int len) {
   int g = 10;
   int localIndex = peakCount;   //Helps keep track of where the peaks and valleys are stored
 
-  for (int i = g; i < len - g && localIndex < 100; i++) {
+  for (int i = g; i < 100 - g; i++) {
 
     bool ispeak = true;  //initially set the point as a peak
     bool isvalley = true; //initially set the point as a valley
@@ -143,7 +143,8 @@ void peakfinderir(float arr[], int len) {
 
     if (ispeak) {
       irmax_vals[localIndex] = arr[i];
-      time_vals[localIndex]  = millis();   // heartbeat timing
+      time_vals[localIndex]  = millis(); 
+      localIndex++;  // heartbeat timing
     }
 
     if (isvalley) {
@@ -166,7 +167,7 @@ void peakfinderred(float arr[], int len) {
 
   int localIndex = 0; //Helps keep track of where the peaks and valleys are stored
 
-  for (int i = g; i < len - g && localIndex < peakCount; i++) { 
+  for (int i = g; i < 100 - g; i++) { 
 
     bool ispeak = true; //initially set the point as a peak
     bool isvalley = true; //initially set the point as a valley
@@ -187,6 +188,7 @@ void peakfinderred(float arr[], int len) {
 
     if (ispeak) {
       redmax_vals[localIndex] = arr[i];
+      localIndex++;
     }
 
     if (isvalley) {
