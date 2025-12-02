@@ -20,8 +20,8 @@ ____ redSampleIndex = 0;
 ____ redPeriodIndex = 0;
 ____ irSampleIndex = 0;
 ____ irPeriodIndex = 0;
-
-int peakCount = 0;     // This counts how many bumps we found
+// 5. What symbol needs to be input here?
+int peakCount = 0____     // This counts how many bumps we found
 
 // Arrays to hold the biggest and smallest bumps
 // 3. What do I write in this blank if I want this array to contain 100 values 
