@@ -170,9 +170,9 @@ void peakfinderir(float arr[], int len) {
   peakCount = localIndex;   // Update global peak counter
 }
 
-// -----------------------------------------------------
+// 
 // This finds bumps in RED data
-// -----------------------------------------------------
+// 
 void peakfinderred(float arr[], int len) {
 
   int g = 10;
@@ -198,9 +198,8 @@ void peakfinderred(float arr[], int len) {
   }
 }
 
-// -----------------------------------------------------
+// 
 // This calculates SpO2 using simple math steps
-// -----------------------------------------------------
 float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n) {
 
   float avgRedMax = 0, avgRedMin = 0;
@@ -228,9 +227,9 @@ float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n
   return 110 - 25 * R;   // Final SpO2 math
 }
 
-// -----------------------------------------------------
+//
 // This figures out BPM by looking at time between bumps
-// -----------------------------------------------------
+// 
 float heartrate(unsigned long timeArray[], int n) {
 
   if (n < 2) return -1;       // Can't measure with fewer than 2 bumps
