@@ -24,7 +24,8 @@ ____ irPeriodIndex = 0;
 int peakCount = 0;     // This counts how many bumps we found
 
 // Arrays to hold the biggest and smallest bumps
-float irmax_vals[100];
+// 3. What do I write in this blank if I want this array to contain 100 values 
+float irmax_vals[_____];
 float irmin_vals[100];
 float redmax_vals[100];
 float redmin_vals[100];
@@ -38,7 +39,7 @@ bool validset(int count) {
 
 // This saves RED data into the right place
 void storeRedSample(float value) {
-
+  //2. What index would my data be stored at in the redPeriods array if I am on period 3 and sample number 97
   redPeriods[redPeriodIndex][redSampleIndex] = value;  // Put the number in the box
   //3. What do I write here if I want to update the SampleIndex by 1
   redSampleIndex____;                                    // Move to the next box
@@ -79,7 +80,8 @@ void loop() {
 
   
   // Turn RED light on, read sensor
-  digitalWrite(13, HIGH);
+  // 5. What two things do I write here to turn the LED on, hint what function and what value?
+  _________(13, ____);
   lightsensorValue = analogRead(sensorPin);
   storeRedSample(lightsensorValue); // Save the number
   delay(animationSpeed);            // Wait
@@ -100,7 +102,8 @@ void loop() {
 
   
   // IR light off reading
-  digitalWrite(8, LOW);
+  //6. What do I write here to turn the LED off 
+  digitalWrite(8, ____);
   lightsensorValue = analogRead(sensorPin);
   storeIrSample(lightsensorValue);
   delay(animationSpeed);
@@ -131,15 +134,16 @@ void loop() {
 
 // This finds bumps (high points) in IR data
 void peakfinderir(float arr[], int len) {
-
-  int g = 10;                     // How many neighbors to check
+  // 8. What data type is g?
+  _____ g = 10;                     // How many neighbors to check
   int localIndex = peakCount;     // Where to save bumps
 
   // Look through the signal but don't go out of bounds
-  for (int i = g; i < len - g && localIndex < 100; i++) {
-
-    bool ispeak = true;           // Assume it is a peak
-    bool isvalley = true;         // Assume it is a valley
+  //9. What is the range of this for loop? Hing what is the value of g, remember Arduino for loops are written as (start index, end index, step size)
+  for (int i = g; i < 100 - g; i++) {
+    //10. Fill in the blanks with the data type of ispeak and isvalley
+    ____ ispeak = true;           // Assume it is a peak
+    ____ isvalley = true;         // Assume it is a valley
 
     // Check the nearby points
     for (int j = 1; j <= g; j++) {
@@ -169,7 +173,8 @@ void peakfinderir(float arr[], int len) {
 void peakfinderred(float arr[], int len) {
 
   int g = 10;
-  int localIndex = 0;
+  // 11. What is the data type of the localIndex
+  ____ localIndex = 0;
 
   // Look at each point and its neighbors
   for (int i = g; i < len - g && localIndex < peakCount; i++) {
@@ -178,7 +183,8 @@ void peakfinderred(float arr[], int len) {
     bool isvalley = true;
 
     for (int j = 1; j <= g; j++) {
-      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) ispeak = false;
+      //12. What do I write in these blanks if I want to check if the point is less than the point before and after
+      if (arr[i] < arr[___] || arr[i] < arr[___]) ispeak = false;
       if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) isvalley = false;
       if (!ispeak && !isvalley) break;
     }
