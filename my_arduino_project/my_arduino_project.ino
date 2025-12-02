@@ -241,6 +241,14 @@ float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n
  *It returns the heartrate
 
  */
+ float heartrate(timeArray[], redMax) {
+  for (int i=0; 100; i++) {
+    if (redMax[i]!=0) {
+      int n++;
+    }
+
+  }
+ }
 float heartrate(unsigned long timeArray[], int n) {
 
   if (n < 2) return -1;
