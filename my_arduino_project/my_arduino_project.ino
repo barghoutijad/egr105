@@ -134,7 +134,7 @@ void peakfinderir(float arr[], int len) {
         ispeak = false;
       }
 
-      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) { /If the point is greater than the point before or after it is no longer a valley, the double bars mean or 
+      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) { //If the point is greater than the point before or after it is no longer a valley, the double bars mean or 
         isvalley = false;
       }
 
