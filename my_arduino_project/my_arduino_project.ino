@@ -149,6 +149,7 @@ void peakfinderir(float arr[], int len) {
 
     if (isvalley) {
       irmin_vals[localIndex] = arr[i];
+      time_vals[localIndex]  = millis(); 
       localIndex++;   // advance IR index
     }
   }
@@ -188,11 +189,13 @@ void peakfinderred(float arr[], int len) {
 
     if (ispeak) {
       redmax_vals[localIndex] = arr[i];
+      time_vals[localIndex]  = millis(); 
       localIndex++;
     }
 
     if (isvalley) {
       redmin_vals[localIndex] = arr[i];
+      time_vals[localIndex]  = millis(); 
       localIndex++; // advance red index to match IR
     }
   }
@@ -233,6 +236,8 @@ float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n
 
 /*
  * This function takes a time array and an integer 
+ *It calculates heart rate from finding the time between a peak and a valley, a heartbeat
+ *It then finds the average heartbeat time
  *It returns the heartrate
 
  */
