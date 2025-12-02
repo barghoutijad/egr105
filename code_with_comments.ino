@@ -6,18 +6,20 @@ int lightsensorValue = 0;          // This holds the newest sensor reading
 int sensorPin = A0;                // The sensor is plugged into A0
 
 // These arrays hold groups of sensor readings
-float max_periodsize[100];
-float periodsstored[12];
+//1. Write what data type these two arrays are? Hint they include decimal points 
+___ max_periodsize[100];
+___ periodsstored[12];
 
 // Storage for RED light data and IR light data
 float redPeriods[12][100];
 float irPeriods[12][100];
 
 // These keep track of where we are in the arrays
-int redSampleIndex = 0;
-int redPeriodIndex = 0;
-int irSampleIndex = 0;
-int irPeriodIndex = 0;
+// 2. Fill in the data types for each of the variables
+____ redSampleIndex = 0;
+____ redPeriodIndex = 0;
+____ irSampleIndex = 0;
+____ irPeriodIndex = 0;
 
 int peakCount = 0;                 // This counts how many bumps we found
 
@@ -39,7 +41,8 @@ bool validset(int count) {
 void storeRedSample(float value) {
 
   redPeriods[redPeriodIndex][redSampleIndex] = value;  // Put the number in the box
-  redSampleIndex++;                                    // Move to the next box
+  //3. What do I write here if I want to update the SampleIndex by 1
+  redSampleIndex____;                                    // Move to the next box
 
   // If this box is full…
   if (redSampleIndex >= sampleLimit) {
