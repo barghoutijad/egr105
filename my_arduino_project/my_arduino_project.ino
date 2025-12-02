@@ -220,13 +220,21 @@ float heartrate(unsigned long timeArray[], int n) {
   if (n < 2) return -1;
 
   unsigned long totalInterval = 0;
-
+  int validIntervals = 0;
+  const unsigned long MIN_HEART_INTERVAL = 300;
+  
   for (int i = 1; i < n; i++) {
-    totalInterval += (timeArray[i] - timeArray[i - 1]); // this finds the length of a heartbeat and adds them
+    long Interval = (long)timeArray[i] - (long)timeArray[i - 1]; // this finds the length of a heartbeat and adds them
+    if (interval > MIN_HEART_INTERVAL) {
+      totalInterval += interval;
+      validIntervals++;
+    }
   }
+}
 
-  float avgIntervalSec = (totalInterval / (n - 1)) / 1000.0; //finds the average interval and divides by 1000
+  if (validIntervals < 2) return -1;
+  float avgIntervalSec = totalInterval / (validIntervals * 1000.0); //finds the average interval and divides by 1000
   float bpm = 60.0 / avgIntervalSec;
 
   return bpm;
-}
+
