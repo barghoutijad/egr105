@@ -199,7 +199,8 @@ void peakfinderred(float arr[], int len) {
 
 // 
 // This calculates SpO2 using simple math steps
-float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n) {
+//12. What data type is spcalc? Hint it has decimals 
+_____ spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n) {
 
   float avgRedMax = 0, avgRedMin = 0;
   float avgIrMax  = 0, avgIrMin  = 0;
@@ -223,7 +224,8 @@ float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n
   float den = (avgIrMax - avgIrMin) / avgIrMin;
 
   float R = num / den;
-  return 110 - 25 * R;   // Final SpO2 math
+  // 13. What value should this be? Hint remember the SPO2 formula? 
+  return ____ - 25 * R;   // Final SpO2 math
 }
 
 
