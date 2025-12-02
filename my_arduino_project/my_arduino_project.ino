@@ -81,7 +81,7 @@ void loop() {
 
   digitalWrite(13, LOW); //Turn off red light
   lightsensorValue= analogRead(sensorPin);
-  storeRedSample(lightsensorValue); // store red reading
+   // store red reading
   delay(animationSpeed);
 
   // 
@@ -92,7 +92,6 @@ void loop() {
 
   digitalWrite(8, LOW); //Turn off IR light
   lightsensorValue= analogRead(sensorPin);
-  storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 
   // This section of code causes the board to not display data if there are less than 5 peaks 
@@ -121,40 +120,26 @@ void loop() {
  */
 void peakfinderir(float arr[], int len) {
   int g = 10;
-  int localIndex = peakCount;   //Helps keep track of where the peaks and valleys are stored
+  int localIndex = 0;
 
-  for (int i = g; i < 100 - g; i++) {
+  for (int i = g; i < len - g; i++) {
+    bool ispeak = true;
 
-    bool ispeak = true;  //initially set the point as a peak
-    bool isvalley = true; //initially set the point as a valley
-       // Compare against 10 neighbors before and after
     for (int j = 1; j <= g; j++) {
-
-      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { //If the point is less than the one before or after it is no longer a peak
+      if (arr[i] <= arr[i - j] || arr[i] <= arr[i + j]) {
         ispeak = false;
+        break;
       }
-
-      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) { //If the point is greater than the point before or after it is no longer a valley, the double bars mean or 
-        isvalley = false;
-      }
-
-      if (!ispeak && !isvalley) break;
     }
 
     if (ispeak) {
       irmax_vals[localIndex] = arr[i];
-      time_vals[localIndex]  = millis(); 
-      localIndex++;  // heartbeat timing
-    }
-
-    if (isvalley) {
-      irmin_vals[localIndex] = arr[i];
-      time_vals[localIndex]  = millis(); 
-      localIndex++;   // advance IR index
+      time_vals[localIndex] = millis(); // only record timing for peaks
+      localIndex++;
     }
   }
 
-  peakCount = localIndex;  // update global count
+  peakCount = localIndex; // update global peak count correctly
 }
 
 
@@ -164,39 +149,27 @@ void peakfinderir(float arr[], int len) {
  *It returns two float arrays, one with peaks and one with valleys
  */     
 void peakfinderred(float arr[], int len) {
-  int g = 10;   
+  int g = 10;
 
-  int localIndex = 0; //Helps keep track of where the peaks and valleys are stored
+  for (int i = g; i < len - g; i++) {
+    bool ispeak = true;
+    bool isvalley = true;
 
-  for (int i = g; i < 100 - g; i++) { 
-
-    bool ispeak = true; //initially set the point as a peak
-    bool isvalley = true; //initially set the point as a valley
-
-    // Compare against 10 neighbors before and after
     for (int j = 1; j <= g; j++) {
-
-      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { //If the point is less than the one before or after it is no longer a peak
+      if (arr[i] <= arr[i - j] || arr[i] <= arr[i + j]) {
         ispeak = false;
       }
-
-      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) { //If the point is greater than the point before or after it is no longer a valley, the double bars mean or 
+      if (arr[i] >= arr[i - j] || arr[i] >= arr[i + j]) {
         isvalley = false;
       }
-
-      if (!ispeak && !isvalley) break; //if it is not a peak and not a valley exit
+      if (!ispeak && !isvalley) break;
     }
 
     if (ispeak) {
-      redmax_vals[localIndex] = arr[i];
-      time_vals[localIndex]  = millis(); 
-      localIndex++;
+      redmax_vals[i] = arr[i];
     }
-
     if (isvalley) {
-      redmin_vals[localIndex] = arr[i];
-      time_vals[localIndex]  = millis(); 
-      localIndex++; // advance red index to match IR
+      redmin_vals[i] = arr[i];
     }
   }
 }
