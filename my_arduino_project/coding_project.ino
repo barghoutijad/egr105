@@ -130,11 +130,11 @@ void peakfinderir(float arr[], int len) {
        // Compare against 10 neighbors before and after
     for (int j = 1; j <= g; j++) {
 
-      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { //If the point is less than the one before or after it is no longer a peak
+      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { 
         ispeak = false;
       }
 
-      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) { //If the point is greater than the point before or after it is no longer a valley, the double bars mean or 
+      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) { 
         isvalley = false;
       }
 
