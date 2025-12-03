@@ -253,7 +253,7 @@ float heartrate(unsigned long timeArray[], int n) {
   }
 
   float avgIntervalSec = (totalInterval / (n - 1)) / 1000.0; //finds the average interval and divides by 1000
-  float bpm = 60.0 / avgIntervalSec;
+  float bpm = n/2*60;
 
   return bpm;
 }
