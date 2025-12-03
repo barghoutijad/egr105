@@ -139,8 +139,8 @@ void peakfinderir(float arr[], int len) {
   int localIndex = peakCount;     // Where to save bumps
 
   // Look through the signal but don't go out of bounds
-  //10. What is the range of this for loop? Hing what is the value of g, remember Arduino for loops are written as (start index, end index, step size)
-  for (int i = g; i < 100 - g; i++) {
+  //10. What do I fill in here if I want the rangeto be between g and 100-g?
+  for (int i = g; i < ____; i++) {
     //11. Fill in the blanks with the data type of ispeak and isvalley
     ____ ispeak = true;           // Assume it is a peak
     ____ isvalley = true;         // Assume it is a valley

@@ -25,6 +25,12 @@ Another aspect is to calculate SPO2. The SPO2 function takes in the arrays of re
 
 The heartrate function takes in the time of peaks and valleys. It finds the average time interval between a peak and valley and uses that information to find the heartrate. 
 
+Additionally, we chose to adapt our Arduino code to make a lesson for Duke Ignite students. Our lesson walks middle school students through what a pulse oximeter is and how it works. Then we talk about basic coding techniques such as data types, conditional statements, and for loops. Additionally, we talk about basic Arduino coding. After the students learn these techniques, we created a fill-in-the-blank coding activity (fill_in_blank_coding_activity.ino) for the students to do in groups. Lastly, we end our lesson by going over the answers, providing a demonstration of the working code, and a brief group reflection on computing. 
+
+![Lesson Plan](LessonPlan.png "Lesson Plan")
+Link to Duke Ignite Presentation:<https://prodduke-my.sharepoint.com/:p:/g/personal/beb76_duke_edu/Eb9DuqKDuHlIhWTdJ2tLcQEBmNlwBUVTepdFReFQHs034g?e=XOXb24>
+
+
 ### Roles
 
 #### Bernadette C Milestone
@@ -87,7 +93,9 @@ and view the generated plots.
 
 
 ## Testing
-To test our code for the B milestone, we placed our finger into the pulse oximeter and examined the data it was outputting. We noticed that the SPO2 values seemed to be correct for the most part while the heartrate function was outputting values that were very different than what they should be. 
+To test our code for the B milestone, we placed our finger into the pulse oximeter and examined the data it was outputting. We noticed that the SPO2 values seemed to be correct initially and then they started to produce unrealistic values such as -300% and 102%. Our BPM is outputting, infinity or zero. We think that there is an issue with how the code handles a new sample. 
+
+Additionally, we tested our values by comparing them to a real-life pulse oximeter. The actual pulse oximeter always output higher values than our arduino board. We hope to fix our SPO2 and BPM in the future. 
 
 Link to Arduino Board Demonstration: <https://warpwire.duke.edu/w/0xsJAA/>
 
@@ -98,6 +106,9 @@ One thing we noticed while testing was that our SPO2 calculation was originally 
 To run the test cases, you need the data from data.cms.py and an interval. For the data with time_1_ms, the interval is 730, and for the data with time_2_ms, the interval is 430. 
 
 ## Roadmap
+
+### B Milestone Revisions 
+By 12/2, our group is still working through our B milestone revisions. Our Arduino Code is not outputting the correct SPO2 and BPM. Other revisions including making our AI use statement clearer, adding more docstrings, and adding more detail to our readme. We fixed all of our revisions other than the Arduino code. We have been actively debugging it, but it still is not producing correct data. 
 
 ### C Milestone Revisions
 Our functions from the C Milestone initially were returning an SPO2 value that was too low for the second data set. I realized that this was likely because to calculate SPO2 I used the absolute max. I switched to the average of the peaks and the average of the valleys. This increased the SPO2 to be within experimental error. 
@@ -118,7 +129,7 @@ We would like to thank our TA's for helping answer our conceptual questions and 
 Lastly, we would like thank our team Bernadette, Jad, and Sydney for their hard work and dedication. We all worked together to debug code. 
 
 ## AI Use Statement 
-AI was used to answer conceptual questions on Arduino syntax and wiring a breadboard. For example, I asked chatGPT how to format loops in Arduino. 
+AI was used to answer conceptual questions on Arduino syntax and wiring a breadboard. For example, I asked chatGPT how to format loops in Arduino. Additionally, AI was used to double check if a concept was middle school friendly. Often, we asked chatGPT for how to explain a certian part of coding to a middle schooler so that they can clearly understand. 
 
 
 
