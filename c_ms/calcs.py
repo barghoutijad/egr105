@@ -2,6 +2,8 @@ from data_cms import *
 import statistics
 ##This function determines if there are enough peaks and valleys to calculate the data
 def validset(redmin, redmax, irmin, irmax):
+  """This functions takes in the red peaks and valleys and ir peaks and valleys, 
+  if there are more than or equal to 5 in each list, then the set is valid and it returns true"""
   valid_dataset = ( 
         len(irmin) >= 5 and len(irmax) >= 5 and
         len(redmin) >= 5 and len(redmax) >= 5
@@ -9,6 +11,10 @@ def validset(redmin, redmax, irmin, irmax):
   return valid_dataset
 ##This function determines the spO2
 def spcalc(redmin, redmax, irmin, irmax):
+    """This functions takes in the red peaks and valleys and ir peaks and valleys, 
+it then finds the average red peak and valley, and average ir peak and valley
+Using these values it then uses a formula to calculate SPO2
+it returns SPO2 as a float"""
     num=0
     den=0
     S=0
@@ -23,12 +29,16 @@ def spcalc(redmin, redmax, irmin, irmax):
     return(S)
 ##This function determiens the heart rate, 
 def heartrate(redmin, redmax, irmin, irmax, time):
+    """This functions takes in the red peaks and valleys and ir peaks and valleys, 
+and time, it finds the total time and using this information it calculates heartrate"""
     totaltime=time[-1]/1000
     Rate=len(redmax)/(totaltime)*60
     return Rate
 
 
 def main(redmin, redmax, irmin, irmax, time):
+    """This functions takes in the red peaks and valleys and ir peaks and valleys, 
+and time, it determines if the set is valid and if it is it goes through SPO2 and heartrate functions and returns these values"""
     if not validset(redmin, redmax, irmin, irmax):
         print("Collecting data... waiting for at least 5 peaks")
         return None
