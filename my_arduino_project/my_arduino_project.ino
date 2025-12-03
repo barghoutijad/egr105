@@ -119,26 +119,26 @@ void loop() {
  *It returns two float arrays, one with peaks and one with valleys
  */
 void peakfinderir(float arr[], int len) {
-  int g = 10;
-  for (int i = g; i < len - g; i++) {
-    bool ispeak = true;
-    bool isvalley = true;
+  int g = 10; // amount of neighboring points a single point is compared to 
+  for (int i = g; i < len - g; i++) { // for i in range 10, to 90
+    bool ispeak = true; //is peak is initially true
+    bool isvalley = true; //is valley is initially true
 
-    for (int j = 1; j <= g; j++) {
-      if (arr[i] <= arr[i - j] || arr[i] <= arr[i + j]) {
+    for (int j = 1; j <= g; j++) { // This loops through ten points before and after
+      if (arr[i] <= arr[i - j] || arr[i] <= arr[i + j]) { //If a point is less than point before or after (double bars mean or), is peak is false
         ispeak = false;
       }
-      if (arr[i] >= arr[i - j] || arr[i] >= arr[i + j]) {
+      if (arr[i] >= arr[i - j] || arr[i] >= arr[i + j]) { //If a point is greater than point before or after isvalley is false
         isvalley = false;
       }
-      if (!ispeak && !isvalley) break;
+      if (!ispeak && !isvalley) break; //if there is not a peak or valley leave
     }
 
     if (ispeak) {
-      irmax_vals[i] = arr[i];
+      irmax_vals[i] = arr[i]; //add the peak to an array 
     }
     if (isvalley) {
-      irmin_vals[i] = arr[i];
+      irmin_vals[i] = arr[i]; // add valley to an array 
     }
   }
 }
@@ -149,28 +149,28 @@ void peakfinderir(float arr[], int len) {
  *It returns two float arrays, one with peaks and one with valleys
  */     
 void peakfinderred(float arr[], int len) {
-  int g = 10;
+  int g = 10; // amount of neighboring points a single point is compared to 
   int peakcount=0;
-  for (int i = g; i < len - g; i++) {
-    bool ispeak = true;
-    bool isvalley = true;
+  for (int i = g; i < len - g; i++) { // for i in range 10, to 90
+    bool ispeak = true; //is peak is initially true
+    bool isvalley = true; //is valley is initially true
 
-    for (int j = 1; j <= g; j++) {
-      if (arr[i] <= arr[i - j] || arr[i] <= arr[i + j]) {
+    for (int j = 1; j <= g; j++) { // This loops through ten points before and after
+      if (arr[i] <= arr[i - j] || arr[i] <= arr[i + j]) { //If a point is less than point before or after (double bars mean or), is peak is false
         ispeak = false;
       }
-      if (arr[i] >= arr[i - j] || arr[i] >= arr[i + j]) {
+      if (arr[i] >= arr[i - j] || arr[i] >= arr[i + j]) { //If a point is greater than point before or after isvalley is false
         isvalley = false;
       }
-      if (!ispeak && !isvalley) break;
+      if (!ispeak && !isvalley) break; //if there is not a peak or valley leave
     }
 
     if (ispeak) {
-      redmax_vals[i] = arr[i];
+      redmax_vals[i] = arr[i];  //add the peak to an array 
       peakcount++;
     }
     if (isvalley) {
-      redmin_vals[i] = arr[i];
+      redmin_vals[i] = arr[i]; // add valley to an array 
     }
   }
 }
