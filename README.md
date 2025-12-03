@@ -97,8 +97,8 @@ To test our code for the B milestone, we placed our finger into the pulse oximet
 
 Additionally, we tested our values by comparing them to a real-life pulse oximeter. The actual pulse oximeter always output higher values than our arduino board. We hope to fix our SPO2 and BPM in the future. 
 
-Link to Arduino Board Demonstration: <https://warpwire.duke.edu/w/0xsJAA/>
-
+Link to Arduino Board Demonstration B Milestone: <https://warpwire.duke.edu/w/0xsJAA/>
+Link to Arduino Board Demonstration A Milestone: <https://warpwire.duke.edu/w/dR8JAA/>
 For the C Milestone, we tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points, and they did for both the first and second data sets for both red and ir. I also calculated the heart rate and SPO2 value by hand for the ir_1 and red_1, and they matched the calculated value. We are not 100% certain that this is the correct heart rate and SPO2 value, but it should line up relatively closely. In Phase 2, we hope to find a better way to verify that our function is returning the proper heart rate and SPO2 value. 
 
 One thing we noticed while testing was that our SPO2 calculation was originally incorrect. It was displaying a value >100% which is not possible. After looking at the calculation code more in depth we determined that there was a small error that we easily fixed. 
