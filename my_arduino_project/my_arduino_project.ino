@@ -81,7 +81,7 @@ void loop() {
 
   digitalWrite(13, LOW); //Turn off red light
   lightsensorValue= analogRead(sensorPin);
-   // store red reading
+  storeRedSample(lightsensorValue); // store red reading
   delay(animationSpeed);
 
   // 
@@ -92,6 +92,7 @@ void loop() {
 
   digitalWrite(8, LOW); //Turn off IR light
   lightsensorValue= analogRead(sensorPin);
+  storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 
   // This section of code causes the board to not display data if there are less than 5 peaks 
@@ -119,29 +120,43 @@ void loop() {
  *It returns two float arrays, one with peaks and one with valleys
  */
 void peakfinderir(float arr[], int len) {
-  int g = 10; // amount of neighboring points a single point is compared to 
-  for (int i = g; i < len - g; i++) { // for i in range 10, to 90
-    bool ispeak = true; //is peak is initially true
-    bool isvalley = true; //is valley is initially true
+  int g = 10;
+  int localIndex = peakCount;   //Helps keep track of where the peaks and valleys are stored
 
-    for (int j = 1; j <= g; j++) { // This loops through ten points before and after
-      if (arr[i] <= arr[i - j] || arr[i] <= arr[i + j]) { //If a point is less than point before or after (double bars mean or), is peak is false
+  for (int i = g; i < 100 - g; i++) {
+
+    bool ispeak = true;  //initially set the point as a peak
+    bool isvalley = true; //initially set the point as a valley
+       // Compare against 10 neighbors before and after
+    for (int j = 1; j <= g; j++) {
+
+      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { //If the point is less than the one before or after it is no longer a peak
         ispeak = false;
       }
-      if (arr[i] >= arr[i - j] || arr[i] >= arr[i + j]) { //If a point is greater than point before or after isvalley is false
+
+      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) { //If the point is greater than the point before or after it is no longer a valley, the double bars mean or 
         isvalley = false;
       }
-      if (!ispeak && !isvalley) break; //if there is not a peak or valley leave
+
+      if (!ispeak && !isvalley) break;
     }
 
     if (ispeak) {
-      irmax_vals[i] = arr[i]; //add the peak to an array 
+      irmax_vals[localIndex] = arr[i];
+      time_vals[localIndex]  = millis(); 
+      localIndex++;  // heartbeat timing
     }
+
     if (isvalley) {
-      irmin_vals[i] = arr[i]; // add valley to an array 
+      irmin_vals[localIndex] = arr[i];
+      time_vals[localIndex]  = millis(); 
+      localIndex++;   // advance IR index
     }
   }
+
+  peakCount = localIndex;  // update global count
 }
+
 
  /*
  * This function finds the peaks and valleys of the Red data, it takes in the irpoints as floats and the length of the array as an integer
@@ -149,32 +164,43 @@ void peakfinderir(float arr[], int len) {
  *It returns two float arrays, one with peaks and one with valleys
  */     
 void peakfinderred(float arr[], int len) {
-  int g = 10; // amount of neighboring points a single point is compared to 
-  int peakcount=0;
-  for (int i = g; i < len - g; i++) { // for i in range 10, to 90
-    bool ispeak = true; //is peak is initially true
-    bool isvalley = true; //is valley is initially true
+  int g = 10;   
 
-    for (int j = 1; j <= g; j++) { // This loops through ten points before and after
-      if (arr[i] <= arr[i - j] || arr[i] <= arr[i + j]) { //If a point is less than point before or after (double bars mean or), is peak is false
+  int localIndex = 0; //Helps keep track of where the peaks and valleys are stored
+
+  for (int i = g; i < 100 - g; i++) { 
+
+    bool ispeak = true; //initially set the point as a peak
+    bool isvalley = true; //initially set the point as a valley
+
+    // Compare against 10 neighbors before and after
+    for (int j = 1; j <= g; j++) {
+
+      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { //If the point is less than the one before or after it is no longer a peak
         ispeak = false;
       }
-      if (arr[i] >= arr[i - j] || arr[i] >= arr[i + j]) { //If a point is greater than point before or after isvalley is false
+
+      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) { //If the point is greater than the point before or after it is no longer a valley, the double bars mean or 
         isvalley = false;
       }
-      if (!ispeak && !isvalley) break; //if there is not a peak or valley leave
+
+      if (!ispeak && !isvalley) break; //if it is not a peak and not a valley exit
     }
 
     if (ispeak) {
-      redmax_vals[i] = arr[i];  //add the peak to an array 
-      peakcount++;
+      redmax_vals[localIndex] = arr[i];
+      time_vals[localIndex]  = millis(); 
+      localIndex++;
     }
+
     if (isvalley) {
-      redmin_vals[i] = arr[i]; // add valley to an array 
+      redmin_vals[localIndex] = arr[i];
+      time_vals[localIndex]  = millis(); 
+      localIndex++; // advance red index to match IR
     }
   }
 }
- 
+
 
 //  
 /*
@@ -221,19 +247,12 @@ float heartrate(unsigned long timeArray[], int n) {
   if (n < 2) return -1;
 
   unsigned long totalInterval = 0;
-  int validIntervals = 0;
-  const unsigned long MIN_HEART_INTERVAL = 300;
-  
+
   for (int i = 1; i < n; i++) {
-    long Interval = (long)timeArray[i] - (long)timeArray[i - 1]; // this finds the length of a heartbeat and adds them
-    if (Interval > MIN_HEART_INTERVAL) {
-      totalInterval += Interval;
-      validIntervals++;
-    }
+    totalInterval += (timeArray[i] - timeArray[i - 1]); // this finds the length of a heartbeat and adds them
   }
 
-  if (validIntervals < 2) return -1;
-  float avgIntervalSec = totalInterval / (validIntervals * 1000.0); //finds the average interval and divides by 1000
+  float avgIntervalSec = (totalInterval / (n - 1)) / 1000.0; //finds the average interval and divides by 1000
   float bpm = 60.0 / avgIntervalSec;
 
   return bpm;
