@@ -23,7 +23,7 @@ One aspect of the code is to find peaks and valleys. This involves several funct
 
 Another aspect is to calculate SPO2. The SPO2 function takes in the arrays of red valleys and peaks and ir valleys and peaks. It finds the average of these points and uses it to calculate SPO2. 
 
-The heartrate function takes in the time of peaks and valleys. It finds the average time interval between a peak and valley and uses that information to find the heartrate. 
+The heartrate function takes in the time of a sample and the redPeaks. It uses redPeaks to find the number of peaks. It then calculates BPM using the total time and the redpeak count. It returns an integer. 
 
 Additionally, we chose to adapt our Arduino code to make a lesson for Duke Ignite students. Our lesson walks middle school students through what a pulse oximeter is and how it works. Then we talk about basic coding techniques such as data types, conditional statements, and for loops. Additionally, we talk about basic Arduino coding. After the students learn these techniques, we created a fill-in-the-blank coding activity (fill_in_blank_coding_activity.ino) for the students to do in groups. Lastly, we end our lesson by going over the answers, providing a demonstration of the working code, and a brief group reflection on computing. 
 
