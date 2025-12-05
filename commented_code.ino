@@ -1,4 +1,4 @@
-onst int animationSpeed = 20;   // How fast we wait between readings
+const int animationSpeed = 20;   // How fast we wait between readings
 const int sampleLimit = 100;    // We can only save 100 samples in one batch
 const int peakNeeded = 5;      // We need 5 bumps (peaks) before calculating
 

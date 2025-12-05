@@ -244,17 +244,18 @@ float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n
 
 float heartrate(unsigned long timeArray[], int n) {
 
-  if (n < 2) return -1;
+  if (n < 2) return -1; //not enough peaks/valleys to compute
 
   unsigned long totalInterval = 0;
 
+  // sum of all time differences between consecutive peaks 
   for (int i = 1; i < n; i++) {
     totalInterval += (timeArray[i] - timeArray[i - 1]); // this finds the length of a heartbeat and adds them
   }
 
-  float avgIntervalSec = (totalInterval / (n - 1)) / 1000.0; //finds the average interval and divides by 1000
-  float bpm = n/2*60;
-
+  float avgIntervalMs = (float)totalInterval / (n - 1); 
+  //finds the average interval and divides by 1000
+  float bpm = 60000.0 / avgIntervalMs;
   return bpm;
 }
 
