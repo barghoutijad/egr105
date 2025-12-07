@@ -1,6 +1,6 @@
 const int animationSpeed = 20;//The animation speed is 20
 const int sampleLimit = 100; 
-const int peakNeeded = 5;
+const int peakNeeded = 4;
 
 int lightsensorValue = 0;
 int sensorPin = A0;
@@ -309,7 +309,7 @@ float heartrate(float redmaxvals[], unsigned long redpeaktimes[]) {
   }
 
   float totaltime=redpeaktimes[peakCountred-1]-redpeaktimes[0];
-  return (peakCountred) / totaltime * 6000.0;
+  return (peakCountred) / totaltime * 6 * 6000.0;
 
 }
 
