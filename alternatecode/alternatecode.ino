@@ -5,6 +5,14 @@ const int peakNeeded = 5;
 int lightsensorValue = 0;
 int sensorPin = A0;
 
+unsigned long redPeakTimes[20];
+unsigned long irPeakTimes[20]; 
+unsigned long redSampleTimes[12][100];
+
+int redPeakTimeIndex = 0;
+int irPeakTimeIndex  = 0;
+
+
 float max_periodsize[100]; //The maximum amount of smaples in a period is 100
 float periodsstored[12]; //There can only be at max 12 periods stored 
 
@@ -57,6 +65,7 @@ bool validset(int count) {
 
 void storeRedSample(float value) { //stores the red data
   redPeriods[redPeriodIndex][redSampleIndex] = value;
+redSampleTimes[redPeriodIndex][redSampleIndex] = millis();
   redSampleIndex++; //Once a value is stored update the index
 
   if (redSampleIndex >= sampleLimit) { // If the period reaches 100 samples, wrap to next period
@@ -65,6 +74,7 @@ void storeRedSample(float value) { //stores the red data
     peakfinderred(redPeriods[redPeriodIndex]); //Find Red min and max
     redSampleIndex = 0; //Set the sample index to 0
     redPeriodIndex = (redPeriodIndex + 1) % 12; //Move on to the next period
+    redPeakTimeIndex=0;
   }
 }
 /*
@@ -82,9 +92,11 @@ void storeIrSample(float value) { //stores the ir data
   if (irSampleIndex >= sampleLimit) { // If the period reaches 100 samples, wrap to next period
     memset(irmax_vals, 0, sizeof(irmax_vals));
     memset(irmin_vals, 0, sizeof(irmin_vals));
+    memset(irPeakTimes, 0, sizeof(irPeakTimes) );
     peakfinderir(irPeriods[irPeriodIndex]); //Find IR min and max
     irSampleIndex = 0; //Set the sample index to 0
     irPeriodIndex = (irPeriodIndex + 1) % 12; //Move on to the next period
+    irPeakTimeIndex=0;
   }
 }
 
@@ -127,7 +139,9 @@ void loop() {
     float spo2 = spcalc(redmin_vals, redmax_vals,
                         irmin_vals,  irmax_vals);
 
-    float bpm  = heartrate(redmax_vals); 
+    float bpm  = heartrate(redmax_vals, redPeakTimes); 
+
+    memset(redPeakTimes, 0, sizeof(redPeakTimes) );
 
     peakCount = 0;
 
@@ -170,6 +184,7 @@ void peakfinderir(float arr[]) {
 
     if (ispeak && localIndexpeaks < 20) {
       irmax_vals[localIndexpeaks++] = arr[i];
+      irPeakTimes[localIndexpeaks] = millis();
     }
 
     if (isvalley && localIndexvalleys < 20) {
@@ -208,8 +223,12 @@ void peakfinderred(float arr[]) {
     }
 
     if (ispeak && localIndexpeaks < 20) {
-      redmax_vals[localIndexpeaks++] = arr[i];
-      peakCount++;
+      redmax_vals[localIndexpeaks] = arr[i];
+redPeakTimes[localIndexpeaks] =
+    redSampleTimes[redPeriodIndex][i];
+localIndexpeaks++;
+peakCount++;
+redPeakTimeIndex++;
     }
 
     if (isvalley && localIndexvalleys < 20) {
@@ -280,7 +299,7 @@ float spcalc(float redmin[], float redmax[],
  *It returns the heartrate
  */
 
-float heartrate(float redmaxvals[]) {
+float heartrate(float redmaxvals[], unsigned long redpeaktimes[]) {
   int peakCountred = 0;
 
   for (int i = 0; i < 20; i++) {
@@ -289,5 +308,8 @@ float heartrate(float redmaxvals[]) {
     }
   }
 
-  return (peakCountred / 4.0) * 60.0;
+  float totaltime=redpeaktimes[peakCountred-1]-redpeaktimes[0];
+  return (peakCountred) / totaltime * 6000.0;
+
 }
+
