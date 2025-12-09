@@ -19,6 +19,8 @@ float periodsstored[12]; //There can only be at max 12 periods stored
 // Create multidimensional arrays to store red and IR data
 float redPeriods[12][100];
 float irPeriods[12][100];
+float spO2[12];
+float bpmArray[12];
 
 //Test Data from C Milestone 
 float testirPeaks[20] = {
@@ -53,6 +55,7 @@ float irmin_vals[20];
 float redmax_vals[20];
 float redmin_vals[20];
 int peakCount = 0;
+int SPO2Count=0;
 
 bool validset(int count) {
   return count >= peakNeeded;
@@ -142,19 +145,42 @@ void loop() {
   if (peakCount >= peakNeeded) {
     float spo2 = spcalc(redmin_vals, redmax_vals,
                         irmin_vals,  irmax_vals);
-
     float bpm  = heartrate(redmax_vals, redPeakTimes); 
-
     memset(redPeakTimes, 0, sizeof(redPeakTimes) ); //Reset the peaktimes 
 
     peakCount = 0;
     //If SPO2 is within a certain range, print the values (This helps eliminate false values from noise)
-    if (spo2 < 100 && spo2 > 85) {
-      Serial.print("SpO2: ");
-      Serial.print(spo2, 1);
-      Serial.print("%   |   BPM: ");
-      Serial.println(bpm, 1);
+    if (85<spo2 && 100>spo2) {
+      spO2[SPO2Count]=spo2;
+    bpmArray[SPO2Count]=bpm;
+    SPO2Count++;
     }
+  if (SPO2Count == 12) {
+
+    float sumSpO2 = 0;
+    for (int i = 0; i < 12; i++) {
+        sumSpO2 += spO2[i];
+    }
+    float avgSpO2 = sumSpO2 / 12.0;
+
+    float sumBPM = 0;
+    for (int i = 0; i < 12; i++) {
+        sumBPM += bpmArray[i];
+    }
+    float avgBPM = sumBPM / 12.0;
+
+    Serial.print("Sp02: ");
+    Serial.println(avgSpO2);
+    Serial.println(" | ");
+    Serial.print("BPM: ");
+    Serial.println(avgBPM);
+
+    memset(spO2, 0, sizeof(spO2));
+    memset(bpmArray, 0, sizeof(bpmArray));
+
+    SPO2Count = 0;
+}
+
   }
 }
 
