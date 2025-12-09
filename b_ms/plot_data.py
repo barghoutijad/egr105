@@ -1,6 +1,9 @@
 import matplotlib.pyplot as plt
 
-def parse_pulseox_file(filename):
+def parse_pulseox_file(filename): 
+    ''' This function takes in data from a file, it reads the file if the line starts with IR, and adds the data in the line into a list 
+    These lists are then returned to be graphed 
+    '''
     IR = []
     RED = []
     SpO2 = []

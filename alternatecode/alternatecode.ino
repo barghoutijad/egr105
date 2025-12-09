@@ -4,8 +4,8 @@ const int peakNeeded = 5;
 
 int lightsensorValue = 0;
 int sensorPin = A0;
-
-unsigned long redPeakTimes[20];
+//Create arrays to hold times 
+unsigned long redPeakTimes[20]; //Create an array to hold peak times
 unsigned long irPeakTimes[20]; 
 unsigned long redSampleTimes[12][100];
 
@@ -47,6 +47,7 @@ int redPeriodIndex = 0;   // The index of the red period
 int irSampleIndex = 0;    // The index of the IR sample data
 int irPeriodIndex = 0;    // The index of the IR period
 
+//Arrays to hold peaks and valleys 
 float irmax_vals[20];
 float irmin_vals[20];
 float redmax_vals[20];
@@ -65,16 +66,16 @@ bool validset(int count) {
 
 void storeRedSample(float value) { //stores the red data
   redPeriods[redPeriodIndex][redSampleIndex] = value;
-redSampleTimes[redPeriodIndex][redSampleIndex] = millis();
+redSampleTimes[redPeriodIndex][redSampleIndex] = millis(); //record the time of the red sample, in a multidimensional array 
   redSampleIndex++; //Once a value is stored update the index
 
   if (redSampleIndex >= sampleLimit) { // If the period reaches 100 samples, wrap to next period
-    memset(redmax_vals, 0, sizeof(redmax_vals));
+    memset(redmax_vals, 0, sizeof(redmax_vals)); //Make sure the red peaks and red valley arrays are empty before find peaks and valleys 
     memset(redmin_vals, 0, sizeof(redmin_vals));
     peakfinderred(redPeriods[redPeriodIndex]); //Find Red min and max
     redSampleIndex = 0; //Set the sample index to 0
     redPeriodIndex = (redPeriodIndex + 1) % 12; //Move on to the next period
-    redPeakTimeIndex=0;
+    redPeakTimeIndex=0; //Reset the peaktime index 
   }
 }
 /*
@@ -90,8 +91,8 @@ void storeIrSample(float value) { //stores the ir data
   irSampleIndex++; //Once a value is stored update the index
 
   if (irSampleIndex >= sampleLimit) { // If the period reaches 100 samples, wrap to next period
-    memset(irmax_vals, 0, sizeof(irmax_vals));
-    memset(irmin_vals, 0, sizeof(irmin_vals));
+    memset(irmax_vals, 0, sizeof(irmax_vals)); //Make sure the IR peaks and red valley arrays are empty before find peaks and valleys 
+    memset(irmin_vals, 0, sizeof(irmin_vals)); 
     memset(irPeakTimes, 0, sizeof(irPeakTimes) );
     peakfinderir(irPeriods[irPeriodIndex]); //Find IR min and max
     irSampleIndex = 0; //Set the sample index to 0
@@ -99,16 +100,19 @@ void storeIrSample(float value) { //stores the ir data
     irPeakTimeIndex=0;
   }
 }
-
+/*
+*This function setsup the red and ir pins as output, to help turn the lights on and off in the future
+*/
 void setup() {
   pinMode(13, OUTPUT); //Set red light as output
   pinMode(8, OUTPUT); //Set ir light as output
   Serial.begin(9600);
   randomSeed(analogRead(0));
 
-  // Test SpO2 calculation using known data
 }
-
+/*
+*This function turns off and on the red and IR lights  and if there is enough peaks and valleys in a period, it will calculate SPO2 and BPM
+*/
 void loop() {
 
   digitalWrite(13, HIGH); //Turn on red light
@@ -130,7 +134,7 @@ void loop() {
   lightsensorValue = analogRead(sensorPin);
   storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
-
+  //Test of spcalc function using test data from C milestone 
     float testspo2 = spcalc(testredValleys, testredPeaks,
                           testirValleys,  testirPeaks);
 
@@ -141,10 +145,10 @@ void loop() {
 
     float bpm  = heartrate(redmax_vals, redPeakTimes); 
 
-    memset(redPeakTimes, 0, sizeof(redPeakTimes) );
+    memset(redPeakTimes, 0, sizeof(redPeakTimes) ); //Reset the peaktimes 
 
     peakCount = 0;
-
+    //If SPO2 is within a certain range, print the values (This helps eliminate false values from noise)
     if (spo2 < 100 && spo2 > 85) {
       Serial.print("SpO2: ");
       Serial.print(spo2, 1);
@@ -160,7 +164,7 @@ void loop() {
  *It returns two float arrays, one with peaks and one with valleys
  */
 void peakfinderir(float arr[]) {
-  int g = 10;
+  int g = 10; //Amount of neighboring points to be compared
   int localIndexpeaks = 0;   
   int localIndexvalleys = 0;
 
@@ -184,7 +188,7 @@ void peakfinderir(float arr[]) {
 
     if (ispeak && localIndexpeaks < 20) {
       irmax_vals[localIndexpeaks++] = arr[i];
-      irPeakTimes[localIndexpeaks] = millis();
+      irPeakTimes[localIndexpeaks] = millis(); //Stores the time of IRpeak
     }
 
     if (isvalley && localIndexvalleys < 20) {
@@ -224,8 +228,8 @@ void peakfinderred(float arr[]) {
 
     if (ispeak && localIndexpeaks < 20) {
       redmax_vals[localIndexpeaks] = arr[i];
-redPeakTimes[localIndexpeaks] =
-    redSampleTimes[redPeriodIndex][i];
+redPeakTimes[localIndexpeaks] = 
+    redSampleTimes[redPeriodIndex][i]; //Stores the time of red peak
 localIndexpeaks++;
 peakCount++;
 redPeakTimeIndex++;
@@ -276,7 +280,7 @@ float spcalc(float redmin[], float redmax[],
     }
   }
 
-  if (cntRedMax == 0 || cntRedMin == 0 ||
+  if (cntRedMax == 0 || cntRedMin == 0 || //If any of the counts are zero, this is an error 
       cntIrMax  == 0 || cntIrMin  == 0) {
     return -1;
   }
@@ -294,21 +298,21 @@ float spcalc(float redmin[], float redmax[],
 
 /*
  * This function takes a time array and an integer 
- *It calculates heart rate from finding the time between a peak and a valley, a heartbeat
- *It then finds the average heartbeat time
- *It returns the heartrate
+ *It finds how many red peaks there are
+ *Then it calculates BPM using the total time of sample
+ It returns the heartrate 
  */
 
 float heartrate(float redmaxvals[], unsigned long redpeaktimes[]) {
   int peakCountred = 0;
 
-  for (int i = 0; i < 20; i++) {
+  for (int i = 0; i < 20; i++) { //Counts red peaks in array that aren't 0
     if (redmaxvals[i] != 0) {
       peakCountred++;
     }
   }
 
-  float totaltime=redpeaktimes[peakCountred-1]-redpeaktimes[0];
+  float totaltime=redpeaktimes[peakCountred-1]-redpeaktimes[0]; //Time at last peak minus time at beginnging
   return (peakCountred) / totaltime * 60000.0;
 
 }
