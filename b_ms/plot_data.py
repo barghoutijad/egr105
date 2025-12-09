@@ -40,4 +40,6 @@ plt.ylabel("Beats Per Minute")
 plt.grid(True)
 
 plt.tight_layout()
+plt.savefig("BMilestonePlots.png")
 plt.show()
+
