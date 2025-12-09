@@ -8,7 +8,7 @@ def parse_pulseox_file(filename):
     with open(filename, 'r') as file:
         for line in file:
             if "SpO2:" in line:                    
-                parts = line.replace("%", "").replace("|", "").replace(",", "").split()
+                parts = line.replace("%", "").replace("|", "").split()
 
 
                 spo2_value = float(parts[1]) ##the value is the float of the string at index 
