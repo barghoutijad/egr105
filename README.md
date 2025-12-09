@@ -93,9 +93,11 @@ and view the generated plots.
 
 
 ## Testing
-To test our code for the B milestone, we placed our finger into the pulse oximeter and examined the data it was outputting. We noticed that the SPO2 values seemed to be correct initially and then they started to produce unrealistic values such as -300% and 102%. Our BPM is outputting, infinity or zero. We think that there is an issue with how the code handles a new sample. 
+To test our code for the B milestone, we placed our finger into the pulse oximeter and examined the data it was outputting. We noticed that the SPO2 values seemed to be correct initially and then they started to produce unrealistic values such as -300% and 102%. Our BPM is outputting, infinity or zero. We think that there is an issue with how the code handles a new sample. Eventually after a lot of debugging, we got our SPO2 values to be between 85% and 100% regularly and we got our BPM to be accurate. 
 
 Additionally, we tested our values by comparing them to a real-life pulse oximeter. The actual pulse oximeter always output higher values than our arduino board. We hope to fix our SPO2 and BPM in the future. 
+
+Another way we tested specific functions, was we added a test case in Arduino. The test case was a list of IR peaks and valleys and Red peaks and valleys from the C Milestone. We then tested to see if the Spcalc was the same and it was. 
 
 Link to Arduino Board Demonstration B Milestone: <https://warpwire.duke.edu/w/0xsJAA/>
 
