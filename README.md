@@ -99,9 +99,8 @@ Additionally, we tested our values by comparing them to a real-life pulse oximet
 
 Another way we tested specific functions, was we added a test case in Arduino. The test case was a list of IR peaks and valleys and Red peaks and valleys from the C Milestone. We then tested to see if the Spcalc was the same and it was. 
 
-Link to Arduino Board Demonstration B Milestone: <https://warpwire.duke.edu/w/0xsJAA/>
+Link to Arduino Board Demonstration B Milestone: <https://warpwire.duke.edu/w/NSIJAA/>
 
-Link to Arduino Board Demonstration A Milestone: <https://warpwire.duke.edu/w/dR8JAA/>
 
 For the C Milestone, we tested our code with the data given to us in the data.cms.py file. We ran the code with the time_1_ms, ir_1, and red_1 in addition to running the code with time_2_ms, ir_2, and red_2. To check if what our function was returning was correct, I estimated the peaks and valleys graphically with the graphs provided and then cross checked the rough values with the values our function was returning. Another way to check our cases was to see if the list of peaks and valleys had the right number of points, and they did for both the first and second data sets for both red and ir. I also calculated the heart rate and SPO2 value by hand for the ir_1 and red_1, and they matched the calculated value. We are not 100% certain that this is the correct heart rate and SPO2 value, but it should line up relatively closely. In Phase 2, we hope to find a better way to verify that our function is returning the proper heart rate and SPO2 value. 
 
