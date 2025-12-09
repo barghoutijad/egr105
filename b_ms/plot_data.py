@@ -22,7 +22,7 @@ IR, RED, SpO2, BPM = parse_pulseox_file("pulseox_data.txt")
 
 samples = list(range(1, len(IR) + 1))
 
-# ---- Plotting ----
+# Plotting
 plt.figure(figsize=(10, 8))
 
 plt.subplot(2, 1, 1)
