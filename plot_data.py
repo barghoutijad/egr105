@@ -11,7 +11,7 @@ def parse_pulseox_file(filename):
 
     with open(filename, 'r') as file:
         for line in file:
-            if "SpO2:" in line:                    
+            if "Sp02:" in line:                    
                 parts = line.replace("%", "").replace("|", "").split()
 
 
