@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 
+
 def parse_pulseox_file(filename): 
     """This functiont takes in a filename, it reads the file line by line and parses the SPO2 and BPM, then based on the amount of values it associates each value to a sample, it then returns the SPO2 and BPM in a list, that is then plotted   """
     SpO2 = []
