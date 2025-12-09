@@ -215,7 +215,7 @@ void peakfinderred(float arr[]) {
 
     for (int j = 1; j <= g; j++) {
 
-      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) {
+      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { //the double bars mean or 
         ispeak = false;
       }
 
