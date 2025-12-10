@@ -1,6 +1,7 @@
 const int animationSpeed = 20;//The animation speed is 20
 const int sampleLimit = 100; 
 const int peakNeeded = 5;
+const int average=12;
 
 int lightsensorValue = 0;
 int sensorPin = A0;
@@ -155,25 +156,26 @@ void loop() {
     bpmArray[SPO2Count]=bpm;
     SPO2Count++;
     }
-  if (SPO2Count == 12) {
+  if (SPO2Count == average) {
 
     float sumSpO2 = 0;
     for (int i = 0; i < 12; i++) {
         sumSpO2 += spO2[i];
     }
-    float avgSpO2 = sumSpO2 / 12.0;
+    float avgSpO2 = sumSpO2 / average;
 
     float sumBPM = 0;
     for (int i = 0; i < 12; i++) {
         sumBPM += bpmArray[i];
     }
-    float avgBPM = sumBPM / 12.0;
+    float avgBPM = sumBPM / average;
 
-    Serial.print("Sp02: ");
-    Serial.println(avgSpO2);
-    Serial.println(" | ");
-    Serial.print("BPM: ");
-    Serial.println(avgBPM);
+
+    Serial.print("SpO2: ");
+    Serial.print(avgSpO2, 1);
+    Serial.print("%   |   BPM: ");
+    Serial.println(avgBPM, 1);
+
 
     memset(spO2, 0, sizeof(spO2));
     memset(bpmArray, 0, sizeof(bpmArray));
