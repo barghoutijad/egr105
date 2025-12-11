@@ -27,11 +27,16 @@ The heartrate function takes in the time of a sample and the redPeaks. It uses r
 
 Additionally, we chose to adapt our Arduino code to make a lesson for Duke Ignite students. Our lesson walks middle school students through what a pulse oximeter is and how it works. Then we talk about basic coding techniques such as data types, conditional statements, and for loops. Additionally, we talk about basic Arduino coding. After the students learn these techniques, we created a fill-in-the-blank coding activity (fill_in_blank_coding_activity.ino) for the students to do in groups. Lastly, we end our lesson by going over the answers, providing a demonstration of the working code, and a brief group reflection on computing. 
 
+Our goal for our lesson plan is show how coding can be applied to many real world scenarios and how coding is involved in things most people might think about. Additionally, we aim for the students to learn how to work collarboratively in a group to solving coding problems. This past semester in EGR 105, we constantly relied on the people at our table to help us solve problems or remember how to use a certain coding technique. 
+
 ![Lesson Plan](LessonPlan.png "Lesson Plan")
 Link to Duke Ignite Presentation:<https://prodduke-my.sharepoint.com/:p:/g/personal/beb76_duke_edu/Eb9DuqKDuHlIhWTdJ2tLcQEBmNlwBUVTepdFReFQHs034g?e=XOXb24>
 
 
 ### Roles
+
+#### Bernadette A Milestone 
+For this milestone I mainly worked on creating the lesson plan and powerpoint presentation. I did some research on middle school lesson plans and then I compiled this information in addition to some basic coding techniques to create a powerpoint that the students will understand. Also, I reviewed slides from EGR 105 involving data types and for loops to help come up with ideas for how to teach this concepts to middle schoolers. 
 
 #### Bernadette C Milestone
 
@@ -109,6 +114,9 @@ One thing we noticed while testing was that our SPO2 calculation was originally 
 To run the test cases, you need the data from data.cms.py and an interval. For the data with time_1_ms, the interval is 730, and for the data with time_2_ms, the interval is 430. 
 
 ## Roadmap
+
+### A Milestone Revisions
+For the A milestone revisions, by group worked mainly on reformating our information. We uploaded the powerpoint into our repository and changed the lesson plan into a pdf. Additionally, we added the answer key to the fill in the blank code. 
 
 ### B Milestone Revisions 
 By 12/2, our group is still working through our B milestone revisions. Our Arduino Code is not outputting the correct SPO2 and BPM. Other revisions including making our AI use statement clearer, adding more docstrings, and adding more detail to our readme. We fixed all of our revisions other than the Arduino code. We have been actively debugging it, but it still is not producing correct data. 
