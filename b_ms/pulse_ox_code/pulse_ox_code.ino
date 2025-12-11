@@ -14,7 +14,7 @@ int redPeakTimeIndex = 0;
 int irPeakTimeIndex  = 0;
 
 float spO2[12];
-float bpm[12];
+float bpmArray[12];
 
 
 float max_periodsize[100]; //The maximum amount of smaples in a period is 100
