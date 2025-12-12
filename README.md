@@ -27,7 +27,9 @@ The heartrate function takes in the time of a sample and the redPeaks. It uses r
 
 Additionally, we chose to adapt our Arduino code to make a lesson for Duke Ignite students. Our lesson walks middle school students through what a pulse oximeter is and how it works. Then we talk about basic coding techniques such as data types, conditional statements, and for loops. Additionally, we talk about basic Arduino coding. After the students learn these techniques, we created a fill-in-the-blank coding activity (fill_in_blank_coding_activity.ino) for the students to do in groups. Lastly, we end our lesson by going over the answers, providing a demonstration of the working code, and a brief group reflection on computing. 
 
-Our goal for our lesson plan is show how coding can be applied to many real world scenarios and how coding is involved in things most people might think about. Additionally, we aim for the students to learn how to work collarboratively in a group to solving coding problems. This past semester in EGR 105, we constantly relied on the people at our table to help us solve problems or remember how to use a certain coding technique. 
+Our goal for our lesson plan is show how coding can be applied to many real world scenarios and how coding is involved in things most people might think about. Additionally, we aim for the students to learn how to work collarboratively in a group to solve coding problems. This past semester in EGR 105, we constantly relied on the people at our table to help us solve problems or remember how to use a certain coding technique. I want the middle schoolers in this lesson to have the same experience. 
+
+The fill in the blank activity mostly asks questions on data types and for loops. We felt like these concepts were more understandable to middle schoolers. Additionally, there are comments on almost every line of the code to help walk the middle schoolers through the process. We made the comments less technical to help them have a better understanding. 
 
 ![Lesson Plan](LessonPlan.png "Lesson Plan")
 Link to Duke Ignite Presentation:<https://prodduke-my.sharepoint.com/:p:/g/personal/beb76_duke_edu/Eb9DuqKDuHlIhWTdJ2tLcQEBmNlwBUVTepdFReFQHs034g?e=XOXb24>
@@ -36,7 +38,7 @@ Link to Duke Ignite Presentation:<https://prodduke-my.sharepoint.com/:p:/g/perso
 ### Roles
 
 #### Bernadette A Milestone 
-For this milestone I mainly worked on creating the lesson plan and powerpoint presentation. I did some research on middle school lesson plans and then I compiled this information in addition to some basic coding techniques to create a powerpoint that the students will understand. Also, I reviewed slides from EGR 105 involving data types and for loops to help come up with ideas for how to teach this concepts to middle schoolers. 
+For this milestone I mainly worked on creating the lesson plan and powerpoint presentation. I did some research on middle school lesson plans and then I compiled this information in addition to some basic coding techniques to create a powerpoint that the students will understand. Also, I reviewed slides from EGR 105 involving data types and for loops to help come up with ideas for how to teach these concepts to middle schoolers. Lastly, I worked on fixing our Arduino board code to get it to output data that was accurate. This involved a lot of trial and error. I changed how the peaks were being counted and I changed our BPM calculation and ended up getting more accurate results. 
 
 #### Bernadette C Milestone
 
@@ -89,8 +91,7 @@ python3 plot_data.py
 The script will read and parse the exported Serial Monitor data,
 extract the SpO₂ and bpm values,
 create two subplots showing SpO₂ (%) and heart rate (bpm) over time,
-display the plots in a pop-up window, and
-(optional) save the generated figure if that feature is enabled
+display the plots in a pop-up window, and save the generated figure if that feature is enabled
 
 **User Interaction**
 
@@ -105,7 +106,9 @@ To test our code for the B milestone, we placed our finger into the pulse oximet
 
 Additionally, we tested our values by comparing them to a real-life pulse oximeter. The actual pulse oximeter always output higher values than our arduino board. We hope to fix our SPO2 and BPM in the future. 
 
-Another way we tested specific functions, was we added a test case in Arduino. The test case was a list of IR peaks and valleys and Red peaks and valleys from the C Milestone. We then tested to see if the Spcalc was the same and it was. 
+Another way we tested specific functions, was we added a test case in Arduino. The test case was a list of IR peaks and valleys and Red peaks and valleys from the C Milestone. We then tested to see if the Spcalc was the same and it was. This signified that the sp02 function was working properly. 
+
+Our code outputs values that seem relavitevly accurate. However, there were some large fluctations in between readings specifically involving heart rate. To smooth out the fluctuations, we made out code take an average of 12 periods and output that data. 
 
 Link to Arduino Board Demonstration B Milestone: <https://warpwire.duke.edu/w/NSIJAA/>
 
@@ -123,6 +126,8 @@ For the A milestone revisions, by group worked mainly on reformating our informa
 
 ### B Milestone Revisions 
 By 12/2, our group is still working through our B milestone revisions. Our Arduino Code is not outputting the correct SPO2 and BPM. Other revisions including making our AI use statement clearer, adding more docstrings, and adding more detail to our readme. We fixed all of our revisions other than the Arduino code. We have been actively debugging it, but it still is not producing correct data. 
+
+By 12/9, our group finished revising our Arduino code and the code outputs accurate values. 
 
 ### C Milestone Revisions
 Our functions from the C Milestone initially were returning an SPO2 value that was too low for the second data set. I realized that this was likely because to calculate SPO2 I used the absolute max. I switched to the average of the peaks and the average of the valleys. This increased the SPO2 to be within experimental error. 
