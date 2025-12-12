@@ -1,7 +1,7 @@
 const int animationSpeed = 20;//The animation speed is 20
 const int sampleLimit = 100; 
 const int peakNeeded = 5;
-const int average=12;
+const int average=1;
 
 int lightsensorValue = 0;
 int sensorPin = A0;
@@ -13,9 +13,6 @@ unsigned long redSampleTimes[12][100];
 int redPeakTimeIndex = 0;
 int irPeakTimeIndex  = 0;
 
-float spO2[12];
-float bpmArray[12];
-
 
 float max_periodsize[100]; //The maximum amount of smaples in a period is 100
 float periodsstored[12]; //There can only be at max 12 periods stored 
@@ -23,6 +20,8 @@ float periodsstored[12]; //There can only be at max 12 periods stored
 // Create multidimensional arrays to store red and IR data
 float redPeriods[12][100];
 float irPeriods[12][100];
+float spO2[12];
+float bpmArray[12];
 
 //Test Data from C Milestone 
 float testirPeaks[20] = {
@@ -56,10 +55,12 @@ float irmax_vals[20];
 float irmin_vals[20];
 float redmax_vals[20];
 float redmin_vals[20];
-//Create variables to count how many peaks there are and sPo2 values 
 int peakCount = 0;
 int SPO2Count=0;
 
+bool validset(int count) {
+  return count >= peakNeeded;
+}
 /*
  * This function controls how many red samples are stored
  * If there are more than 100 samples, it moves onto the next period 
@@ -69,7 +70,7 @@ int SPO2Count=0;
 
 void storeRedSample(float value) { //stores the red data
   redPeriods[redPeriodIndex][redSampleIndex] = value;
-  redSampleTimes[redPeriodIndex][redSampleIndex] = millis(); //record the time of the red sample, in a multidimensional array 
+redSampleTimes[redPeriodIndex][redSampleIndex] = millis(); //record the time of the red sample, in a multidimensional array 
   redSampleIndex++; //Once a value is stored update the index
 
   if (redSampleIndex >= sampleLimit) { // If the period reaches 100 samples, wrap to next period
@@ -96,6 +97,7 @@ void storeIrSample(float value) { //stores the ir data
   if (irSampleIndex >= sampleLimit) { // If the period reaches 100 samples, wrap to next period
     memset(irmax_vals, 0, sizeof(irmax_vals)); //Make sure the IR peaks and red valley arrays are empty before find peaks and valleys 
     memset(irmin_vals, 0, sizeof(irmin_vals)); 
+    memset(irPeakTimes, 0, sizeof(irPeakTimes) );
     peakfinderir(irPeriods[irPeriodIndex]); //Find IR min and max
     irSampleIndex = 0; //Set the sample index to 0
     irPeriodIndex = (irPeriodIndex + 1) % 12; //Move on to the next period
@@ -108,12 +110,12 @@ void storeIrSample(float value) { //stores the ir data
 void setup() {
   pinMode(13, OUTPUT); //Set red light as output
   pinMode(8, OUTPUT); //Set ir light as output
-  Serial.begin(9600); //Helps initialize serial communication, (allows board to talk to serial moniter)
+  Serial.begin(9600);
+  randomSeed(analogRead(0));
 
 }
 /*
 *This function turns off and on the red and IR lights  and if there is enough peaks and valleys in a period, it will calculate SPO2 and BPM
-*It will print the average SPO2 and average BPM over 12 periods (or another specified amount)
 */
 void loop() {
 
@@ -154,7 +156,6 @@ void loop() {
     bpmArray[SPO2Count]=bpm;
     SPO2Count++;
     }
-    //This adds SPO2 to find the average over several periods to help the data be more accurate
   if (SPO2Count == average) {
 
     float sumSpO2 = 0;
@@ -175,7 +176,7 @@ void loop() {
     Serial.print("%   |   BPM: ");
     Serial.println(avgBPM, 1);
 
-    //Reset the arrays for the next sample
+
     memset(spO2, 0, sizeof(spO2));
     memset(bpmArray, 0, sizeof(bpmArray));
 
@@ -284,9 +285,9 @@ float spcalc(float redmin[], float redmax[],
   int cntRedMax = 0, cntRedMin = 0;
   int cntIrMax  = 0, cntIrMin  = 0;
 
-  for (int i = 0; i < 20; i++) { //For the data in the array 
-    //If the value at the array isn't zero add it and add 1 to the count (does this for red peaks and valleys and ir peaks and valleys )
-    if (redmax[i] != 0) { 
+  for (int i = 0; i < 20; i++) {
+
+    if (redmax[i] != 0) {
       sumRedMax += redmax[i];
       cntRedMax++;
     }
@@ -339,7 +340,7 @@ float heartrate(float redmaxvals[], unsigned long redpeaktimes[]) {
     }
   }
 
-  float totaltime=redpeaktimes[peakCountred-1]-redpeaktimes[0]; //Time at last peak minus time at beginning
+  float totaltime=redpeaktimes[peakCountred-1]-redpeaktimes[0]; //Time at last peak minus time at beginnging
   return (peakCountred) / totaltime * 60000.0;
 
 }
