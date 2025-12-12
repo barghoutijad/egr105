@@ -1,7 +1,7 @@
 const int animationSpeed = 20;//The animation speed is 20
 const int sampleLimit = 100; 
 const int peakNeeded = 5;
-const int average=3;
+const int average=12;
 
 int lightsensorValue = 0;
 int sensorPin = A0;
