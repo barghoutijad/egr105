@@ -1,238 +1,305 @@
-const int animationSpeed = 20;   // How fast we wait between readings
-const int sampleLimit = 100;    // We can only save 100 samples in one batch
-const int peakNeeded = 5;      // We need 5 bumps (peaks) before calculating
+const int animationSpeed = 20; //How fast we wait between readings
+const int sampleLimit = 100;  // We can only save 100 samples in one batch
+const int peakNeeded = 5; // We need 5 bumps (peaks) before calculating
+const int average=12; //Amount of values we have to average for SPO2 and BPM
 
-int lightsensorValue = 0;    // This holds the newest sensor reading
-int sensorPin = A0;         // The sensor is plugged into A0
+int lightsensorValue = 0; //This holds the newest sensor reading 
+int sensorPin = A0; //The sensor is plugged into A0
 
-// These arrays hold groups of sensor readings
-float max_periodsize[100];
-float periodsstored[12];
+//Create arrays to hold times 
+unsigned long redPeakTimes[20]; //Create an array to hold red peak times
+unsigned long irPeakTimes[20]; //Create an array to hold ir peak times
+unsigned long redSampleTimes[12][100]; //Create an array to hold red light sample times
 
-// Storage for RED light data and IR light data
+// Integers to count sample times
+int redPeakTimeIndex = 0;
+int irPeakTimeIndex  = 0;
+
+// Arrays to hold spO2 and BPM for 12 periods 
+float spO2[12];
+float bpmArray[12];
+
+
+// Create multidimensional arrays to store red and IR data
 float redPeriods[12][100];
 float irPeriods[12][100];
 
-// These keep track of where we are in the arrays
-int redSampleIndex = 0;
-int redPeriodIndex = 0;
-int irSampleIndex = 0;
-int irPeriodIndex = 0;
-
-int peakCount = 0;     // This counts how many bumps we found
-
-// Arrays to hold the biggest and smallest bumps
-float irmax_vals[100];
-float irmin_vals[100];
-float redmax_vals[100];
-float redmin_vals[100];
-unsigned long time_vals[100];      // When each bump happened
-
-// This checks if we have enough bumps to do math
-bool validset(int count) {
-  return count >= peakNeeded;
-}
+// These keep track of where we are in the arrays 
+int redSampleIndex = 0;   // The index of the red sample data
+int redPeriodIndex = 0;   // The index of the red period
+int irSampleIndex = 0;    // The index of the IR sample data
+int irPeriodIndex = 0;    // The index of the IR period
 
 
-// This saves RED data into the right place
-void storeRedSample(float value) {
 
-  redPeriods[redPeriodIndex][redSampleIndex] = value;  // Put the number in the box
-  redSampleIndex++;                                    // Move to the next box
+//Create variables to count how many peaks there are and sPo2 values 
+int peakCount = 0; //This counts how many bumps we found 
+int SPO2Count= 0;
 
-  // If this box is full…
-  if (redSampleIndex >= sampleLimit) {
+//Arrays to hold peaks and valleys for ir and red readings
+float irmax_vals[20];
+float irmin_vals[20];
+float redmax_vals[20];
+float redmin_vals[20];
 
-    peakfinderred(redPeriods[redPeriodIndex], sampleLimit);  // Find bumps
-    redSampleIndex = 0;                                       // Start at beginning
-    redPeriodIndex = (redPeriodIndex + 1) % 12;               // Move to next batch
+
+// This saves RED data into the right place 
+void storeRedSample(float value) { //stores the red data
+  //This stores in redPeriods[currentPeriod][currentSample]
+  redPeriods[redPeriodIndex][redSampleIndex] = value; //Put the reading into the array 
+  redSampleTimes[redPeriodIndex][redSampleIndex] = millis(); //record the time of the red sample
+  redSampleIndex++; //move to the next box 
+
+  //if this box is full...
+  if (redSampleIndex >= sampleLimit) { 
+    memset(redmax_vals, 0, sizeof(redmax_vals)); //Empty the array before we fill it 
+    peakfinderred(redPeriods[redPeriodIndex]); //Find bumps 
+    redSampleIndex = 0; //Reset to start at beginnging 
+    redPeriodIndex = (redPeriodIndex + 1) % 12; //Move on to the next batch (period)
+    redPeakTimeIndex=0; //Reset the peaktime index 
   }
 }
 
+//This saves the IR data into the right place
+void storeIrSample(float value) { 
+  irPeriods[irPeriodIndex][irSampleIndex] = value; //Put number in the IR box 
+  irSampleIndex++; //Go to next spot 
 
-// This saves IR data into the right place
-void storeIrSample(float value) {
-
-  irPeriods[irPeriodIndex][irSampleIndex] = value;  // Put number in the IR box
-  irSampleIndex++;                                  // Go to next spot
-
-  // If this batch is full…
-  if (irSampleIndex >= sampleLimit) {
-
-    peakfinderir(irPeriods[irPeriodIndex], sampleLimit); // Find bumps
-    irSampleIndex = 0;                                    // Reset spot
-    irPeriodIndex = (irPeriodIndex + 1) % 12;             // Move to next batch
+  // If this batch is full...
+  if (irSampleIndex >= sampleLimit) { 
+    memset(irmax_vals, 0, sizeof(irmax_vals)); //Empty array before put values in it 
+    memset(irmin_vals, 0, sizeof(irmin_vals));  //Empty array before fill it 
+    peakfinderir(irPeriods[irPeriodIndex]); // Find bumps and valleys 
+    irSampleIndex = 0; //Reset spot 
+    irPeriodIndex = (irPeriodIndex + 1) % 12; //Move on to the next batch
+    irPeakTimeIndex=0; //Reset peaktime index
   }
 }
 
 void setup() {
-  pinMode(13, OUTPUT);     // Red LED goes on pin 13
-  pinMode(8, OUTPUT);      // IR LED goes on pin 8
-  Serial.begin(9600);      // Let the computer talk to Arduino
-  randomSeed(analogRead(0));
+  pinMode(13, OUTPUT); //RED LED goes on pin 13
+  pinMode(8, OUTPUT); //IR LED goes on pin 8
+  Serial.begin(9600); //Let the computer talk to Arduino 
+
 }
+
 
 void loop() {
-
-  
-  // Turn RED light on, read sensor
-  digitalWrite(13, HIGH);
+// Turn RED light on, read sensor
+  digitalWrite(13, HIGH); //Turn on red light
   lightsensorValue = analogRead(sensorPin);
-  storeRedSample(lightsensorValue); // Save the number
-  delay(animationSpeed);            // Wait
+  storeRedSample(lightsensorValue); // store the number 
+  delay(animationSpeed); //wait 
 
-  
-  // Turn RED light off, read again
-  digitalWrite(13, LOW);
+
+//Turn RED light off, read again 
+  digitalWrite(13, LOW); 
   lightsensorValue = analogRead(sensorPin);
-  storeRedSample(lightsensorValue);
+  storeRedSample(lightsensorValue); // store red reading
   delay(animationSpeed);
 
+  //Same idea but now with IR light on 
 
-  // Same idea but now with IR light on
-  digitalWrite(8, HIGH);
+  digitalWrite(8, HIGH); 
   lightsensorValue = analogRead(sensorPin);
-  storeIrSample(lightsensorValue);
+  storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 
-  
-  // IR light off reading
-  digitalWrite(8, LOW);
+//IR light off reading 
+  digitalWrite(8, LOW); //Turn off IR light
   lightsensorValue = analogRead(sensorPin);
-  storeIrSample(lightsensorValue);
+  storeIrSample(lightsensorValue); // store IR reading
   delay(animationSpeed);
 
-  
-  // If we don't have enough bumps yet, stop and tell us
-  if (!validset(peakCount)) {
-    Serial.print("Peaks: ");
-    Serial.print(peakCount);
-    Serial.println(" (Need 5+)");
-    return;
+//If there are enough peaks do this....
+  if (peakCount >= peakNeeded) {
+
+    //calculate spo2
+    float spo2 = spcalc(redmin_vals, redmax_vals,
+                        irmin_vals,  irmax_vals); 
+
+    // Calculate bpm
+    float bpm  = heartrate(redmax_vals, redPeakTimes); 
+
+    memset(redPeakTimes, 0, sizeof(redPeakTimes) ); //Reset the peaktimes 
+
+    peakCount = 0; //Reset so we can count again
+
+
+    //If SPO2 is within a certain range, save the values (This helps eliminate false values from noise)
+    if (85<spo2 && 100>spo2) {
+      spO2[SPO2Count]=spo2; //Store the value at this index
+      bpmArray[SPO2Count]=bpm; //Store the value at this index 
+      SPO2Count++; //Update the SPO2 count 
+    }
+
+
+    //This adds SPO2 values to find the average over several periods to help the data be more accurate
+    if (SPO2Count == average) {
+
+      float sumSpO2 = 0;
+      //Add up all the spO2 values 
+      for (int i = 0; i < 12; i++) {
+          sumSpO2 += spO2[i];
+      }
+      //Find the average SPO2
+      float avgSpO2 = sumSpO2 / average;
+
+      float sumBPM = 0;
+      //Add up all the BPM values 
+      for (int i = 0; i < 12; i++) {
+          sumBPM += bpmArray[i];
+      }
+      // Find the average BPM
+      float avgBPM = sumBPM / average;
+
+      // Print the results nicely 
+      Serial.print("SpO2: ");
+      Serial.print(avgSpO2, 1);
+      Serial.print("%   |   BPM: ");
+      Serial.println(avgBPM, 1);
+
+      //Reset the arrays for the next sample
+      memset(spO2, 0, sizeof(spO2));
+      memset(bpmArray, 0, sizeof(bpmArray));
+
+      SPO2Count = 0; //Reset so we can count again 
+    }
+
   }
-
-
-  // If we have enough peaks, do the fancy math
-  float spo2 = spcalc(redmin_vals, redmax_vals, irmin_vals, irmax_vals, peakCount);
-  float bpm  = heartrate(time_vals, peakCount);
-
-  // Print the results nicely
-  Serial.print("SpO2: ");
-  Serial.print(spo2, 1);
-  Serial.print("%   |   BPM: ");
-  Serial.println(bpm, 1);
-
-  peakCount = 0;   // Reset so we can count again
 }
 
+// This finds peaks (high points) and valleys (low points) in the IR data 
+void peakfinderir(float arr[]) {
+  int g = 10; //How many neighbors to check 
+  int localIndexpeaks = 0;   //Where to save the peak values 
+  int localIndexvalleys = 0; //Where to save the valley values 
 
-// This finds bumps (high points) in IR data
-void peakfinderir(float arr[], int len) {
+  //Look through the sample but don't go out of bounds 
+  for (int i = g; i < 100 - g; i++) {
 
-  int g = 10;                     // How many neighbors to check
-  int localIndex = peakCount;     // Where to save bumps
+    bool ispeak = true;  //Assume it is a peak
+    bool isvalley = true; //Assume it is a valley 
 
-  // Look through the signal but don't go out of bounds
-  for (int i = g; i < len - g && localIndex < 100; i++) {
-
-    bool ispeak = true;           // Assume it is a peak
-    bool isvalley = true;         // Assume it is a valley
-
-    // Check the nearby points
+    //Check the nearby points 
     for (int j = 1; j <= g; j++) {
-      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) ispeak = false;
-      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) isvalley = false;
-      if (!ispeak && !isvalley) break;  // Stop early if neither
-    }
 
-    // If it really is a peak, save it
-    if (ispeak) {
-      irmax_vals[localIndex] = arr[i];
-      time_vals[localIndex]  = millis();   // Save when bump happened
-    }
+      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) {
+        ispeak = false;
+      }
 
-    // If it's a valley, save the low point
-    if (isvalley) {
-      irmin_vals[localIndex] = arr[i];
-      localIndex++;
+      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) {
+        isvalley = false;
+      }
+
+      if (!ispeak && !isvalley) break; //Stop early if neigher 
+    }
+    //If it really is a peak, save it
+    if (ispeak && localIndexpeaks < 20) {
+      irmax_vals[localIndexpeaks++] = arr[i]; //Save the value 
+      irPeakTimes[localIndexpeaks] = millis(); //Save when the peak occured
+    }
+    //If it really is a valley, save the low point 
+    if (isvalley && localIndexvalleys < 20) {
+      irmin_vals[localIndexvalleys++] = arr[i];
     }
   }
-
-  peakCount = localIndex;   // Update global peak counter
 }
 
+ // This finds peaks and valleys in the RED data   
+void peakfinderred(float arr[]) {
+  int g = 10;   
 
-// This finds bumps in RED data
-void peakfinderred(float arr[], int len) {
+  int localIndexpeaks = 0;
+  int localIndexvalleys = 0;
 
-  int g = 10;
-  int localIndex = 0;
-
-  // Look at each point and its neighbors
-  for (int i = g; i < len - g && localIndex < peakCount; i++) {
+  // Look at each point and its neighbors 
+  for (int i = g; i < 100 - g; i++) { 
 
     bool ispeak = true;
     bool isvalley = true;
 
     for (int j = 1; j <= g; j++) {
-      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) ispeak = false;
-      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) isvalley = false;
+      if (arr[i] < arr[i - j] || arr[i] < arr[i + j]) { //the double bars mean or 
+        ispeak = false;
+      }
+
+      if (arr[i] > arr[i - j] || arr[i] > arr[i + j]) {
+        isvalley = false;
+      }
+
       if (!ispeak && !isvalley) break;
     }
-
-    if (ispeak) redmax_vals[localIndex] = arr[i];
-    if (isvalley) {
-      redmin_vals[localIndex] = arr[i];
-      localIndex++;
+    //If it really is a peak store it 
+    if (ispeak && localIndexpeaks < 20) {
+      redmax_vals[localIndexpeaks] = arr[i];
+      redPeakTimes[localIndexpeaks] = redSampleTimes[redPeriodIndex][i]; //Stores the time of red peak
+      localIndexpeaks++; //Update localIndex count 
+      peakCount++; //Update peak count 
+    }
+    //If it really is a valley store it 
+    if (isvalley && localIndexvalleys < 20) {
+      redmin_vals[localIndexvalleys++] = arr[i]; 
     }
   }
 }
 
-// 
-// This calculates SpO2 using simple math steps
-float spcalc(float redmin[], float redmax[], float irmin[], float irmax[], int n) {
+//This calculates SpO2 using simple math steps
+float spcalc(float redmin[], float redmax[],
+             float irmin[],  float irmax[]) {
 
-  float avgRedMax = 0, avgRedMin = 0;
-  float avgIrMax  = 0, avgIrMin  = 0;
+  //Create variables to hold the sums of the data
+  float sumRedMax = 0, sumRedMin = 0;
+  float sumIrMax  = 0, sumIrMin  = 0;
+  //Create integers that count how many peaks and valleys there are 
+  int cntRedMax = 0, cntRedMin = 0;
+  int cntIrMax  = 0, cntIrMin  = 0;
 
-  // Add all the max/min values together
-  for (int i = 0; i < n; i++ ) {
-    avgRedMax += redmax[i];
-    avgRedMin += redmin[i];
-    avgIrMax  += irmax[i];
-    avgIrMin  += irmin[i];
+  for (int i = 0; i < 20; i++) {
+    if (redmax[i] != 0) { //If the value isn't zero add it (This is because the arrays hold 20 data points, but not every point in there is filled )
+      sumRedMax += redmax[i];
+      cntRedMax++;
+    }
+
+    if (redmin[i] != 0) {
+      sumRedMin += redmin[i];
+      cntRedMin++;
+    }
+
+    if (irmax[i] != 0) {
+      sumIrMax += irmax[i];
+      cntIrMax++;
+    }
+
+    if (irmin[i] != 0) {
+      sumIrMin += irmin[i];
+      cntIrMin++;
+    }
   }
+//Find the average red and ir peak and valley valyes 
+  float avgRedMax = sumRedMax / cntRedMax;
+  float avgRedMin = sumRedMin / cntRedMin;
+  float avgIrMax  = sumIrMax  / cntIrMax;
+  float avgIrMin  = sumIrMin  / cntIrMin;
 
-  // Divide to get the averages
-  avgRedMax /= n;
-  avgRedMin /= n;
-  avgIrMax  /= n;
-  avgIrMin  /= n;
+  float R = ((avgRedMax - avgRedMin) / avgRedMin) /
+            ((avgIrMax  - avgIrMin ) / avgIrMin );
 
-  // Do the ratio math for SpO2
-  float num = (avgRedMax - avgRedMin) / avgRedMin;
-  float den = (avgIrMax - avgIrMin) / avgIrMin;
-
-  float R = num / den;
-  return 110 - 25 * R;   // Final SpO2 math
+  return 110 - 25 * R;
 }
 
 
-// This figures out BPM by looking at time between bumps
-float heartrate(unsigned long timeArray[], int n) {
+// This calculates BPM by looking at the total time and the amount of red peaks 
+float heartrate(float redmaxvals[], unsigned long redpeaktimes[]) {
+  int peakCountred = 0;
 
-  if (n < 2) return -1;       // Can't measure with fewer than 2 bumps
-
-  unsigned long totalInterval = 0;
-
-  // Add up the gaps between bumps
-  for (int i = 1; i < n; i++) {
-    totalInterval += (timeArray[i] - timeArray[i - 1]);
+  for (int i = 0; i < 20; i++) { //Counts red peaks in array that aren't 0
+    if (redmaxvals[i] != 0) {
+      peakCountred++;
+    }
   }
+  //Finds the total time by substracting the time at the first peak by the time of the last peak 
+  float totaltime=redpeaktimes[peakCountred-1]-redpeaktimes[0]; 
+  return (peakCountred) / totaltime * 60000.0; 
 
-  float avgIntervalSec = (totalInterval / (n - 1)) / 1000.0;
-  float bpm = 60.0 / avgIntervalSec;
-
-  return bpm;
 }
-

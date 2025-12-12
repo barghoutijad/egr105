@@ -1,7 +1,7 @@
 const int animationSpeed = 20;//The animation speed is 20
 const int sampleLimit = 100; 
 const int peakNeeded = 5;
-const int average=3;
+const int average=12;
 
 int lightsensorValue = 0;
 int sensorPin = A0;
@@ -283,9 +283,9 @@ float spcalc(float redmin[], float redmax[],
   int cntRedMax = 0, cntRedMin = 0;
   int cntIrMax  = 0, cntIrMin  = 0;
 
-  for (int i = 0; i < 20; i++) {
-
-    if (redmax[i] != 0) {
+  for (int i = 0; i < 20; i++) { //For the data in the array 
+    //If the value at the array isn't zero add it and add 1 to the count (does this for red peaks and valleys and ir peaks and valleys )
+    if (redmax[i] != 0) { 
       sumRedMax += redmax[i];
       cntRedMax++;
     }
@@ -338,7 +338,7 @@ float heartrate(float redmaxvals[], unsigned long redpeaktimes[]) {
     }
   }
 
-  float totaltime=redpeaktimes[peakCountred-1]-redpeaktimes[0]; //Time at last peak minus time at beginnging
+  float totaltime=redpeaktimes[peakCountred-1]-redpeaktimes[0]; //Time at last peak minus time at beginning
   return (peakCountred) / totaltime * 60000.0;
 
 }

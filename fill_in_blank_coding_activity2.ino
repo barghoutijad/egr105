@@ -59,6 +59,7 @@ void storeRedSample(float value) { //stores the red data
   //if this box is full...
   if (redSampleIndex >= sampleLimit) { 
     memset(redmax_vals, 0, sizeof(redmax_vals)); //Empty the array before we fill it 
+    memset(redmin_vals, 0, sizeof(redmin_vals));
     peakfinderred(redPeriods[redPeriodIndex]); //Find bumps 
     redSampleIndex = 0; //Reset to start at beginnging 
     redPeriodIndex = (redPeriodIndex + 1) % 12; //Move on to the next batch (period)
