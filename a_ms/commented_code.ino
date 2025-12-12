@@ -257,8 +257,8 @@ float spcalc(float redmin[], float redmax[],
 
   for (int i = 0; i < 20; i++) {
     if (redmax[i] != 0) { //If the value isn't zero add it (This is because the arrays hold 20 data points, but not every point in there is filled )
-      sumRedMax += redmax[i];
-      cntRedMax++;
+      sumRedMax += redmax[i]; 
+      cntRedMax++; //Update the count of red peaks 
     }
 
     if (redmin[i] != 0) {

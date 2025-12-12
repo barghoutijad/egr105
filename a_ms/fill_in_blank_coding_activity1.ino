@@ -16,7 +16,7 @@ int redPeakTimeIndex = 0;
 int irPeakTimeIndex  = 0;
 
 // Arrays to hold spO2 and BPM for 12 periods 
-//1. Write what data type these two arrays are? Hint they include decimals 
+//1. Write what data type these two arrays are? Hint the values they store include decimals 
 _____ spO2[12];
 _____ bpmArray[12];
 
@@ -25,7 +25,7 @@ _____ bpmArray[12];
 float redPeriods[12][100];
 float irPeriods[12][100];
 
-// These keep track of where we are in the arays 
+// These keep track of where we are in the arrays 
 // 2. Fill in the data types for each of the variables 
 ___ redSampleIndex = 0;   // The index of the red sample data
 ___ redPeriodIndex = 0;   // The index of the red period
@@ -40,7 +40,7 @@ int peakCount = 0____ //This counts how many bumps we found
 int SPO2Count= 0 _____
 
 //Arrays to hold peaks and valleys for ir and red readings
-// 4. What do I write in this blank if I want this array to contain 20 values 
+// 4. What do I write in this blank if I want these arrays to contain 20 values 
 float irmax_vals[___];
 float irmin_vals[__];
 float redmax_vals[__];
@@ -49,8 +49,8 @@ float redmin_vals[__];
 
 
 // This saves RED data into the right place 
-void storeRedSample(float value) { //stores the red data
-//5. What index would my data be stored at in the redPeriods array if I am on period 3, and sample 97?
+void storeRedSample(float value) { 
+//5. What index would my data be stored at in the redPeriods array if I am on period 3, and sample 97? Write it in terms of brackets
   redPeriods[redPeriodIndex][redSampleIndex] = value; //Put the reading into the array 
   redSampleTimes[redPeriodIndex][redSampleIndex] = millis(); //record the time of the red sample
   //6. What do I write here if I want to update the SampleIndex by 1?
@@ -67,7 +67,7 @@ void storeRedSample(float value) { //stores the red data
   }
 }
 
-//This saves teh IR data into the right place
+//This saves the IR data into the right place
 void storeIrSample(float value) { 
   irPeriods[irPeriodIndex][irSampleIndex] = value; //Put number in the IR box 
   irSampleIndex++; //Go to next spot 
@@ -183,7 +183,7 @@ void peakfinderir(float arr[]) {
     //9. What data type is g?
   ____ g = 10; //How many neighbors to check 
   int localIndexpeaks = 0;   //Where to save the peak values 
-  int localIndexvalleys = 0; //Where to save the valley valyes 
+  int localIndexvalleys = 0; //Where to save the valley values 
 
   //Look through the sample but don't go out of bounds 
   //10. What do I fill here if I want the range to be between g and 100-g
@@ -203,7 +203,7 @@ void peakfinderir(float arr[]) {
         isvalley = false;
       }
 
-      if (!ispeak && !isvalley) break; //Stop early if neigher 
+      if (!ispeak && !isvalley) break; //Stop early if neither
     }
     //If it really is a peak, save it
     if (ispeak && localIndexpeaks < 20) {
