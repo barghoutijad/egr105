@@ -1,7 +1,5 @@
 # PulseOx 2
 
-## Pulse Ox Milestone B
-
 ## Description
 Widespread illnesses such as the flu, COVID-19, and other respiratory infections have made breathing-related health issues increasingly common. A pulse oximeter measures the oxygen in the blood, which can then be used to determine if a patient is having extensive breathing issues. Our project is to create a pulse oximeter using an Arduino board. Knowing blood oxygen levels is crucial to seeing if a person is getting enough oxygen. Our body needs oxygen to function, and if a person is not getting enough oxygen, their body shuts down. SPO2 levels less than 88% are considered critical. Our device hopes to alert patients when they need additional oxygen. 
 
@@ -25,9 +23,9 @@ Another aspect is to calculate SPO2. The SPO2 function takes in the arrays of re
 
 The heartrate function takes in the time of a sample and the redPeaks. It uses redPeaks to find the number of peaks. It then calculates BPM using the total time and the redpeak count. It returns an integer. 
 
-Additionally, we chose to adapt our Arduino code to make a lesson for Duke Ignite students. Our lesson walks middle school students through what a pulse oximeter is and how it works. Then we talk about basic coding techniques such as data types, conditional statements, and for loops. Additionally, we talk about basic Arduino coding. After the students learn these techniques, we created a fill-in-the-blank coding activity (fill_in_blank_coding_activity.ino) for the students to do in groups. Lastly, we end our lesson by going over the answers, providing a demonstration of the working code, and a brief group reflection on computing. 
+Additionally, we chose to adapt our Arduino code to make a lesson for Duke Ignite students. Our lesson walks middle school students through what a pulse oximeter is and how it works. Then we talk about basic coding techniques such as data types, conditional statements, and for loops. Additionally, we talk about basic Arduino coding. After the students learn these techniques, we created a fill-in-the-blank coding activity (fill_in_blank_coding_activity1.ino) for the students to do in groups. Lastly, we end our lesson by going over the answers, providing a demonstration of the working code, and a brief group reflection on computing. 
 
-Our goal for our lesson plan is show how coding can be applied to many real world scenarios and how coding is involved in things most people might think about. Additionally, we aim for the students to learn how to work collarboratively in a group to solve coding problems. This past semester in EGR 105, we constantly relied on the people at our table to help us solve problems or remember how to use a certain coding technique. I want the middle schoolers in this lesson to have the same experience. 
+Our goal for our lesson plan is show how coding can be applied to many real world scenarios and how coding is involved in things most people might not think about. Additionally, we aim for the students to learn how to work collarboratively in a group to solve coding problems. This past semester in EGR 105, we constantly relied on the people at our table to help us solve problems or remember how to use a certain coding technique. I want the middle schoolers in this lesson to have the same experience. 
 
 The fill in the blank activity mostly asks questions on data types and for loops. We felt like these concepts were more understandable to middle schoolers. Additionally, there are comments on almost every line of the code to help walk the middle schoolers through the process. We made the comments less technical to help them have a better understanding. 
 
@@ -37,15 +35,16 @@ Link to Duke Ignite Presentation:<https://prodduke-my.sharepoint.com/:p:/g/perso
 
 ### Roles
 
-#### Bernadette A Milestone 
-For this milestone I mainly worked on creating the lesson plan and powerpoint presentation. I did some research on middle school lesson plans and then I compiled this information in addition to some basic coding techniques to create a powerpoint that the students will understand. Also, I reviewed slides from EGR 105 involving data types and for loops to help come up with ideas for how to teach these concepts to middle schoolers. Lastly, I worked on fixing our Arduino board code to get it to output data that was accurate. This involved a lot of trial and error. I changed how the peaks were being counted and I changed our BPM calculation and ended up getting more accurate results. 
 
 #### Bernadette C Milestone
 
 I mainly worked on the code to find the peaks and valleys of the red points and IR points. The code is the same for both functions, but it should be able to work properly even though the red and IR data are slightly different. To run these functions, you need the time, the IR points, the red points, and an interval. The interval is the time it takes for the data to go from its ground value (the average between the max and min) to its ground value again twice. For the time_1_ms data sets, the interval is 730ms, and for the time_2_ms data sets, the interval is 430ms. I originally wrote a function where the interval did not need to be known; however, it did not properly work for data sets with more noise. The output for these functions should be two lists, one containing all the peaks for the data and one containing all the valleys. 
 
 #### Bernadette B Milestone
-For the B milestone, I worked on translating my ir and red peak and valley finder functions to Arduino code. This involved figuring out arduino syntax and slightly altering my code to work with arduino. For example, len is not a function on Arduino, so I had to alter my code. Originally my code took in the interval, but after further evaluation I realized that finding the interval wasn't feasible on arduino. I changed my code, so that a peak means that the point is greater than 10 points and before and after and a valley is less than 10 points before and after. Additionally, I worked on setting up the Arduino breadboard. 
+For the B milestone, I worked on translating my ir and red peak and valley finder functions to Arduino code. This involved figuring out arduino syntax and slightly altering my code to work with arduino. For example, len is not a function on Arduino, so I had to alter my code. Originally my code took in the interval, but after further evaluation I realized that finding the interval wasn't feasible on arduino. I changed my code, so that a peak means that the point is greater than 10 points and before and after and a valley is less than 10 points before and after. Additionally, I worked on setting up the Arduino breadboard.
+
+#### Bernadette A Milestone 
+For this milestone I mainly worked on creating the lesson plan and powerpoint presentation. I did some research on middle school lesson plans and then I compiled this information in addition to some basic coding techniques to create a powerpoint that the students will understand. Also, I reviewed slides from EGR 105 involving data types and for loops to help come up with ideas for how to teach these concepts to middle schoolers. Lastly, I worked on fixing our Arduino board code to get it to output data that was accurate. This involved a lot of trial and error. I changed how the peaks were being counted and I changed our BPM calculation and ended up getting more accurate results. 
 
 #### Jad C Milestone
 
@@ -81,6 +80,7 @@ Open the Arduino Serial Monitor while the device is running.
 Allow the PulseOx system to collect readings for a period of time.
 Copy all text from the Serial Monitor and paste it into a file named:
 pulseox_data.txt
+
 Place this file in the same directory as plot_data.py.
 
 **Running the Visualization Script**
@@ -108,7 +108,7 @@ Additionally, we tested our values by comparing them to a real-life pulse oximet
 
 Another way we tested specific functions, was we added a test case in Arduino. The test case was a list of IR peaks and valleys and Red peaks and valleys from the C Milestone. We then tested to see if the Spcalc was the same and it was. This signified that the sp02 function was working properly. 
 
-Our code outputs values that seem relavitevly accurate. However, there were some large fluctations in between readings specifically involving heart rate. To smooth out the fluctuations, we made out code take an average of 12 periods and output that data. 
+Our code outputs values that seem relavitevly accurate. However, there were some large fluctations in between readings specifically involving heart rate. To smooth out the fluctuations, we made our code take an average of 12 periods and output that data. 
 
 Link to Arduino Board Demonstration B Milestone: <https://warpwire.duke.edu/w/NSIJAA/>
 
@@ -122,8 +122,7 @@ To run the test cases, you need the data from data.cms.py and an interval. For t
 ## Roadmap
 
 ### A Milestone Revisions
-For the A milestone revisions, by group worked mainly on reformating our information. We uploaded the powerpoint into our repository and changed the lesson plan into a pdf. Additionally, we added the answer key to the fill in the blank code. Additionally, we improved description of roles. 
-
+For the A milestone revisions, our group worked mainly on reformating our information. We uploaded the powerpoint into our repository and changed the lesson plan into a pdf. Additionally, we added the answer key to the fill in the blank code. 
 ### B Milestone Revisions 
 By 12/2, our group is still working through our B milestone revisions. Our Arduino Code is not outputting the correct SPO2 and BPM. Other revisions including making our AI use statement clearer, adding more docstrings, and adding more detail to our readme. We fixed all of our revisions other than the Arduino code. We have been actively debugging it, but it still is not producing correct data. 
 
@@ -148,7 +147,7 @@ We would like to thank our TA's for helping answer our conceptual questions and 
 Lastly, we would like thank our team Bernadette, Jad, and Sydney for their hard work and dedication. We all worked together to debug code. 
 
 ## AI Use Statement 
-AI was used to answer conceptual questions on Arduino syntax and wiring a breadboard. For example, I asked chatGPT how to format loops in Arduino. Additionally, AI was used to double check if a concept was middle school friendly. Often, we asked chatGPT for how to explain a certian part of coding to a middle schooler so that they can clearly understand. 
+AI was used to answer conceptual questions on Arduino syntax and wiring a breadboard. For example, I asked chatGPT how to format loops in Arduino. Additionally, AI was used to double check if a concept was middle school friendly. Often, we asked chatGPT for how to explain a certain part of coding to a middle schooler so that they can clearly understand. 
 
 
 
