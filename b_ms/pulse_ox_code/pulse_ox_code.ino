@@ -113,6 +113,7 @@ void setup() {
 }
 /*
 *This function turns off and on the red and IR lights  and if there is enough peaks and valleys in a period, it will calculate SPO2 and BPM
+*It will print the average SPO2 and average BPM over 12 periods (or another specified amount)
 */
 void loop() {
 
