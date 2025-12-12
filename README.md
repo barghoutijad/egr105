@@ -52,6 +52,9 @@ I mainly worked on the code that would calculate SpO2 and heart rate from sensor
 #### Jad B Milestone
 The R, SpO2 and heart rate are calculated and printed with clear labels as it is mentioned in the role description. I used a validity test that will only show these values when there are at least five good peaks being gathered to avoid erroneous premature results such as SpO2 = 0%. The calculation of R and BPM is done based on the average of five or more peaks to meet the specification. Each time a new period of data is given, the main() function is to execute, therefore, the calculations made are updated with each new cycle.
 
+#### Jad A Milestone
+In the A Milestone, I worked on making our PulseOx project more understandable to the instructors and non-technical users through its clarity, structure, and documentation. I assisted in the arrangement of the repository according to the necessary file structure, updated the READMe to provide a clear description of the background science, system functionality, how to use it, and the testing procedure, and I made sure that our AI use statement was consistent with the course policy. I also checked and commented on the important parts of the code to make it easier to read and provided the rationale of signal processing and heart-rate/SpO2 calculations. In the process, I developed my skills in conveying technical concepts in a clear manner, documenting engineering projects in a professional way and presenting code and materials to the outside world as opposed to our immediate team.
+
 #### Sydney C Milestone
 For this milestone, I learned how to use Arduino and TinkerCAD to build and simulate the pulse oximeter circuit. I set up the LEDs, sensor, and Arduino, and got the code working so it switches between the red and IR LEDs while reading data from the light sensor.
 
@@ -116,7 +119,7 @@ To run the test cases, you need the data from data.cms.py and an interval. For t
 ## Roadmap
 
 ### A Milestone Revisions
-For the A milestone revisions, by group worked mainly on reformating our information. We uploaded the powerpoint into our repository and changed the lesson plan into a pdf. Additionally, we added the answer key to the fill in the blank code. 
+For the A milestone revisions, by group worked mainly on reformating our information. We uploaded the powerpoint into our repository and changed the lesson plan into a pdf. Additionally, we added the answer key to the fill in the blank code. Additionally, we improved description of roles. 
 
 ### B Milestone Revisions 
 By 12/2, our group is still working through our B milestone revisions. Our Arduino Code is not outputting the correct SPO2 and BPM. Other revisions including making our AI use statement clearer, adding more docstrings, and adding more detail to our readme. We fixed all of our revisions other than the Arduino code. We have been actively debugging it, but it still is not producing correct data. 
