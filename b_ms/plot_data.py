@@ -6,6 +6,7 @@ def parse_pulseox_file(filename):
 
     with open(filename, 'r') as file: 
         for line in file: 
+            # splitting up Sp02 and BPM and then setting variables to them
             if "Sp02:" in line:                    
                 parts = line.replace("%", "").replace("|", "").split()
 
@@ -23,7 +24,7 @@ SpO2, BPM = parse_pulseox_file("pulseox_data.txt")
 
 samples = list(range(1, len(SpO2) + 1)) ##Creates a list of samples
 
-# Plotting 
+# Plotting and setting axis titles
 fig,axis=plt.subplots(2, 1)
 axis[0].plot(samples, SpO2)
 axis[0].set(title=("SpO2 Over Time"))
