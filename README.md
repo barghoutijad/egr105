@@ -30,7 +30,7 @@ Our goal for our lesson plan is show how coding can be applied to many real worl
 The fill in the blank activity mostly asks questions on data types and for loops. We felt like these concepts were more understandable to middle schoolers. Additionally, there are comments on almost every line of the code to help walk the middle schoolers through the process. We made the comments less technical to help them have a better understanding. 
 
 ![Lesson Plan](LessonPlan.png "Lesson Plan")
-Link to Duke Ignite Presentation:<https://prodduke-my.sharepoint.com/:p:/g/personal/beb76_duke_edu/Eb9DuqKDuHlIhWTdJ2tLcQEBmNlwBUVTepdFReFQHs034g?e=XOXb24>
+Link to Duke Ignite Presentation:<https://prodduke-my.sharepoint.com/:p:/g/personal/beb76_duke_edu/IQBuYUPMWDZETJnXLNdMn7CxAdrtJdkR6_SA0SlR6JtCtMA?e=zS06jM>
 
 
 ### Roles
