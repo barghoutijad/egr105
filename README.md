@@ -64,6 +64,10 @@ I also learned how to run my teammates’ Python programs, connect everyone’s 
 #### Sydney B Bilestone
 My role in this milestone was to collect the IR and RED sensor data and make sure the readings were good enough before doing any SpO₂ or BPM calculations. I had to make sure we got at least four valid samples and average each reading over about 20 ms to reduce noise. After collecting the data from the Arduino Serial Monitor, I copied it into a text file and wrote a Python script that could read the file, pull out the IR, RED, SpO₂, and BPM values, and plot the SpO₂ and BPM over time. Overall, my part was basically gathering the data, cleaning it up, and getting it to display in a way that made it easier to understand.
 
+#### Sydney A Milestone
+My primary contribution to this milestone was improving code readability by adding clear comments, consistent formatting, and descriptive variable names. These changes make the program easier to understand, explain, debug, and reuse, especially for beginners such as middle school students in a Duke Ignite learning environment.
+In the process of adding the comments, I gained a better understanding for what each line of code was responsible for. This was especially valuable for the code that my teammates wrote, as I was better understand their line of reasoning when approaching this project. With code, there are many different ways to acheive a goal, and being able to think of the different angles to approach a problem is not only important as a coder, but also an engineer.
+
 ## Usage
 ![Schematic View of Arduino Baord](SchematicView.png "Schematic View of Arduino Board")
 ![Assembly of Arduino Board](ArduinoBoard.png "Arduino Board")
